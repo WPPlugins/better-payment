@@ -1,7 +1,7 @@
 <?php
 /*
  * Transactions list page
- *  All undefined vars comes from 'render_betterpayment_admin_pages' method
+ *  All undefined vars comes from 'render_better_payment_admin_pages' method
  *  $bp_admin_all_transactions : contains all values
  */
 ?>
@@ -12,14 +12,14 @@ $bp_admin_settings_transactions_paid_count = isset($bp_admin_all_transactions_an
 $bp_admin_settings_transactions_processing_count = $bp_admin_settings_transactions_all_count - $bp_admin_settings_transactions_paid_count;
 ?>
 
-<div class="betterpayment">
-    <div class="template__wrapper background__grey betterpayment-admin-transactions-page">
+<div class="better-payment">
+    <div class="template__wrapper background__grey better-payment-admin-transactions-page">
         <header class="pb30">
             <div class="bp-container">
                 <div class="bp-row">
                     <div class="bp-col">
                         <div class="logo">
-                            <a href="#"><img src="<?php echo esc_url(WPBP_ADMIN_ASSET_URL . 'img/logo.svg'); ?>" alt=""></a>
+                            <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/logo.svg'); ?>" alt=""></a>
                         </div>
                     </div>
                 </div>
@@ -66,7 +66,7 @@ $bp_admin_settings_transactions_processing_count = $bp_admin_settings_transactio
                 <div class="bp-col">
                     <div class="transaction-filter-wrapper transactions">
                         <div class="transaction__filter">
-                            <form action="#" id="betterpayment-admin-settings-form">
+                            <form action="#" id="better-payment-admin-settings-form">
                                 <div class="mb20">
                                     <label for="#"><?php _e('Search', 'better-payment'); ?></label>
                                     <div class="form__group">
@@ -117,12 +117,12 @@ $bp_admin_settings_transactions_processing_count = $bp_admin_settings_transactio
                                         </select>
                                     </div>
                                 </div>
-                                <button class="button button__active betterpayment-transaction-filter"> <?php _e('Filter', 'better-payment'); ?> </button>
+                                <button class="button button__active better-payment-transaction-filter"> <?php _e('Filter', 'better-payment'); ?> </button>
                             </form>
                         </div>
                     </div>
 
-		            <?php include_once WPBP_ADMIN_VIEW_PATH . "template-transaction-list.php"; ?>
+		            <?php include_once BETTER_PAYMENT_ADMIN_VIEW_PATH . "template-transaction-list.php"; ?>
                     
                 </div>
             </div>

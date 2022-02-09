@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-class BetterPayment_Pay_Amount_Field extends Field_Base {
+class Better_Payment_Pay_Amount_Field extends Field_Base {
 
 	public function get_type() {
 		return 'pay_amount';
@@ -43,14 +43,14 @@ class BetterPayment_Pay_Amount_Field extends Field_Base {
 			$form->add_render_attribute( 'input' . $item['custom_id'], 'max', esc_attr( $item['bp_field_max'] ) );
 		}
 
-		$betterpayment_form_currency = $this->get_betterpayment_form_currency($form);
-        $betterpayment_form_currency_symbol = BetterPayment_Handler::get_currency_symbols( $betterpayment_form_currency );
+		$better_payment_form_currency = $this->get_better_payment_form_currency($form);
+        $better_payment_form_currency_symbol = Better_Payment_Handler::get_currency_symbols( $better_payment_form_currency );
             
 		$bp_pay_amount_input = '<input type="number" class="elementor-field elementor-size-sm elementor-field-textual bp-elementor-field-textual-amount" ' . $form->get_render_attribute_string( 'input' . $item['custom_id'] ) . '>';
 
 		$bp_pay_amount_html = "<div class='bp-input-group'>
 									<div class='bp-input-group-prepend'>
-										<div class='bp-input-group-text' title='$betterpayment_form_currency'>$betterpayment_form_currency_symbol</div>
+										<div class='bp-input-group-text' title='$better_payment_form_currency'>$better_payment_form_currency_symbol</div>
 									</div>
 									$bp_pay_amount_input
 								</div>";
@@ -163,19 +163,19 @@ class BetterPayment_Pay_Amount_Field extends Field_Base {
 		return 'form-field-' . $item['custom_id'];
 	}
 
-	public function get_betterpayment_form_currency($form){
+	public function get_better_payment_form_currency($form){
         $instance = $form->get_settings_for_display();
         $submit_actions = $instance['submit_actions'];
         
-        $betterpayment_global_currency = BetterPayment_DB::get_settings('betterpayment_settings_general_general_currency'); //USD
-        $betterpayment_global_currency = !empty($betterpayment_global_currency) ? esc_html( $betterpayment_global_currency ) : 'USD';
+        $better_payment_global_currency = Better_Payment_DB::get_settings('better_payment_settings_general_general_currency'); //USD
+        $better_payment_global_currency = !empty($better_payment_global_currency) ? esc_html( $better_payment_global_currency ) : 'USD';
         
         if(in_array('stripe', $submit_actions)){
-            $betterpayment_form_currency = isset($instance['betterpayment_form_stripe_currency']) ? esc_html($instance['betterpayment_form_stripe_currency']) : esc_html($betterpayment_global_currency);
+            $better_payment_form_currency = isset($instance['better_payment_form_stripe_currency']) ? esc_html($instance['better_payment_form_stripe_currency']) : esc_html($better_payment_global_currency);
         }else {
-            $betterpayment_form_currency = isset($instance['betterpayment_form_paypal_currency']) ? esc_html($instance['betterpayment_form_paypal_currency']) : esc_html($betterpayment_global_currency);
+            $better_payment_form_currency = isset($instance['better_payment_form_paypal_currency']) ? esc_html($instance['better_payment_form_paypal_currency']) : esc_html($better_payment_global_currency);
         }
         
-        return $betterpayment_form_currency;
+        return $better_payment_form_currency;
     }
 }

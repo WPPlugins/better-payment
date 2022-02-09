@@ -74,7 +74,7 @@ body {
 	}
 }
 
-.betterpayment a {
+.better-payment a {
 	color: inherit;
 	-webkit-transition: all .3s ease 0s;
 	transition: all .3s ease 0s;
@@ -87,98 +87,98 @@ body {
 	display: inline-block
 }
 
-.betterpayment a:hover {
+.better-payment a:hover {
 	color: inherit;
 }
 
-.betterpayment a.button:hover {
+.better-payment a.button:hover {
 	border-color: unset;
 }
 
-.betterpayment a:focus,
-.betterpayment input:focus,
-.betterpayment textarea:focus,
-.betterpayment select:focus,
-.betterpayment a.button:focus,
-.betterpayment .button:focus {
+.better-payment a:focus,
+.better-payment input:focus,
+.better-payment textarea:focus,
+.better-payment select:focus,
+.better-payment a.button:focus,
+.better-payment .button:focus {
 	outline: none;
 	box-shadow: none;
 }
 
-.betterpayment li {
+.better-payment li {
 	margin-bottom: 0;
 }
 
-.betterpayment label {
+.better-payment label {
 	margin-bottom: 0
 }
 
-.betterpayment h1,
-.betterpayment h2,
-.betterpayment h3,
-.betterpayment h4,
-.betterpayment h5,
-.betterpayment h6,
-.betterpayment p {
+.better-payment h1,
+.better-payment h2,
+.better-payment h3,
+.better-payment h4,
+.better-payment h5,
+.better-payment h6,
+.better-payment p {
 	margin: 0;
 	padding: 0;
 	font-family: "DM Sans", sans-serif
 }
 
-.betterpayment h1,
-.betterpayment h2,
-.betterpayment h3,
-.betterpayment h4,
-.betterpayment h5,
-.betterpayment h6 {
+.better-payment h1,
+.better-payment h2,
+.better-payment h3,
+.better-payment h4,
+.better-payment h5,
+.better-payment h6 {
 	font-weight: 700;
 	line-height: 1.3
 }
 
-.betterpayment ul,
-.betterpayment ol {
+.better-payment ul,
+.better-payment ol {
 	padding: 0;
 	margin: 0;
 	list-style: none
 }
 
-.betterpayment img,
-.betterpayment video {
+.better-payment img,
+.better-payment video {
 	max-width: 100%
 }
 
-.betterpayment .button::after,
-.betterpayment .page__title span a::after,
-.betterpayment .statistic .icon::after,
-.betterpayment .pagination ul li a::after,
-.betterpayment .pagination ul li span::after,
-.betterpayment .button.button__active,
-.betterpayment .button.add__button,
-.betterpayment .bp-tabs .tab__menu .tab__list .tab__link.active,
-.betterpayment .pagination ul li a.active,
-.betterpayment .pagination ul li span.active {
+.better-payment .button::after,
+.better-payment .page__title span a::after,
+.better-payment .statistic .icon::after,
+.better-payment .pagination ul li a::after,
+.better-payment .pagination ul li span::after,
+.better-payment .button.button__active,
+.better-payment .button.add__button,
+.better-payment .bp-tabs .tab__menu .tab__list .tab__link.active,
+.better-payment .pagination ul li a.active,
+.better-payment .pagination ul li span.active {
 	background: linear-gradient(97.4deg, #A293FF 0%, #6E58F7 100%);
 	color: #fff
 }
 
-.betterpayment .button,
-.betterpayment .page__title span a,
-.betterpayment .statistic .icon,
-.betterpayment .pagination ul li a,
-.betterpayment .pagination ul li span {
+.better-payment .button,
+.better-payment .page__title span a,
+.better-payment .statistic .icon,
+.better-payment .pagination ul li a,
+.better-payment .pagination ul li span {
 	position: relative
 }
 
-.betterpayment .button::before,
-.betterpayment .page__title span a::before,
-.betterpayment .statistic .icon::before,
-.betterpayment .pagination ul li a::before,
-.betterpayment .pagination ul li span::before,
-.betterpayment .button::after,
-.betterpayment .page__title span a::after,
-.betterpayment .statistic .icon::after,
-.betterpayment .pagination ul li a::after,
-.betterpayment .pagination ul li span::after {
+.better-payment .button::before,
+.better-payment .page__title span a::before,
+.better-payment .statistic .icon::before,
+.better-payment .pagination ul li a::before,
+.better-payment .pagination ul li span::before,
+.better-payment .button::after,
+.better-payment .page__title span a::after,
+.better-payment .statistic .icon::after,
+.better-payment .pagination ul li a::after,
+.better-payment .pagination ul li span::after {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -190,243 +190,243 @@ body {
 	transition: all .3s ease 0s
 }
 
-.betterpayment .button::before,
-.betterpayment .page__title span a::before,
-.betterpayment .statistic .icon::before,
-.betterpayment .pagination ul li a::before,
-.betterpayment .pagination ul li span::before {
+.better-payment .button::before,
+.better-payment .page__title span a::before,
+.better-payment .statistic .icon::before,
+.better-payment .pagination ul li a::before,
+.better-payment .pagination ul li span::before {
 	background: rgba(110, 88, 247, 0.1);
 	opacity: 1
 }
 
-.betterpayment .button::after,
-.betterpayment .page__title span a::after,
-.betterpayment .statistic .icon::after,
-.betterpayment .pagination ul li a::after,
-.betterpayment .pagination ul li span::after {
+.better-payment .button::after,
+.better-payment .page__title span a::after,
+.better-payment .statistic .icon::after,
+.better-payment .pagination ul li a::after,
+.better-payment .pagination ul li span::after {
 	opacity: 0
 }
 
-.betterpayment .button:hover,
-.betterpayment .page__title span a:hover,
-.betterpayment .statistic .icon:hover,
-.betterpayment .pagination ul li a:hover,
-.betterpayment .pagination ul li span:hover {
+.better-payment .button:hover,
+.better-payment .page__title span a:hover,
+.better-payment .statistic .icon:hover,
+.better-payment .pagination ul li a:hover,
+.better-payment .pagination ul li span:hover {
 	color: #fff
 }
 
-.betterpayment .button:hover::before,
-.betterpayment .page__title span a:hover::before,
-.betterpayment .statistic .icon:hover::before,
-.betterpayment .pagination ul li a:hover::before,
-.betterpayment .pagination ul li span:hover::before {
+.better-payment .button:hover::before,
+.better-payment .page__title span a:hover::before,
+.better-payment .statistic .icon:hover::before,
+.better-payment .pagination ul li a:hover::before,
+.better-payment .pagination ul li span:hover::before {
 	opacity: 0
 }
 
-.betterpayment .button:hover::after,
-.betterpayment .page__title span a:hover::after,
-.betterpayment .statistic .icon:hover::after,
-.betterpayment .pagination ul li a:hover::after,
-.betterpayment .pagination ul li span:hover::after {
+.better-payment .button:hover::after,
+.better-payment .page__title span a:hover::after,
+.better-payment .statistic .icon:hover::after,
+.better-payment .pagination ul li a:hover::after,
+.better-payment .pagination ul li span:hover::after {
 	opacity: 1
 }
 
-.betterpayment .bp-tabs .tab__menu .tab__list .tab__link i,
-.betterpayment .statistic .icon i,
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sidebar__link.active i,
-.betterpayment .feature__card .icon i,
-.betterpayment .transaction__info__wrap .transaction__info .info__header .title i,
-.betterpayment .payment__info .payment__getway .title i,
-.betterpayment .payment__info .email__activity .title i,
-.betterpayment .payment__info .email__activity .activity__list li .content i {
+.better-payment .bp-tabs .tab__menu .tab__list .tab__link i,
+.better-payment .statistic .icon i,
+.better-payment .sidebar .sidebar__menu .sidebar__item .sidebar__link.active i,
+.better-payment .feature__card .icon i,
+.better-payment .transaction__info__wrap .transaction__info .info__header .title i,
+.better-payment .payment__info .payment__getway .title i,
+.better-payment .payment__info .email__activity .title i,
+.better-payment .payment__info .email__activity .activity__list li .content i {
 	background: linear-gradient(97.4deg, #A293FF 0%, #6E58F7 100%);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent
 }
 
-.betterpayment .color__themeColor {
+.better-payment .color__themeColor {
 	color: #6E58F7
 }
 
-.betterpayment a.color__themeColor:hover,
-.betterpayment a.color__themeColor:focus {
+.better-payment a.color__themeColor:hover,
+.better-payment a.color__themeColor:focus {
 	color: #4427f5;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__themeLite {
+.better-payment .color__themeLite {
 	color: #A293FF
 }
 
-.betterpayment a.color__themeLite:hover,
-.betterpayment a.color__themeLite:focus {
+.better-payment a.color__themeLite:hover,
+.better-payment a.color__themeLite:focus {
 	color: #7660ff;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__primary {
+.better-payment .color__primary {
 	color: #15A15E
 }
 
-.betterpayment a.color__primary:hover,
-.betterpayment a.color__primary:focus {
+.better-payment a.color__primary:hover,
+.better-payment a.color__primary:focus {
 	color: #0f7444;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__danger {
+.better-payment .color__danger {
 	color: #FE494C
 }
 
-.betterpayment a.color__danger:hover,
-.betterpayment a.color__danger:focus {
+.better-payment a.color__danger:hover,
+.better-payment a.color__danger:focus {
 	color: #fe161a;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__warning {
+.better-payment .color__warning {
 	color: #FFB03A
 }
 
-.betterpayment a.color__warning:hover,
-.betterpayment a.color__warning:focus {
+.better-payment a.color__warning:hover,
+.better-payment a.color__warning:focus {
 	color: #ff9c07;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__white {
+.better-payment .color__white {
 	color: #fff
 }
 
-.betterpayment a.color__white:hover,
-.betterpayment a.color__white:focus {
+.better-payment a.color__white:hover,
+.better-payment a.color__white:focus {
 	color: #e6e6e6;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__black {
+.better-payment .color__black {
 	color: #000
 }
 
-.betterpayment .color__dark {
+.better-payment .color__dark {
 	color: #2A3256
 }
 
-.betterpayment a.color__dark:hover,
-.betterpayment a.color__dark:focus {
+.better-payment a.color__dark:hover,
+.better-payment a.color__dark:focus {
 	color: #191e34;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .color__grey {
+.better-payment .color__grey {
 	color: #F7F8FA
 }
 
-.betterpayment a.color__grey:hover,
-.betterpayment a.color__grey:focus {
+.better-payment a.color__grey:hover,
+.better-payment a.color__grey:focus {
 	color: #d8dde6;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .background__themeColor {
+.better-payment .background__themeColor {
 	background-color: #6E58F7
 }
 
-.betterpayment .background__themeLite {
+.better-payment .background__themeLite {
 	background-color: #A293FF
 }
 
-.betterpayment .background__primary {
+.better-payment .background__primary {
 	background-color: #15A15E
 }
 
-.betterpayment .background__danger {
+.better-payment .background__danger {
 	background-color: #FE494C
 }
 
-.betterpayment .background__warning {
+.better-payment .background__warning {
 	background-color: #FFB03A
 }
 
-.betterpayment .background__white {
+.better-payment .background__white {
 	background-color: #fff
 }
 
-.betterpayment .background__black {
+.better-payment .background__black {
 	background-color: #000
 }
 
-.betterpayment .background__dark {
+.better-payment .background__dark {
 	background-color: #2A3256
 }
 
-.betterpayment .background__grey {
+.better-payment .background__grey {
 	background-color: #F7F8FA
 }
 
-.betterpayment .gradient__themeColor {
+.better-payment .gradient__themeColor {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(110, 88, 247, 0.3)), to(rgba(110, 88, 247, 0.05)));
 	background-image: linear-gradient(180deg, rgba(110, 88, 247, 0.3), rgba(110, 88, 247, 0.05));
 	color: #6E58F7
 }
 
-.betterpayment .gradient__themeLite {
+.better-payment .gradient__themeLite {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(162, 147, 255, 0.3)), to(rgba(162, 147, 255, 0.05)));
 	background-image: linear-gradient(180deg, rgba(162, 147, 255, 0.3), rgba(162, 147, 255, 0.05));
 	color: #A293FF
 }
 
-.betterpayment .gradient__primary {
+.better-payment .gradient__primary {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(21, 161, 94, 0.3)), to(rgba(21, 161, 94, 0.05)));
 	background-image: linear-gradient(180deg, rgba(21, 161, 94, 0.3), rgba(21, 161, 94, 0.05));
 	color: #15A15E
 }
 
-.betterpayment .gradient__danger {
+.better-payment .gradient__danger {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(254, 73, 76, 0.3)), to(rgba(254, 73, 76, 0.05)));
 	background-image: linear-gradient(180deg, rgba(254, 73, 76, 0.3), rgba(254, 73, 76, 0.05));
 	color: #FE494C
 }
 
-.betterpayment .gradient__warning {
+.better-payment .gradient__warning {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 176, 58, 0.3)), to(rgba(255, 176, 58, 0.05)));
 	background-image: linear-gradient(180deg, rgba(255, 176, 58, 0.3), rgba(255, 176, 58, 0.05));
 	color: #FFB03A
 }
 
-.betterpayment .gradient__white {
+.better-payment .gradient__white {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0.3)), to(rgba(255, 255, 255, 0.05)));
 	background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05));
 	color: #fff
 }
 
-.betterpayment .gradient__black {
+.better-payment .gradient__black {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0.3)), to(rgba(0, 0, 0, 0.05)));
 	background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.05));
 	color: #000
 }
 
-.betterpayment .gradient__dark {
+.better-payment .gradient__dark {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(42, 50, 86, 0.3)), to(rgba(42, 50, 86, 0.05)));
 	background-image: linear-gradient(180deg, rgba(42, 50, 86, 0.3), rgba(42, 50, 86, 0.05));
 	color: #2A3256
 }
 
-.betterpayment .gradient__grey {
+.better-payment .gradient__grey {
 	background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(247, 248, 250, 0.3)), to(rgba(247, 248, 250, 0.05)));
 	background-image: linear-gradient(180deg, rgba(247, 248, 250, 0.3), rgba(247, 248, 250, 0.05));
 	color: #F7F8FA
 }
 
-.betterpayment .button__themeColor:not(.hover__highlight) {
+.better-payment .button__themeColor:not(.hover__highlight) {
 	background: #6E58F7;
 	color: #fff;
 	border-color: #6E58F7;
@@ -439,43 +439,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__themeColor:not(.hover__highlight):disabled {
+.better-payment .button__themeColor:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__themeColor.hover__highlight {
+.better-payment .button__themeColor.hover__highlight {
 	color: #6E58F7;
 	border-color: transparent;
 	background: rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .button__themeColor.hover__highlight:hover {
+.better-payment .button__themeColor.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__themeColor.active,
-.betterpayment a.button__themeColor:hover,
-.betterpayment button.button__themeColor.active,
-.betterpayment button.button__themeColor:hover {
+.better-payment a.button__themeColor.active,
+.better-payment a.button__themeColor:hover,
+.better-payment button.button__themeColor.active,
+.better-payment button.button__themeColor:hover {
 	background: #5940f6;
 	color: #fff;
 	border-color: #5940f6;
 	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3)
 }
 
-.betterpayment a.button__themeColor.active:disabled,
-.betterpayment a.button__themeColor:hover:disabled,
-.betterpayment button.button__themeColor.active:disabled,
-.betterpayment button.button__themeColor:hover:disabled {
+.better-payment a.button__themeColor.active:disabled,
+.better-payment a.button__themeColor:hover:disabled,
+.better-payment button.button__themeColor.active:disabled,
+.better-payment button.button__themeColor:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__themeLite:not(.hover__highlight) {
+.better-payment .button__themeLite:not(.hover__highlight) {
 	background: #A293FF;
 	color: #fff;
 	border-color: #A293FF;
@@ -488,43 +488,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__themeLite:not(.hover__highlight):disabled {
+.better-payment .button__themeLite:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__themeLite.hover__highlight {
+.better-payment .button__themeLite.hover__highlight {
 	color: #A293FF;
 	border-color: transparent;
 	background: rgba(162, 147, 255, 0.1)
 }
 
-.betterpayment .button__themeLite.hover__highlight:hover {
+.better-payment .button__themeLite.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__themeLite.active,
-.betterpayment a.button__themeLite:hover,
-.betterpayment button.button__themeLite.active,
-.betterpayment button.button__themeLite:hover {
+.better-payment a.button__themeLite.active,
+.better-payment a.button__themeLite:hover,
+.better-payment button.button__themeLite.active,
+.better-payment button.button__themeLite:hover {
 	background: #8c7aff;
 	color: #fff;
 	border-color: #8c7aff;
 	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3)
 }
 
-.betterpayment a.button__themeLite.active:disabled,
-.betterpayment a.button__themeLite:hover:disabled,
-.betterpayment button.button__themeLite.active:disabled,
-.betterpayment button.button__themeLite:hover:disabled {
+.better-payment a.button__themeLite.active:disabled,
+.better-payment a.button__themeLite:hover:disabled,
+.better-payment button.button__themeLite.active:disabled,
+.better-payment button.button__themeLite:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__primary:not(.hover__highlight) {
+.better-payment .button__primary:not(.hover__highlight) {
 	background: #15A15E;
 	color: #fff;
 	border-color: #15A15E;
@@ -537,43 +537,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__primary:not(.hover__highlight):disabled {
+.better-payment .button__primary:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__primary.hover__highlight {
+.better-payment .button__primary.hover__highlight {
 	color: #15A15E;
 	border-color: transparent;
 	background: rgba(21, 161, 94, 0.1)
 }
 
-.betterpayment .button__primary.hover__highlight:hover {
+.better-payment .button__primary.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__primary.active,
-.betterpayment a.button__primary:hover,
-.betterpayment button.button__primary.active,
-.betterpayment button.button__primary:hover {
+.better-payment a.button__primary.active,
+.better-payment a.button__primary:hover,
+.better-payment button.button__primary.active,
+.better-payment button.button__primary:hover {
 	background: #128a51;
 	color: #fff;
 	border-color: #128a51;
 	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3)
 }
 
-.betterpayment a.button__primary.active:disabled,
-.betterpayment a.button__primary:hover:disabled,
-.betterpayment button.button__primary.active:disabled,
-.betterpayment button.button__primary:hover:disabled {
+.better-payment a.button__primary.active:disabled,
+.better-payment a.button__primary:hover:disabled,
+.better-payment button.button__primary.active:disabled,
+.better-payment button.button__primary:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__danger:not(.hover__highlight) {
+.better-payment .button__danger:not(.hover__highlight) {
 	background: #FE494C;
 	color: #fff;
 	border-color: #FE494C;
@@ -586,43 +586,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__danger:not(.hover__highlight):disabled {
+.better-payment .button__danger:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__danger.hover__highlight {
+.better-payment .button__danger.hover__highlight {
 	color: #FE494C;
 	border-color: transparent;
 	background: rgba(254, 73, 76, 0.1)
 }
 
-.betterpayment .button__danger.hover__highlight:hover {
+.better-payment .button__danger.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__danger.active,
-.betterpayment a.button__danger:hover,
-.betterpayment button.button__danger.active,
-.betterpayment button.button__danger:hover {
+.better-payment a.button__danger.active,
+.better-payment a.button__danger:hover,
+.better-payment button.button__danger.active,
+.better-payment button.button__danger:hover {
 	background: #fe3033;
 	color: #fff;
 	border-color: #fe3033;
 	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3)
 }
 
-.betterpayment a.button__danger.active:disabled,
-.betterpayment a.button__danger:hover:disabled,
-.betterpayment button.button__danger.active:disabled,
-.betterpayment button.button__danger:hover:disabled {
+.better-payment a.button__danger.active:disabled,
+.better-payment a.button__danger:hover:disabled,
+.better-payment button.button__danger.active:disabled,
+.better-payment button.button__danger:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__warning:not(.hover__highlight) {
+.better-payment .button__warning:not(.hover__highlight) {
 	background: #FFB03A;
 	color: #fff;
 	border-color: #FFB03A;
@@ -635,43 +635,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__warning:not(.hover__highlight):disabled {
+.better-payment .button__warning:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__warning.hover__highlight {
+.better-payment .button__warning.hover__highlight {
 	color: #FFB03A;
 	border-color: transparent;
 	background: rgba(255, 176, 58, 0.1)
 }
 
-.betterpayment .button__warning.hover__highlight:hover {
+.better-payment .button__warning.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__warning.active,
-.betterpayment a.button__warning:hover,
-.betterpayment button.button__warning.active,
-.betterpayment button.button__warning:hover {
+.better-payment a.button__warning.active,
+.better-payment a.button__warning:hover,
+.better-payment button.button__warning.active,
+.better-payment button.button__warning:hover {
 	background: #ffa621;
 	color: #fff;
 	border-color: #ffa621;
 	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3)
 }
 
-.betterpayment a.button__warning.active:disabled,
-.betterpayment a.button__warning:hover:disabled,
-.betterpayment button.button__warning.active:disabled,
-.betterpayment button.button__warning:hover:disabled {
+.better-payment a.button__warning.active:disabled,
+.better-payment a.button__warning:hover:disabled,
+.better-payment button.button__warning.active:disabled,
+.better-payment button.button__warning:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__white:not(.hover__highlight) {
+.better-payment .button__white:not(.hover__highlight) {
 	background: #fff;
 	color: #9095a2;
 	border-color: #fff;
@@ -684,43 +684,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__white:not(.hover__highlight):disabled {
+.better-payment .button__white:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__white.hover__highlight {
+.better-payment .button__white.hover__highlight {
 	color: #fff;
 	border-color: transparent;
 	background: rgba(255, 255, 255, 0.1)
 }
 
-.betterpayment .button__white.hover__highlight:hover {
+.better-payment .button__white.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__white.active,
-.betterpayment a.button__white:hover,
-.betterpayment button.button__white.active,
-.betterpayment button.button__white:hover {
+.better-payment a.button__white.active,
+.better-payment a.button__white:hover,
+.better-payment button.button__white.active,
+.better-payment button.button__white:hover {
 	background: #f2f2f2;
 	color: #9095a2;
 	border-color: #f2f2f2;
 	text-shadow: 0 1px 1px rgba(144, 149, 162, 0.3)
 }
 
-.betterpayment a.button__white.active:disabled,
-.betterpayment a.button__white:hover:disabled,
-.betterpayment button.button__white.active:disabled,
-.betterpayment button.button__white:hover:disabled {
+.better-payment a.button__white.active:disabled,
+.better-payment a.button__white:hover:disabled,
+.better-payment button.button__white.active:disabled,
+.better-payment button.button__white:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__black:not(.hover__highlight) {
+.better-payment .button__black:not(.hover__highlight) {
 	background: #000;
 	color: #fff;
 	border-color: #000;
@@ -733,33 +733,33 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__black:not(.hover__highlight):disabled {
+.better-payment .button__black:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__black.hover__highlight {
+.better-payment .button__black.hover__highlight {
 	color: #000;
 	border-color: transparent;
 	background: rgba(0, 0, 0, 0.1)
 }
 
-.betterpayment .button__black.hover__highlight:hover {
+.better-payment .button__black.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__black.active:disabled,
-.betterpayment a.button__black:hover:disabled,
-.betterpayment button.button__black.active:disabled,
-.betterpayment button.button__black:hover:disabled {
+.better-payment a.button__black.active:disabled,
+.better-payment a.button__black:hover:disabled,
+.better-payment button.button__black.active:disabled,
+.better-payment button.button__black:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__dark:not(.hover__highlight) {
+.better-payment .button__dark:not(.hover__highlight) {
 	background: #2A3256;
 	color: #fff;
 	border-color: #2A3256;
@@ -772,43 +772,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__dark:not(.hover__highlight):disabled {
+.better-payment .button__dark:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__dark.hover__highlight {
+.better-payment .button__dark.hover__highlight {
 	color: #2A3256;
 	border-color: transparent;
 	background: rgba(42, 50, 86, 0.1)
 }
 
-.betterpayment .button__dark.hover__highlight:hover {
+.better-payment .button__dark.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__dark.active,
-.betterpayment a.button__dark:hover,
-.betterpayment button.button__dark.active,
-.betterpayment button.button__dark:hover {
+.better-payment a.button__dark.active,
+.better-payment a.button__dark:hover,
+.better-payment button.button__dark.active,
+.better-payment button.button__dark:hover {
 	background: #222845;
 	color: #fff;
 	border-color: #222845;
 	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3)
 }
 
-.betterpayment a.button__dark.active:disabled,
-.betterpayment a.button__dark:hover:disabled,
-.betterpayment button.button__dark.active:disabled,
-.betterpayment button.button__dark:hover:disabled {
+.better-payment a.button__dark.active:disabled,
+.better-payment a.button__dark:hover:disabled,
+.better-payment button.button__dark.active:disabled,
+.better-payment button.button__dark:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button__grey:not(.hover__highlight) {
+.better-payment .button__grey:not(.hover__highlight) {
 	background: #F7F8FA;
 	color: #9095a2;
 	border-color: #F7F8FA;
@@ -821,43 +821,43 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .button__grey:not(.hover__highlight):disabled {
+.better-payment .button__grey:not(.hover__highlight):disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	border-color: #FE494C
 }
 
-.betterpayment .button__grey.hover__highlight {
+.better-payment .button__grey.hover__highlight {
 	color: #F7F8FA;
 	border-color: transparent;
 	background: rgba(247, 248, 250, 0.1)
 }
 
-.betterpayment .button__grey.hover__highlight:hover {
+.better-payment .button__grey.hover__highlight:hover {
 	border-color: transparent
 }
 
-.betterpayment a.button__grey.active,
-.betterpayment a.button__grey:hover,
-.betterpayment button.button__grey.active,
-.betterpayment button.button__grey:hover {
+.better-payment a.button__grey.active,
+.better-payment a.button__grey:hover,
+.better-payment button.button__grey.active,
+.better-payment button.button__grey:hover {
 	background: #e7eaf0;
 	color: #9095a2;
 	border-color: #e7eaf0;
 	text-shadow: 0 1px 1px rgba(144, 149, 162, 0.3)
 }
 
-.betterpayment a.button__grey.active:disabled,
-.betterpayment a.button__grey:hover:disabled,
-.betterpayment button.button__grey.active:disabled,
-.betterpayment button.button__grey:hover:disabled {
+.better-payment a.button__grey.active:disabled,
+.better-payment a.button__grey:hover:disabled,
+.better-payment button.button__grey.active:disabled,
+.better-payment button.button__grey:hover:disabled {
 	cursor: not-allowed;
 	background: #FE494C;
 	-webkit-box-shadow: none;
 	box-shadow: none
 }
 
-.betterpayment .button {
+.better-payment .button {
 	text-align: center;
 	padding: 12px 30px;
 	line-height: 1.3;
@@ -871,25 +871,25 @@ body {
 	border-radius: 10px
 }
 
-.betterpayment .button.button--sm {
+.better-payment .button.button--sm {
 	padding: 9.5px 20px
 }
 
-.betterpayment .button.button__active {
+.better-payment .button.button__active {
 	border: 0;
 	padding: 13px 30px
 }
 
-.betterpayment .button.add__button {
+.better-payment .button.add__button {
 	padding: 7.5px 15px;
 	border: 2px solid
 }
 
-.betterpayment .button.add__button:hover span {
+.better-payment .button.add__button:hover span {
 	color: #6E58F7
 }
 
-.betterpayment .button.add__button span {
+.better-payment .button.add__button span {
 	height: 30px;
 	width: 30px;
 	border-radius: 50%;
@@ -902,11 +902,11 @@ body {
 	color: #6E58F7
 }
 
-.betterpayment button.button {
+.better-payment button.button {
 	cursor: pointer
 }
 
-.betterpayment .button__flex {
+.better-payment .button__flex {
 	display: -webkit-inline-box;
 	display: -ms-inline-flexbox;
 	display: inline-flex;
@@ -915,19 +915,19 @@ body {
 	align-items: center
 }
 
-.betterpayment .radius-10 {
+.better-payment .radius-10 {
 	border-radius: 10px
 }
 
-.betterpayment .radius-15 {
+.better-payment .radius-15 {
 	border-radius: 15px
 }
 
-.betterpayment .radius-20 {
+.better-payment .radius-20 {
 	border-radius: 20px
 }
 
-.betterpayment .label__themeColor {
+.better-payment .label__themeColor {
 	background: #6E58F7;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -939,7 +939,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__themeLite {
+.better-payment .label__themeLite {
 	background: #A293FF;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -951,7 +951,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__primary {
+.better-payment .label__primary {
 	background: #15A15E;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -963,7 +963,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__danger {
+.better-payment .label__danger {
 	background: #FE494C;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -975,7 +975,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__warning {
+.better-payment .label__warning {
 	background: #FFB03A;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -987,7 +987,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__white {
+.better-payment .label__white {
 	background: #fff;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -999,7 +999,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__black {
+.better-payment .label__black {
 	background: #000;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -1011,7 +1011,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__dark {
+.better-payment .label__dark {
 	background: #2A3256;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -1023,7 +1023,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .label__grey {
+.better-payment .label__grey {
 	background: #F7F8FA;
 	color: #fff !important;
 	-webkit-transition: all .3s ease 0s;
@@ -1035,7 +1035,7 @@ body {
 	transition-property: background, color, box-shadow, border, -webkit-box-shadow
 }
 
-.betterpayment .text__label {
+.better-payment .text__label {
 	font-size: 1.4rem;
 	font-weight: 400;
 	display: inline-block;
@@ -1043,52 +1043,52 @@ body {
 	padding: 3px 15px
 }
 
-.betterpayment .badge__themeColor {
+.better-payment .badge__themeColor {
 	background: rgba(110, 88, 247, 0.1);
 	color: #6E58F7
 }
 
-.betterpayment .badge__themeLite {
+.better-payment .badge__themeLite {
 	background: rgba(162, 147, 255, 0.1);
 	color: #A293FF
 }
 
-.betterpayment .badge__primary {
+.better-payment .badge__primary {
 	background: rgba(21, 161, 94, 0.1);
 	color: #15A15E
 }
 
-.betterpayment .badge__danger {
+.better-payment .badge__danger {
 	background: rgba(254, 73, 76, 0.1);
 	color: #FE494C
 }
 
-.betterpayment .badge__warning {
+.better-payment .badge__warning {
 	background: rgba(255, 176, 58, 0.1);
 	color: #FFB03A
 }
 
-.betterpayment .badge__white {
+.better-payment .badge__white {
 	background: rgba(255, 255, 255, 0.1);
 	color: #fff
 }
 
-.betterpayment .badge__black {
+.better-payment .badge__black {
 	background: rgba(0, 0, 0, 0.1);
 	color: #000
 }
 
-.betterpayment .badge__dark {
+.better-payment .badge__dark {
 	background: rgba(42, 50, 86, 0.1);
 	color: #2A3256
 }
 
-.betterpayment .badge__grey {
+.better-payment .badge__grey {
 	background: rgba(247, 248, 250, 0.1);
 	color: #F7F8FA
 }
 
-.betterpayment .badge {
+.better-payment .badge {
 	font-size: 1.4rem;
 	font-weight: 500;
 	color: #9095A2;
@@ -1098,18 +1098,18 @@ body {
 }
 
 @media (max-width: 767.98px) {
-	.betterpayment .badge {
+	.better-payment .badge {
 		font-size: 1.2rem;
 		padding: 3px 10px
 	}
 }
 
-.betterpayment .template__wrapper {
+.better-payment .template__wrapper {
 	min-height: 100vh;
 	padding: 30px 15px
 }
 
-.betterpayment .template__wrapper--flex {
+.better-payment .template__wrapper--flex {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -1118,137 +1118,137 @@ body {
 	align-items: flex-start
 }
 
-.betterpayment .o-hidden {
+.better-payment .o-hidden {
 	overflow: hidden
 }
 
-.betterpayment .text-center {
+.better-payment .text-center {
 	text-align: center
 }
 
-.betterpayment .text-right {
+.better-payment .text-right {
 	text-align: right
 }
 
-.betterpayment .h-100 {
+.better-payment .h-100 {
 	height: 100%
 }
 
-.betterpayment svg {
+.better-payment svg {
 	font-family: "DM Sans", sans-serif
 }
 
-.betterpayment .px25 {
+.better-payment .px25 {
 	padding-right: var(--gutter-25);
 	padding-left: var(--gutter-25)
 }
 
-.betterpayment .px30 {
+.better-payment .px30 {
 	padding-right: var(--gutter-30);
 	padding-left: var(--gutter-30)
 }
 
-.betterpayment .px50 {
+.better-payment .px50 {
 	padding-right: var(--gutter-50);
 	padding-left: var(--gutter-50)
 }
 
-.betterpayment .pt30 {
+.better-payment .pt30 {
 	padding-top: var(--padding-30)
 }
 
-.betterpayment .p50 {
+.better-payment .p50 {
 	padding: var(--padding-50)
 }
 
-.betterpayment .pb50 {
+.better-payment .pb50 {
 	padding-bottom: var(--padding-50)
 }
 
-.betterpayment .pb30 {
+.better-payment .pb30 {
 	padding-bottom: var(--padding-30)
 }
 
-.betterpayment .mb50 {
+.better-payment .mb50 {
 	margin-bottom: 50px
 }
 
-.betterpayment .mr10 {
+.better-payment .mr10 {
 	margin-right: 10px
 }
 
-.betterpayment .mb30 {
+.better-payment .mb30 {
 	margin-bottom: 30px
 }
 
-.betterpayment .mt30 {
+.better-payment .mt30 {
 	margin-top: 30px
 }
 
-.betterpayment .mt0 {
+.better-payment .mt0 {
 	margin-top: 0px !important;
 }
 
-.betterpayment .mt15 {
+.better-payment .mt15 {
 	margin-top: 15px
 }
 
-.betterpayment .mt20 {
+.better-payment .mt20 {
 	margin-top: 20px
 }
 
-.betterpayment .mb20 {
+.better-payment .mb20 {
 	margin-bottom: 20px
 }
 
-.betterpayment .ml0 {
+.better-payment .ml0 {
 	margin-left: 0px;
 }
 
-.betterpayment .pl0 {
+.better-payment .pl0 {
 	padding-left: 0px !important;
 }
 
-.betterpayment .container {
+.better-payment .container {
 	padding-left: 15px;
 	padding-right: 15px
 }
 
-.betterpayment .row {
+.better-payment .row {
 	margin-left: -15px !important;
 	margin-right: -15px !important
 }
 
-.betterpayment .row>* {
+.better-payment .row>* {
 	padding-left: 15px;
 	padding-right: 15px
 }
 
 @media (max-width: 1199.98px) {
-	.betterpayment .lg-mb30 {
+	.better-payment .lg-mb30 {
 		margin-bottom: 30px
 	}
 }
 @media (max-width: 991.98px) {
-	.betterpayment .md-mb30 {
+	.better-payment .md-mb30 {
 		margin-bottom: 30px
 	}
 }
 
-.betterpayment .sidebar__tab__content {
+.better-payment .sidebar__tab__content {
 	display: none
 }
 
-.betterpayment .sidebar__tab__content.show {
+.better-payment .sidebar__tab__content.show {
 	display: block
 }
 
-.betterpayment .bp-container {
+.better-payment .bp-container {
 	padding-right: 15px;
 	padding-left: 15px
 }
 
-.betterpayment .bp-row {
+.better-payment .bp-row {
 	margin-right: -15px;
 	margin-left: -15px;
 	display: -webkit-box;
@@ -1258,32 +1258,32 @@ body {
 	flex-wrap: wrap
 }
 
-.betterpayment .bp-row>* {
+.better-payment .bp-row>* {
 	padding-left: 15px;
 	padding-right: 15px
 }
 
-.betterpayment .bp-row::after {
+.better-payment .bp-row::after {
 	content: '';
 	display: block;
 	clear: both
 }
 
-.betterpayment .bp-col {
+.better-payment .bp-col {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 100%;
 	flex: 0 0 100%;
     overflow: auto;
 }
 
-.betterpayment .bp-col-9 {
+.better-payment .bp-col-9 {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 auto;
 	flex: 0 0 auto;
 	width: calc((100% / 12) * 9)
 }
 
-.betterpayment .bp-col-3 {
+.better-payment .bp-col-3 {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 auto;
 	flex: 0 0 auto;
@@ -1291,7 +1291,7 @@ body {
 }
 
 @media (min-width: 576px) {
-    .betterpayment .bp-col-sm-6 {
+    .better-payment .bp-col-sm-6 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
@@ -1300,14 +1300,14 @@ body {
 }
 
 @media (min-width: 768px) {
-	.betterpayment .bp-col-md-6 {
+	.better-payment .bp-col-md-6 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
 		width: calc((100% / 12) * 6)
 	}
 
-	.betterpayment .bp-col-md-4 {
+	.better-payment .bp-col-md-4 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
@@ -1317,28 +1317,28 @@ body {
 }
 
 @media (min-width: 992px) {
-	.betterpayment .bp-col-lg-9 {
+	.better-payment .bp-col-lg-9 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
 		width: calc((100% / 12) * 9)
 	}
 
-	.betterpayment .bp-col-lg-8 {
+	.better-payment .bp-col-lg-8 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
 		width: calc((100% / 12) * 8)
 	}
 
-	.betterpayment .bp-col-lg-4 {
+	.better-payment .bp-col-lg-4 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
 		width: calc((100% / 12) * 4)
 	}
 
-	.betterpayment .bp-col-lg-3 {
+	.better-payment .bp-col-lg-3 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
@@ -1347,7 +1347,7 @@ body {
 }
 
 @media (min-width: 1200px) {
-	.betterpayment .bp-col-xl-3 {
+	.better-payment .bp-col-xl-3 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
@@ -1356,7 +1356,7 @@ body {
 }
 
 @media (min-width: 1200px) {
-	.betterpayment .bp-col-xl-4 {
+	.better-payment .bp-col-xl-4 {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 auto;
 		flex: 0 0 auto;
@@ -1364,26 +1364,26 @@ body {
 	}
 }
 
-.betterpayment .main__content__area {
+.better-payment .main__content__area {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex
 }
 
-.betterpayment .main__content__area .sidebar {
+.better-payment .main__content__area .sidebar {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 220px;
 	flex: 0 0 220px;
 	background: rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .main__content__area .content__area__body {
+.better-payment .main__content__area .content__area__body {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 1 auto;
 	flex: 1 1 auto
 }
 
-.betterpayment .page__title span {
+.better-payment .page__title span {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -1395,7 +1395,7 @@ body {
 	color: #2A3256
 }
 
-.betterpayment .page__title span a {
+.better-payment .page__title span a {
 	background: #FFFFFF;
 	border: 1px solid rgba(131, 133, 142, 0.3);
 	border-radius: 2px;
@@ -1412,22 +1412,22 @@ body {
 	margin-right: 15px
 }
 
-.betterpayment .page__title span a::before {
+.better-payment .page__title span a::before {
 	background: #fff
 }
 
-.betterpayment .page__title span a:hover i {
+.better-payment .page__title span a:hover i {
 	color: #fff
 }
 
-.betterpayment .page__title span a i {
+.better-payment .page__title span a i {
 	-webkit-transition: all .3s ease 0s;
 	transition: all .3s ease 0s;
 	-webkit-transition-property: color;
 	transition-property: color
 }
 
-.betterpayment .bp-tabs .tab__menu {
+.better-payment .bp-tabs .tab__menu {
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -1440,18 +1440,18 @@ body {
 	margin-bottom: 5px
 }
 
-.betterpayment .bp-tabs .tab__menu .tab__list {
+.better-payment .bp-tabs .tab__menu .tab__list {
 	margin-bottom: 5px;
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 calc(25% - 4.5px);
 	flex: 0 0 calc(25% - 4.5px)
 }
 
-.betterpayment .bp-tabs .tab__menu .tab__list:not(:last-child) {
+.better-payment .bp-tabs .tab__menu .tab__list:not(:last-child) {
 	margin-right: 6px
 }
 
-.betterpayment .bp-tabs .tab__menu .tab__list .tab__link {
+.better-payment .bp-tabs .tab__menu .tab__list .tab__link {
 	font-size: 1.6rem;
 	font-weight: 500;
 	color: #9095A2;
@@ -1468,25 +1468,25 @@ body {
 	justify-content: center
 }
 
-.betterpayment .bp-tabs .tab__menu .tab__list .tab__link.active i {
+.better-payment .bp-tabs .tab__menu .tab__list .tab__link.active i {
 	color: #fff;
 	-webkit-text-fill-color: unset
 }
 
-.betterpayment .bp-tabs .tab__menu .tab__list .tab__link i {
+.better-payment .bp-tabs .tab__menu .tab__list .tab__link i {
 	font-size: 1.6rem;
 	margin-right: 5px
 }
 
-.betterpayment .bp-tabs .tab__content__item {
+.better-payment .bp-tabs .tab__content__item {
 	display: none
 }
 
-.betterpayment .bp-tabs .tab__content__item.show {
+.better-payment .bp-tabs .tab__content__item.show {
 	display: block
 }
 
-.betterpayment .statistic {
+.better-payment .statistic {
 	background: #fff;
 	margin-bottom: 30px;
 	padding: 30px;
@@ -1505,29 +1505,29 @@ body {
 	transition-property: box-shadow, -webkit-box-shadow
 }
 
-.betterpayment .statistic:hover {
+.better-payment .statistic:hover {
 	-webkit-box-shadow: -30px 30px 150px rgba(0, 0, 0, 0.1);
 	box-shadow: -30px 30px 150px rgba(0, 0, 0, 0.1)
 }
 
-.betterpayment .statistic:hover .icon {
+.better-payment .statistic:hover .icon {
 	color: #fff
 }
 
-.betterpayment .statistic:hover .icon i {
+.better-payment .statistic:hover .icon i {
 	-webkit-text-fill-color: unset;
 	color: #fff
 }
 
-.betterpayment .statistic:hover .icon::before {
+.better-payment .statistic:hover .icon::before {
 	opacity: 0
 }
 
-.betterpayment .statistic:hover .icon::after {
+.better-payment .statistic:hover .icon::after {
 	opacity: 1
 }
 
-.betterpayment .statistic .icon {
+.better-payment .statistic .icon {
 	height: 80px;
 	width: 80px;
 	min-width: 80px;
@@ -1547,7 +1547,7 @@ body {
 	transition-property: background
 }
 
-.betterpayment .statistic .icon i {
+.better-payment .statistic .icon i {
 	color: #fff;
 	-webkit-transition: all .3s ease 0s;
 	transition: all .3s ease 0s;
@@ -1555,27 +1555,27 @@ body {
 	transition-property: color
 }
 
-.betterpayment .statistic .statistic__body h3 {
+.better-payment .statistic .statistic__body h3 {
 	font-size: var(--h3-fontsize);
 	font-weight: 700;
 	color: #2A3256
 }
 
-.betterpayment .statistic .statistic__body p {
+.better-payment .statistic .statistic__body p {
 	font-size: var(--h6-fontsize);
 	font-weight: 400;
 	color: #9095A2
 }
 
-.betterpayment .sidebar .sidebar__menu {
+.better-payment .sidebar .sidebar__menu {
 	padding: 20px 0
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item {
+.better-payment .sidebar .sidebar__menu .sidebar__item {
 	padding: 8px 0
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sidebar__link {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sidebar__link {
 	padding: 2px 20px;
 	position: relative;
 	width: 100%;
@@ -1590,15 +1590,15 @@ body {
 	color: #9095A2
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sidebar__link i {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sidebar__link i {
 	margin-right: 13px
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sidebar__link.active {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sidebar__link.active {
 	color: #2A3256
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sidebar__link.active::before {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sidebar__link.active::before {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -1610,27 +1610,27 @@ body {
 	transition: all .3s ease 0s
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sub__menu {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sub__menu {
 	padding-left: 50px;
 	margin-top: 5px;
 	display: none
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sub__menu li:not(:last-child) {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sub__menu li:not(:last-child) {
 	margin-bottom: 5px
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sub__menu li a {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sub__menu li a {
 	font-size: var(--h6-fontsize);
 	font-weight: 400;
 	color: #9095A2
 }
 
-.betterpayment .sidebar .sidebar__menu .sidebar__item .sub__menu li a.active {
+.better-payment .sidebar .sidebar__menu .sidebar__item .sub__menu li a.active {
 	color: #2A3256
 }
 
-.betterpayment .payment__options .payment__option {
+.better-payment .payment__options .payment__option {
 	padding: var(--padding-30);
 	display: -webkit-box;
 	display: -ms-flexbox;
@@ -1643,65 +1643,65 @@ body {
 	align-items: center
 }
 
-.betterpayment .payment__options .payment__option:not(:last-child) {
+.better-payment .payment__options .payment__option:not(:last-child) {
 	border-bottom: 1px solid rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .payment__options .payment__option:first-child {
+.better-payment .payment__options .payment__option:first-child {
 	padding-top: 45px
 }
 
-.betterpayment .payment__options .payment__option:last-child {
+.better-payment .payment__options .payment__option:last-child {
 	padding-bottom: 45px
 }
 
-.betterpayment .payment__options .payment__option .payment__option__content {
+.better-payment .payment__options .payment__option .payment__option__content {
 	padding-right: 15px
 }
 
-.betterpayment .payment__options .payment__option .payment__option__content h4 {
+.better-payment .payment__options .payment__option .payment__option__content h4 {
 	font-size: var(--h4-fontsize);
 	font-weight: 700;
 	color: #2A3256;
 	margin-bottom: 5px
 }
 
-.betterpayment .payment__options .payment__option .payment__option__content p {
+.better-payment .payment__options .payment__option .payment__option__content p {
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #9095A2
 }
 
-.betterpayment .payment__options .payment__option .active__status.input__wrap {
+.better-payment .payment__options .payment__option .active__status.input__wrap {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 250px;
 	flex: 0 0 250px
 }
 
-.betterpayment .payment__options .payment__option .active__status .bp-select select {
+.better-payment .payment__options .payment__option .active__status .bp-select select {
 	min-width: 80px;
 	background: #fff
 }
 
-.betterpayment label {
+.better-payment label {
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #2A3256
 }
 
-.betterpayment .bp-switch input {
+.better-payment .bp-switch input {
 	display: none
 }
 
-.betterpayment .bp-switch input:checked~.switch__btn {
+.better-payment .bp-switch input:checked~.switch__btn {
 	background-color: #6E58F7
 }
 
-.betterpayment .bp-switch input:checked~.switch__btn::before {
+.better-payment .bp-switch input:checked~.switch__btn::before {
 	left: 23px
 }
 
-.betterpayment .bp-switch .switch__btn {
+.better-payment .bp-switch .switch__btn {
 	height: 20px;
 	width: 40px;
 	border-radius: 20px;
@@ -1715,7 +1715,7 @@ body {
 	cursor: pointer
 }
 
-.betterpayment .bp-switch .switch__btn:before {
+.better-payment .bp-switch .switch__btn:before {
 	position: absolute;
 	top: 3px;
 	left: 3px;
@@ -1728,11 +1728,11 @@ body {
 	transition: all .3s ease 0s
 }
 
-.betterpayment .bp-select {
+.better-payment .bp-select {
 	position: relative
 }
 
-.betterpayment .bp-select:before {
+.better-payment .bp-select:before {
 	position: absolute;
 	bottom: 10px;
 	right: 12px;
@@ -1743,7 +1743,7 @@ body {
 	pointer-events: none
 }
 
-.betterpayment .bp-select select {
+.better-payment .bp-select select {
 	width: 100%;
 	max-width: 100%;
 	border: 1px solid #C5C7D3;
@@ -1758,7 +1758,7 @@ body {
 	background: #F7F8FA
 }
 
-.betterpayment .form__control {
+.better-payment .form__control {
 	background: #F7F8FA;
 	border: 1px solid #C5C7D3;
 	border-radius: 5px;
@@ -1773,40 +1773,40 @@ body {
 	transition-property: background, border-color
 }
 
-.betterpayment .form__control::-webkit-input-placeholder {
+.better-payment .form__control::-webkit-input-placeholder {
 	color: #9095A2
 }
 
-.betterpayment .form__control:-moz-placeholder {
+.better-payment .form__control:-moz-placeholder {
 	color: #9095A2
 }
 
-.betterpayment .form__control::-moz-placeholder {
+.better-payment .form__control::-moz-placeholder {
 	color: #9095A2
 }
 
-.betterpayment .form__control:-ms-input-placeholder {
+.better-payment .form__control:-ms-input-placeholder {
 	color: #9095A2
 }
 
-.betterpayment .form__control:focus {
+.better-payment .form__control:focus {
 	border-color: rgba(110, 88, 247, 0.5);
 	background: #fff
 }
 
-.betterpayment textarea.form__control {
+.better-payment textarea.form__control {
 	height: 120px;
 	resize: none;
 	padding-top: 13px;
 	font-family: "DM Sans", sans-serif
 }
 
-.betterpayment .feature__card__wrapper {
+.better-payment .feature__card__wrapper {
 	padding-top: 30px;
 	height: 100%
 }
 
-.betterpayment .feature__card {
+.better-payment .feature__card {
 	padding: 30px;
 	background: #fff;
 	-webkit-transition: all .3s ease 0s;
@@ -1819,41 +1819,41 @@ body {
 	height: 100%
 }
 
-.betterpayment .feature__card:hover {
+.better-payment .feature__card:hover {
 	-webkit-box-shadow: -30px 30px 150px rgba(0, 0, 0, 0.1);
 	box-shadow: -30px 30px 150px rgba(0, 0, 0, 0.1)
 }
 
-.betterpayment .feature__card .icon {
+.better-payment .feature__card .icon {
 	font-size: 36px;
 	margin-bottom: 5px
 }
 
-.betterpayment .feature__card h3 {
+.better-payment .feature__card h3 {
 	font-size: var(--h3-fontsize);
 	font-weight: 700;
 	color: #2A3256;
 	margin-bottom: 15px
 }
 
-.betterpayment .feature__card p {
+.better-payment .feature__card p {
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #9095A2;
 	margin-bottom: 20px
 }
 
-.betterpayment .mailing__option .input__wrap {
+.better-payment .mailing__option .input__wrap {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex
 }
 
-.betterpayment .mailing__option .input__wrap:not(:last-child) {
+.better-payment .mailing__option .input__wrap:not(:last-child) {
 	margin-bottom: 30px
 }
 
-.betterpayment .mailing__option .input__wrap .title {
+.better-payment .mailing__option .input__wrap .title {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 180px;
 	flex: 0 0 180px;
@@ -1863,32 +1863,32 @@ body {
 	color: #2A3256
 }
 
-.betterpayment .mailing__option .input__wrap .input__area {
+.better-payment .mailing__option .input__wrap .input__area {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 1 auto;
 	flex: 1 1 auto
 }
 
-.betterpayment .mailing__option .input__wrap .input__area .bp-select,
-.betterpayment .mailing__option .input__wrap .input__area .form__control {
+.better-payment .mailing__option .input__wrap .input__area .bp-select,
+.better-payment .mailing__option .input__wrap .input__area .form__control {
 	max-width: 330px
 }
 
-.betterpayment .mailing__option .input__wrap .input__area p {
+.better-payment .mailing__option .input__wrap .input__area p {
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #9095A2;
 	margin-top: 7px
 }
 
-.betterpayment .go__premium h3 {
+.better-payment .go__premium h3 {
 	font-size: var(--h3-fontsize);
 	font-weight: 700;
 	color: #2A3256;
 	margin-bottom: 15px
 }
 
-.betterpayment .go__premium p {
+.better-payment .go__premium p {
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #9095A2;
@@ -1896,22 +1896,22 @@ body {
 	max-width: 700px
 }
 
-.betterpayment .transactions {
+.better-payment .transactions {
 	background: #fff;
     overflow: auto;
 }
 
-.betterpayment .transaction__filter {
+.better-payment .transaction__filter {
 	padding: 50px 50px 10px
 }
 
 @media all and (max-width: 1399.98px) {
-    .betterpayment .transaction__filter {
+    .better-payment .transaction__filter {
         padding: 30px 30px 10px
     }
 }
 
-.betterpayment .transaction__filter form {
+.better-payment .transaction__filter form {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -1921,12 +1921,12 @@ body {
 }
 
 @media all and (max-width: 1399.98px) {
-    .betterpayment .transaction__filter form {
+    .better-payment .transaction__filter form {
         flex-wrap: wrap;
     }
 }
 
-.betterpayment .transaction__filter form>* {
+.better-payment .transaction__filter form>* {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 1 20%;
 	flex: 0 1 20%;
@@ -1934,46 +1934,46 @@ body {
 }
 
 @media all and (max-width: 1399.98px) {
-    .betterpayment .transaction__filter form>* {
+    .better-payment .transaction__filter form>* {
         flex: 0 1 calc(25% - 23px);
     }
-    .betterpayment .transaction__filter form>*:nth-child(4) {
+    .better-payment .transaction__filter form>*:nth-child(4) {
         margin-right: 0;
     }
 }
 
 @media all and (max-width: 767.98px) {
-    .betterpayment .transaction__filter form>* {
+    .better-payment .transaction__filter form>* {
         flex: 0 1 calc(33.33% - 14px);
         margin-right: 20px;
     }
-    .betterpayment .transaction__filter form>*:nth-child(4) {
+    .better-payment .transaction__filter form>*:nth-child(4) {
         margin-right: 20px;
     }
-    .betterpayment .transaction__filter form>*:nth-child(3n) {
+    .better-payment .transaction__filter form>*:nth-child(3n) {
         margin-right: 0;
     }
 }
 @media all and (max-width: 575.98px) {
-    .betterpayment .transaction__filter {
+    .better-payment .transaction__filter {
         padding: 20px 20px 0;
     }
-    .betterpayment .transaction__filter form>* {
+    .better-payment .transaction__filter form>* {
         flex: 0 1 calc(50% - 10px);
         margin-right: 20px;
     }
-    .betterpayment .transaction__filter form>*:nth-child(4) {
+    .better-payment .transaction__filter form>*:nth-child(4) {
         margin-right: 20px;
     }
-    .betterpayment .transaction__filter form>*:nth-child(3n) {
+    .better-payment .transaction__filter form>*:nth-child(3n) {
         margin-right: 20px;
     }
-    .betterpayment .transaction__filter form>*:nth-child(2n) {
+    .better-payment .transaction__filter form>*:nth-child(2n) {
         margin-right: 0;
     }
 }
 
-.betterpayment .transaction__filter form button.button {
+.better-payment .transaction__filter form button.button {
 	margin-bottom: 20px;
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 auto;
@@ -1981,11 +1981,11 @@ body {
 	margin-right: 0
 }
 
-.betterpayment .transaction__table {
+.better-payment .transaction__table {
     min-width: 979px;
 }
 
-.betterpayment .transaction__table .table__row {
+.better-payment .transaction__table .table__row {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2001,100 +2001,100 @@ body {
 	transition-property: box-shadow, -webkit-box-shadow
 }
 
-.betterpayment .transaction__table .table__row:not(.row__head):not(:last-child) {
+.better-payment .transaction__table .table__row:not(.row__head):not(:last-child) {
 	border-bottom: 1px solid rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .transaction__table .table__row:hover:not(.row__head) {
+.better-payment .transaction__table .table__row:hover:not(.row__head) {
 	-webkit-box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.03);
 	box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.03)
 }
 
-.betterpayment .transaction__table .table__row:last-child {
+.better-payment .transaction__table .table__row:last-child {
 	padding-bottom: 10px
 }
 
-.betterpayment .transaction__table .table__row.row__head {
+.better-payment .transaction__table .table__row.row__head {
 	background: rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .transaction__table .table__row .table__col {
+.better-payment .transaction__table .table__row .table__col {
 	padding: 10px 5px;
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #2A3256
 }
 
-.betterpayment .transaction__table .table__row .table__col p {
+.better-payment .transaction__table .table__row .table__col p {
     word-break: break-all;
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__head {
+.better-payment .transaction__table .table__row .table__col.col__head {
 	font-weight: 600
 }
 
-.betterpayment .transaction__table .table__row .table__col:first-child {
+.better-payment .transaction__table .table__row .table__col:first-child {
 	padding-left: 50px
 }
 
-.betterpayment .transaction__table .table__row .table__col:last-child {
+.better-payment .transaction__table .table__row .table__col:last-child {
 	padding-right: 50px
 }
 
 @media all and (max-width: 1399.98px) {    
-    .betterpayment .transaction__table .table__row .table__col:first-child {
+    .better-payment .transaction__table .table__row .table__col:first-child {
         padding-left: 30px
     }
-    .betterpayment .transaction__table .table__row .table__col:last-child {
+    .better-payment .transaction__table .table__row .table__col:last-child {
         padding-right: 30px
     }
 }
 @media all and (max-width: 575.98px) {    
-    .betterpayment .transaction__table .table__row .table__col:first-child {
+    .better-payment .transaction__table .table__row .table__col:first-child {
         padding-left: 20px
     }
-    .betterpayment .transaction__table .table__row .table__col:last-child {
+    .better-payment .transaction__table .table__row .table__col:last-child {
         padding-right: 20px
     }
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__name {
+.better-payment .transaction__table .table__row .table__col.col__name {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 1 170px;
 	flex: 1 1 170px
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__email {
+.better-payment .transaction__table .table__row .table__col.col__email {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 1 200px;
 	flex: 1 1 200px
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__amount {
+.better-payment .transaction__table .table__row .table__col.col__amount {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 0 120px;
 	flex: 1 0 120px
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__trans {
+.better-payment .transaction__table .table__row .table__col.col__trans {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 1 260px;
 	flex: 1 1 260px
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__source {
+.better-payment .transaction__table .table__row .table__col.col__source {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 0 90px;
 	flex: 1 0 90px
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__status {
+.better-payment .transaction__table .table__row .table__col.col__status {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 0 80px;
 	flex: 1 0 80px
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__action {
+.better-payment .transaction__table .table__row .table__col.col__action {
 	-webkit-box-flex: 0;
 	-ms-flex: 0 0 150px;
 	flex: 0 0 150px;
@@ -2106,24 +2106,24 @@ body {
 	justify-content: flex-end
 }
 
-.betterpayment .transaction__table .table__row .table__col.col__action .button {
+.better-payment .transaction__table .table__row .table__col.col__action .button {
 	border-radius: 5px
 }
 
-.betterpayment .transaction__info__wrap {
+.better-payment .transaction__info__wrap {
 	background: #fff
 }
 
-.betterpayment .transaction__info__wrap .transaction__info {
+.better-payment .transaction__info__wrap .transaction__info {
 	/* padding: var(--padding-50) */
 	padding: var(--padding-30)
 }
 
-.betterpayment .transaction__info__wrap .transaction__info:not(:last-child) {
+.better-payment .transaction__info__wrap .transaction__info:not(:last-child) {
 	border-bottom: 1px solid rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .info__header {
+.better-payment .transaction__info__wrap .transaction__info .info__header {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2133,7 +2133,7 @@ body {
 	margin-bottom: 10px
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .info__header .title {
+.better-payment .transaction__info__wrap .transaction__info .info__header .title {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2146,25 +2146,25 @@ body {
 	color: #2A3256
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .info__header .title i {
+.better-payment .transaction__info__wrap .transaction__info .info__header .title i {
 	margin-right: 10px
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations {
+.better-payment .transaction__info__wrap .transaction__info .informations {
 	padding: 0 0 0 30px;
 	margin: 0
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations.informations__edit .edit__input__wrap span {
+.better-payment .transaction__info__wrap .transaction__info .informations.informations__edit .edit__input__wrap span {
 	width: 120px
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations.informations__edit .edit__input__wrap .form__control,
-.betterpayment .transaction__info__wrap .transaction__info .informations.informations__edit .edit__input__wrap .bp-select {
+.better-payment .transaction__info__wrap .transaction__info .informations.informations__edit .edit__input__wrap .form__control,
+.better-payment .transaction__info__wrap .transaction__info .informations.informations__edit .edit__input__wrap .bp-select {
 	width: 300px
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations li {
+.better-payment .transaction__info__wrap .transaction__info .informations li {
 	font-size: 1.6rem;
 	font-weight: 400;
 	color: #9095A2;
@@ -2176,41 +2176,41 @@ body {
 	align-items: center
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations li:not(:last-child) {
+.better-payment .transaction__info__wrap .transaction__info .informations li:not(:last-child) {
 	margin-bottom: 12px
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations li span {
+.better-payment .transaction__info__wrap .transaction__info .informations li span {
 	color: #2A3256;
 	margin-right: 7px;
 }
 @media all and (max-width: 575.98px) {
-    .betterpayment .transaction__info__wrap .transaction__info .informations li {
+    .better-payment .transaction__info__wrap .transaction__info .informations li {
         display: block;
         font-size: 14px;
     }
-    .betterpayment .transaction__info__wrap .transaction__info .informations li span {
+    .better-payment .transaction__info__wrap .transaction__info .informations li span {
         word-break: break-all;
     }
-    .betterpayment .transaction__info__wrap .transaction__info .informations li span:first-child {
+    .better-payment .transaction__info__wrap .transaction__info .informations li span:first-child {
         display: block;
     }
 }
 
-.betterpayment .transaction__info__wrap .transaction__info .informations li span:first-child {
+.better-payment .transaction__info__wrap .transaction__info .informations li span:first-child {
     width: 150px;
 }
 
-.betterpayment .payment__info {
+.better-payment .payment__info {
 	background: #fff
 }
 
-.betterpayment .payment__info .payment__getway {
+.better-payment .payment__info .payment__getway {
 	padding: var(--padding-30);
 	border-bottom: 1px solid rgba(110, 88, 247, 0.1)
 }
 
-.betterpayment .payment__info .payment__getway .title {
+.better-payment .payment__info .payment__getway .title {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2223,11 +2223,11 @@ body {
 	color: #2A3256
 }
 
-.betterpayment .payment__info .payment__getway .title i {
+.better-payment .payment__info .payment__getway .title i {
 	margin-right: 10px
 }
 
-.betterpayment .payment__info .payment__getway p {
+.better-payment .payment__info .payment__getway p {
 	padding-left: 30px;
 	font-size: 1.4rem;
 	font-weight: 400;
@@ -2235,15 +2235,15 @@ body {
     word-break: break-all;
 }
 
-.betterpayment .payment__info .payment__getway p:not(:last-child) {
+.better-payment .payment__info .payment__getway p:not(:last-child) {
 	margin-bottom: 10px
 }
 
-.betterpayment .payment__info .payment__getway p span {
+.better-payment .payment__info .payment__getway p span {
 	color: #9095A2
 }
 
-.betterpayment .payment__info .payment__getway .pay__by {
+.better-payment .payment__info .payment__getway .pay__by {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2251,19 +2251,19 @@ body {
 	margin-bottom: 15px
 }
 
-.betterpayment .payment__info .payment__getway .pay__by label {
+.better-payment .payment__info .payment__getway .pay__by label {
 	margin-right: 10px
 }
 
-.betterpayment .payment__info .payment__getway .pay__by label input {
+.better-payment .payment__info .payment__getway .pay__by label input {
 	display: none
 }
 
-.betterpayment .payment__info .payment__getway .pay__by label input:checked~span {
+.better-payment .payment__info .payment__getway .pay__by label input:checked~span {
 	border-color: #6E58F7
 }
 
-.betterpayment .payment__info .payment__getway .pay__by label span {
+.better-payment .payment__info .payment__getway .pay__by label span {
 	background: #F7F8FA;
 	border-radius: 5px;
 	border: 1px solid transparent;
@@ -2277,15 +2277,15 @@ body {
 	transition-property: border
 }
 
-.betterpayment .payment__info .payment__getway .pay__by label span img {
+.better-payment .payment__info .payment__getway .pay__by label span img {
 	max-height: 100%
 }
 
-.betterpayment .payment__info .email__activity {
+.better-payment .payment__info .email__activity {
 	padding: 30px 0
 }
 
-.betterpayment .payment__info .email__activity .title {
+.better-payment .payment__info .email__activity .title {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2299,11 +2299,11 @@ body {
 	color: #2A3256
 }
 
-.betterpayment .payment__info .email__activity .title i {
+.better-payment .payment__info .email__activity .title i {
 	margin-right: 10px
 }
 
-.betterpayment .payment__info .email__activity .activity__list li {
+.better-payment .payment__info .email__activity .activity__list li {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
@@ -2320,43 +2320,43 @@ body {
 	transition-property: background
 }
 
-.betterpayment .payment__info .email__activity .activity__list li:hover {
+.better-payment .payment__info .email__activity .activity__list li:hover {
 	background: #F7F8FA
 }
 
-.betterpayment .payment__info .email__activity .activity__list li:hover .action .button {
+.better-payment .payment__info .email__activity .activity__list li:hover .action .button {
 	opacity: 1
 }
 
-.betterpayment .payment__info .email__activity .activity__list li .content {
+.better-payment .payment__info .email__activity .activity__list li .content {
 	padding-left: 30px;
 	position: relative
 }
 
-.betterpayment .payment__info .email__activity .activity__list li .content i {
+.better-payment .payment__info .email__activity .activity__list li .content i {
 	position: absolute;
 	top: 3px;
 	left: 0
 }
 
-.betterpayment .payment__info .email__activity .activity__list li .content h5 {
+.better-payment .payment__info .email__activity .activity__list li .content h5 {
 	font-size: var(--h6-fontsize);
 	font-weight: 400;
 	color: #2A3256;
     word-break: break-all;
 }
 
-.betterpayment .payment__info .email__activity .activity__list li .content p {
+.better-payment .payment__info .email__activity .activity__list li .content p {
 	font-size: 1.4rem;
 	font-weight: 400;
 	color: #9095A2
 }
 
-.betterpayment .payment__info .email__activity .activity__list li .action {
+.better-payment .payment__info .email__activity .activity__list li .action {
 	font-size: 0
 }
 
-.betterpayment .payment__info .email__activity .activity__list li .action .button {
+.better-payment .payment__info .email__activity .activity__list li .action .button {
 	border-radius: 5px;
 	opacity: 0;
 	-webkit-transition: all .3s ease 0s;
@@ -2365,20 +2365,20 @@ body {
 	transition-property: opacity
 }
 
-.betterpayment .pagination ul {
+.better-payment .pagination ul {
 	text-align: right;
 }
 
-.betterpayment .pagination ul li{
+.better-payment .pagination ul li{
 	display: inline-block;
 }
 
-.betterpayment .pagination ul li:not(:last-child) {
+.better-payment .pagination ul li:not(:last-child) {
 	margin-right: 10px
 }
 
-.betterpayment .pagination ul li a,
-.betterpayment .pagination ul li span {
+.better-payment .pagination ul li a,
+.better-payment .pagination ul li span {
 	background: #FFFFFF;
 	border: 1px solid rgba(131, 133, 142, 0.3);
 	border-radius: 2px;
@@ -2394,35 +2394,35 @@ body {
 	z-index: 1
 }
 
-.betterpayment .pagination .showing-entities-html {
+.better-payment .pagination .showing-entities-html {
 	font-size: 1.4rem;
 	color: #9095A2;
 }
 
-.betterpayment .pagination ul li a::before,
-.betterpayment .pagination ul li span::before {
+.better-payment .pagination ul li a::before,
+.better-payment .pagination ul li span::before {
 	background: #fff
 }
 
-.betterpayment .pagination ul li a.active,
-.betterpayment .pagination ul li span.active {
+.better-payment .pagination ul li a.active,
+.better-payment .pagination ul li span.active {
 	border: 0
 }
 
-.betterpayment .pagination ul li a.active::before,
-.betterpayment .pagination ul li span.active::before {
+.better-payment .pagination ul li a.active::before,
+.better-payment .pagination ul li span.active::before {
 	background: transparent
 }
 
-.betterpayment .pagination ul li a:hover i,
-.betterpayment .pagination ul li a.active i,
-.betterpayment .pagination ul li span:hover i,
-.betterpayment .pagination ul li span.active i {
+.better-payment .pagination ul li a:hover i,
+.better-payment .pagination ul li a.active i,
+.better-payment .pagination ul li span:hover i,
+.better-payment .pagination ul li span.active i {
 	color: #fff
 }
 
-.betterpayment .pagination ul li a i,
-.betterpayment .pagination ul li span i {
+.better-payment .pagination ul li a i,
+.better-payment .pagination ul li span i {
 	font-size: 1.2rem;
 	color: #9095A2;
 	-webkit-transition: all .3s ease 0s;
@@ -2431,27 +2431,27 @@ body {
 	transition-property: color
 }
 
-.betterpayment .bp-d-none,
-.betterpayment .payment__option.bp-d-none {
+.better-payment .bp-d-none,
+.better-payment .payment__option.bp-d-none {
     display: none;
 }
 
-.betterpayment .bp-d-block,
-.betterpayment .payment__option.bp-d-block {
+.better-payment .bp-d-block,
+.better-payment .payment__option.bp-d-block {
     display: block;
 }
 
-.betterpayment .email-additional-headers-content {
+.better-payment .email-additional-headers-content {
     display: none;
 }
 
-.wp-admin.toplevel_page_betterpayment-settings #wpcontent,
-.wp-admin.betterpayment_page_betterpayment-transactions #wpcontent{
+.wp-admin.toplevel_page_better-payment-settings #wpcontent,
+.wp-admin.better-payment_page_better-payment-transactions #wpcontent{
     padding-left: 0;    
 }
 
-.wp-admin.toplevel_page_betterpayment-settings #wpbody-content,
-.wp-admin.betterpayment_page_betterpayment-transactions #wpbody-content {
+.wp-admin.toplevel_page_better-payment-settings #wpbody-content,
+.wp-admin.better-payment_page_better-payment-transactions #wpbody-content {
     padding-bottom: 0;
 }
 
@@ -2459,13 +2459,37 @@ body {
     top: 33px;
 }
 
-.betterpayment .bp-copy-clipboard {
+.better-payment .bp-copy-clipboard {
 	width: 15px;
 	margin-left: 5px;
 	margin-right: 5px;
 	cursor: pointer;
 }
 
-.betterpayment .bp-copy-clipboard-input {
+.better-payment .bp-copy-clipboard-input {
 	visibility: visible;
+}
+
+.better-payment .bp-text-black {
+	color: #000 !important;
+}
+
+.better-payment .single-transaction-id-copy-wrap #bp_copy_clipboard_input_2 {
+	margin-right: 8px;
+}
+.better-payment .bp-border-danger {
+    border: 1px solid #ff0000 !important;
+}
+
+.better-payment .setup-content .payment-configuration-title {
+	margin: 40px ​30px 10px 30p;
+}
+
+.better-payment .better_payment_settings_opt_in {
+	height: 2rem;
+	width: 2rem;
+}
+.better-payment .better_payment_settings_opt_in[type=checkbox]:checked::before {
+	height: 2rem;
+	width: 2rem;
 }

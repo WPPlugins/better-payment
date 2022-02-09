@@ -5,13 +5,13 @@
  * using wordpress functionality 
  * get_option and update_option.
  */
-class BetterPayment_DB
+class Better_Payment_DB
 {
     public static function get_table_name()
     {
         global $wpdb;
 
-        $table   = "{$wpdb->prefix}betterpayment";
+        $table   = "{$wpdb->prefix}better_payment";
         return $table;
     }
     /**
@@ -22,38 +22,43 @@ class BetterPayment_DB
      */
     public static function default_settings()
     {
-        return apply_filters('betterpayment_option_default_settings', array(
-            'betterpayment_settings_general_general_stripe' => esc_html__('yes', 'better-payment'),
-            'betterpayment_settings_general_general_paypal' => esc_html__('yes', 'better-payment'),
-            'betterpayment_settings_general_general_email' => esc_html__('yes', 'better-payment'),
-            'betterpayment_settings_general_general_currency' => esc_html__('USD', 'better-payment'),
+        return apply_filters('better_payment_option_default_settings', array(
+            'better_payment_settings_general_general_stripe' => esc_html__('yes', 'better-payment'),
+            'better_payment_settings_general_general_paypal' => esc_html__('yes', 'better-payment'),
+            'better_payment_settings_general_general_email' => esc_html__('yes', 'better-payment'),
+            'better_payment_settings_general_general_currency' => esc_html__('USD', 'better-payment'),
 
-            'betterpayment_settings_general_email_to' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_subject' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_message_admin' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_from_email' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_from_name' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_reply_to' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_cc' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_bcc' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_send_as' => esc_html__('html', 'better-payment'),
+            'better_payment_settings_general_email_to' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_subject' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_message_admin' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_from_email' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_from_name' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_reply_to' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_cc' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_bcc' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_send_as' => esc_html__('html', 'better-payment'),
 
-            'betterpayment_settings_general_email_subject_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_message_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_from_email_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_from_name_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_reply_to_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_cc_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_bcc_customer' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_general_email_send_as_customer' => esc_html__('html', 'better-payment'),
+            'better_payment_settings_general_email_subject_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_message_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_from_email_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_from_name_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_reply_to_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_cc_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_bcc_customer' => esc_html__('', 'better-payment'),
+            'better_payment_settings_general_email_send_as_customer' => esc_html__('html', 'better-payment'),
 
-            'betterpayment_settings_payment_stripe_live_mode' => esc_html__('no', 'better-payment'),
-            'betterpayment_settings_payment_stripe_live_public' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_payment_stripe_live_secret' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_payment_stripe_test_public' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_payment_stripe_test_secret' => esc_html__('', 'better-payment'),
-            'betterpayment_settings_payment_paypal_live_mode' => esc_html__('no', 'better-payment'),
-            'betterpayment_settings_payment_paypal_email' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_stripe_live_mode' => esc_html__('no', 'better-payment'),
+            'better_payment_settings_payment_stripe_live_public' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_stripe_live_secret' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_stripe_test_public' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_stripe_test_secret' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paypal_live_mode' => esc_html__('no', 'better-payment'),
+            'better_payment_settings_payment_paypal_email' => esc_html__('', 'better-payment'),            
+            'better_payment_settings_opt_in' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paypal_live_client_id' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paypal_test_client_id' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paypal_live_secret' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paypal_test_secret' => esc_html__('', 'better-payment'),
         ));
     }
     /**
@@ -64,7 +69,7 @@ class BetterPayment_DB
      */
     public static function get_settings($name = '')
     {
-        $settings = get_option('betterpayment_settings', true);
+        $settings = get_option('better_payment_settings', true);
         $default = self::default_settings();
         if (!empty($name) && isset($settings[$name])) {
             return $settings[$name];
@@ -90,11 +95,11 @@ class BetterPayment_DB
         if (!empty($key)) {
             return update_option($key, $value);
         }
-        return update_option('betterpayment_settings', $value);
+        return update_option('better_payment_settings', $value);
     }
 
     /**
-     * Get all transactions from betterpayment table.
+     * Get all transactions from better payment table.
      *
      * @param string $args
      * @return array
@@ -233,7 +238,7 @@ class BetterPayment_DB
     }
 
     /**
-     * Get transaction details from betterpayment table.
+     * Get transaction details from better payment table.
      *
      * @param string $args
      * @return object 

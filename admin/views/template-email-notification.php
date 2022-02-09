@@ -79,7 +79,7 @@
                     <p> <?php _e('Thank you! We just received your payment', 'better-payment') ?> 😎.</p>
                     <?php else : ?>
                     <p style="color: #222;"> <?php _e('Howdy,', 'better-payment') ?> <span class="username" style="display: none;"> <?php _e('Admin', 'better-payment') ?> </span></p>
-                    <p> <?php _e('Good news! New BetterPayment transaction just occured', 'better-payment') ?> 😎.</p>
+                    <p> <?php _e('Good news! New Better Payment transaction just occured', 'better-payment') ?> 😎.</p>
                     <?php endif; ?>    
 
                     <?php if( !$is_empty_email_body ) : ?>
@@ -115,19 +115,19 @@
         color: #9095A2;
         font-size: 14px;
         line-height: 1.7;
-        "> <?php _e('@BetterPayment. Pay Easy, Pay Safe!', 'better-payment') ?> </p>
+        "> <?php _e('@Better Payment. Pay Easy, Pay Safe!', 'better-payment') ?> </p>
         <p style="margin-bottom: 20px;
         color: #9095A2;
         font-size: 14px;
         line-height: 1.7;
-        "> <?php _e('Feel free to suggest us and make BetterPayment even better', 'better-payment') ?> &#128525;</p>
+        "> <?php _e('Feel free to suggest us and make Better Payment even better', 'better-payment') ?> &#128525;</p>
         <p style="text-align: center;padding-top: 10px;
         color: #9095A2;
         margin-bottom: 10px;
         font-size: 14px;
         line-height: 1.7;
         "> <?php _e('Powered By', 'better-payment') ?>
-            <br><img src="<?php echo esc_url(WPBP_ADMIN_ASSET_URL . 'img/logo.svg'); ?>" alt="BetterPayment">
+            <br><img src="<?php echo esc_url(BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/logo.svg'); ?>" alt="Better Payment">
         </p>
     </div>
 </div>

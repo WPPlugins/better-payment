@@ -1,12 +1,12 @@
 (function ($) {
     "use strict";
 
-    $(".betterpayment-stripe-bt").on('click', function (e) {
+    $(".better-payment-stripe-bt").on('click', function (e) {
         e.preventDefault();
         const id = $("#" + this.form.id);
         const $form = $(id);
         const $this = $(this);
-        const setting_data = $form.data('betterpayment');
+        const setting_data = $form.data('better-payment');
         const fields = $form.serializeObject();
 
         let betterFormValidated = betterFormValidation(this.form, fields);
@@ -33,11 +33,11 @@
         $(this).html('Submitting <span class="elementor-control-spinner">&nbsp;<i class="eicon-spinner eicon-animation-spin"></i>&nbsp;</span>')
 
         $.ajax({
-            url: betterpayment.ajax_url,
+            url: betterPayment.ajax_url,
             type: "post",
             data: {
-                action: "betterpayment_stripe_get_token",
-                security: betterpayment.nonce,
+                action: "better_payment_stripe_get_token",
+                security: betterPayment.nonce,
                 fields: fields,
                 setting_data: setting_data,
             },
@@ -63,7 +63,7 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     }
 
-    $(".betterpayment-paypal-bt").on('click', function (e) {
+    $(".better-payment-paypal-bt").on('click', function (e) {
         const id = $("#" + this.form.id),
             $form = $(id),
             payment_info = $(this).data("paypal-info"),
@@ -135,7 +135,7 @@
 
     $(window).on('elementor/frontend/init', () => {
 
-        const BetterPaymentStripe = elementorModules.frontend.handlers.Base.extend({
+        const Better_Payment_Stripe = elementorModules.frontend.handlers.Base.extend({
             getDefaultSettings: function getDefaultSettings() {
                 return {
                     selectors: {
@@ -164,12 +164,12 @@
             },
         });
 
-        const BetterPaymentHandler = ($element) => {
-            elementorFrontend.elementsHandler.addHandler(BetterPaymentStripe, {
+        const Better_Payment_Handler = ($element) => {
+            elementorFrontend.elementsHandler.addHandler(Better_Payment_Stripe, {
                 $element,
             });
         };
-        elementorFrontend.hooks.addAction('frontend/element_ready/form.default', BetterPaymentHandler);
+        elementorFrontend.hooks.addAction('frontend/element_ready/form.default', Better_Payment_Handler);
         
         if(typeof elementor != 'undefined'){
            
@@ -177,31 +177,31 @@
 
                 elementor.hooks.addFilter('elementor_pro/forms/content_template/item', function(item, i, settings){
                     let bp_field_pay_amount = 'pay_amount';
-                    let betterpayment_pay_amount_enable_settings = '';
+                    let better_payment_pay_amount_enable_settings = '';
 
-                    if(typeof settings.betterpayment_pay_amount_enable !== 'undefined'){
-                        betterpayment_pay_amount_enable_settings = settings.betterpayment_pay_amount_enable;
+                    if(typeof settings.better_payment_pay_amount_enable !== 'undefined'){
+                        better_payment_pay_amount_enable_settings = settings.better_payment_pay_amount_enable;
                     }
                     console,l
-                    if(typeof item.field_type !== 'undefined' && item.field_type == bp_field_pay_amount && betterpayment_pay_amount_enable_settings === 'yes' ){
+                    if(typeof item.field_type !== 'undefined' && item.field_type == bp_field_pay_amount && better_payment_pay_amount_enable_settings === 'yes' ){
                         let bp_field_label = item.field_label;
                         let bp_field_placeholder = typeof item.bp_placeholder !== 'undefined' ? item.bp_placeholder : '';
-                        let betterpayment_form_currency = 'USD';
+                        let better_payment_form_currency = 'USD';
                         
                         if(settings.submit_actions.includes('stripe')){
-                            betterpayment_form_currency = (typeof settings.betterpayment_form_stripe_currency !== 'undefined') ? settings.betterpayment_form_stripe_currency : betterpayment_form_currency;
+                            better_payment_form_currency = (typeof settings.better_payment_form_stripe_currency !== 'undefined') ? settings.better_payment_form_stripe_currency : better_payment_form_currency;
                         }else if(settings.submit_actions.includes('paypal')){
-                            betterpayment_form_currency = (typeof settings.betterpayment_form_paypal_currency !== 'undefined') ? settings.betterpayment_form_paypal_currency : betterpayment_form_currency;
+                            better_payment_form_currency = (typeof settings.better_payment_form_paypal_currency !== 'undefined') ? settings.better_payment_form_paypal_currency : better_payment_form_currency;
                         }
 
-                        let betterpayment_form_currency_symbol = get_currency_symbols(betterpayment_form_currency);
+                        let better_payment_form_currency_symbol = get_currency_symbols(better_payment_form_currency);
 
                         let bp_pay_amount_label = `<label for="form-field-${bp_field_pay_amount}" class="elementor-field-label">${bp_field_label}</label>`;
                         let bp_pay_amount_input = `<input type="number" name="form_fields[${bp_field_pay_amount}]" id="form-field-${bp_field_pay_amount}" class="elementor-field elementor-size-sm elementor-field-textual bp-elementor-field-textual-amount" min="${item.bp_field_min}" max="${item.bp_field_max}" placeholder="${bp_field_placeholder}" >`;
             
                         let pay_amount_input_group = `  <div class="bp-input-group mb-2">
                                                             <div class="bp-input-group-prepend">
-                                                                <div class="bp-input-group-text" title="${betterpayment_form_currency}">${betterpayment_form_currency_symbol}</div>
+                                                                <div class="bp-input-group-text" title="${better_payment_form_currency}">${better_payment_form_currency_symbol}</div>
                                                             </div>
                                                             ${bp_pay_amount_input}
                                                         </div>
@@ -219,7 +219,7 @@
         
     });
 
-    //BetterPayment Functions Starts
+    //Better Payment Functions Starts
     function betterFormValidation(formSelector, fields){
         let betterFormValidated = false;
         let firstNameValidated = true; 
@@ -255,8 +255,8 @@
     } 
 
     function get_currency_symbols( currency = 'USD' ) {
-        let betterpayment_currency_symbol = '$';
-        let betterpayment_list = {
+        let better_payment_currency_symbol = '$';
+        let better_payment_list = {
             'AUD': "$",
             'CAD': "$",
             'CZK': "Kč",
@@ -282,13 +282,13 @@
             'USD': "$",
         };
 
-        if(currency in betterpayment_list){
-            betterpayment_currency_symbol = betterpayment_list[currency];
+        if(currency in better_payment_list){
+            better_payment_currency_symbol = better_payment_list[currency];
         }
 
-        return betterpayment_currency_symbol;
+        return better_payment_currency_symbol;
     }
-    //BetterPayment Functions Ends
+    //Better Payment Functions Ends
 
     //Helper Functions Starts
     function betterFieldValidation(fieldSelector, fieldValue, alertMessage=''){

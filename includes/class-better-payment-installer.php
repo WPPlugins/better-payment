@@ -1,17 +1,20 @@
 <?php
 defined('ABSPATH') || exit();
 
-class BetterPayment_Installer
+class Better_Payment_Installer
 {
 
     public static function install() {
         self::create_tables();
+        
+        //check setup wizard condition
+        self::enable_setup_wizard();
     }
 
     private static function get_schema() {
         global $wpdb;
         return [
-            "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}betterpayment(
+            "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}better_payment(
          	 	id bigint(20) NOT NULL AUTO_INCREMENT,
   			 	order_id varchar(50) NOT NULL,
 				transaction_id varchar(50) DEFAULT '',
@@ -39,6 +42,18 @@ class BetterPayment_Installer
         $tables = self::get_schema();
         foreach ( $tables as $table ) {
             dbDelta( $table );
+        }
+    }
+
+    /**
+     * Save setup wizard data
+     *
+     * @since 0.0.2
+     */
+    public static function enable_setup_wizard()
+    {
+        if ( !get_option( 'better_payment_setup_wizard' ) ) {
+            update_option( 'better_payment_setup_wizard', 'redirect' );
         }
     }
 }

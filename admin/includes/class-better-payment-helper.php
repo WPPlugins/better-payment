@@ -5,16 +5,24 @@
  * using wordpress functionality 
  * get_option and update_option.
  */
-class BetterPayment_Helper
+class Better_Payment_Helper
 {
     /**
      * Check if elementor plugin is activated
      *
-     * @since v1.0.0
+     * @since 0.0.2
      */
     public function elementor_not_loaded()
     {
         if (!current_user_can('activate_plugins')) {
+            return;
+        }
+
+        if (isset($_GET['page']) && $_GET['page'] == 'better-payment-setup-wizard') {
+            return;
+        }
+
+        if(wp_doing_ajax()){
             return;
         }
 
@@ -23,13 +31,13 @@ class BetterPayment_Helper
         if ($this->is_plugin_installed($elementor)) {
             $activation_url = wp_nonce_url('plugins.php?action=activate&amp;plugin=' . $elementor . '&amp;plugin_status=all&amp;paged=1&amp;s', 'activate-plugin_' . $elementor);
 
-            $message = sprintf(__('%1$sBetterPayment%2$s requires %1$sElementor%2$s plugin to be active. Please activate Elementor to continue.', 'better-payment'), "<strong>", "</strong>");
+            $message = sprintf(__('%1$sBetter Payment%2$s requires %1$sElementor%2$s plugin to be active. Please activate Elementor to continue.', 'better-payment'), "<strong>", "</strong>");
 
             $button_text = __('Activate Elementor', 'better-payment');
         } else {
             $activation_url = wp_nonce_url(self_admin_url('update.php?action=install-plugin&plugin=elementor'), 'install-plugin_elementor');
 
-            $message = sprintf(__('%1$sBetterPayment%2$s requires %1$sElementor%2$s plugin to be installed and activated. Please install Elementor to continue.', 'better-payment'), '<strong>', '</strong>');
+            $message = sprintf(__('%1$sBetter Payment%2$s requires %1$sElementor%2$s plugin to be installed and activated. Please install Elementor to continue.', 'better-payment'), '<strong>', '</strong>');
             $button_text = __('Install Elementor', 'better-payment');
         }
 
@@ -41,7 +49,7 @@ class BetterPayment_Helper
     /**
      * Check if a plugin is installed
      *
-     * @since 3.0.0
+     * @since 0.0.2
      */
     public function is_plugin_installed($basename)
     {
@@ -57,7 +65,7 @@ class BetterPayment_Helper
     /**
 	 * check is plugin active or not
 	 *
-	 * @since v4.3.5
+	 * @since 0.0.2
 	 * @param $plugin
 	 * @return bool
 	 */
@@ -94,7 +102,7 @@ class BetterPayment_Helper
         return $value;
     }
 
-    public function get_betterpayment_widget_settings( $page_id, $widget_id ) {
+    public function get_better_payment_widget_settings( $page_id, $widget_id ) {
         $document = \Elementor\Plugin::$instance->documents->get( $page_id );
         $settings = [];
         if ( $document ) {

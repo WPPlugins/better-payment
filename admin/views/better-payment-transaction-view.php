@@ -1,12 +1,12 @@
 <?php
 /*
  * Transaction details page
- *  All undefined vars comes from 'render_betterpayment_admin_pages' method
+ *  All undefined vars comes from 'render_better_payment_admin_pages' method
  *  $bp_admin_all_transactions : contains all values
  */
 ?>
 
-<div class="betterpayment">
+<div class="better-payment">
 
     <?php if (is_object($bp_admin_transaction)) : ?>
         <section class="transaction-details-wrapper content">
@@ -24,7 +24,7 @@
                         <div class="bp-row">
                             <div class="bp-col">
                                 <div class="logo">
-                                    <a href="#"><img src="<?php echo esc_url(WPBP_ADMIN_ASSET_URL . 'img/logo.svg'); ?>" alt=""></a>
+                                    <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/logo.svg'); ?>" alt=""></a>
                                 </div>
                             </div>
                         </div>
@@ -35,7 +35,7 @@
                     <div class="bp-row">
                         <div class="bp-col">
                             <div class="page__title mb30">
-                                <span><a href="<?php echo esc_url(admin_url("admin.php?page=betterpayment-transactions")); ?>"><i class="bp-icon bp-caret-left"></i></a> <?php _e('Back to Transactions', 'better-payment'); ?></span>
+                                <span><a href="<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions")); ?>"><i class="bp-icon bp-caret-left"></i></a> <?php _e('Back to Transactions', 'better-payment'); ?></span>
                             </div>
                         </div>
                     </div>
@@ -52,14 +52,14 @@
                                 $td_last_name = (isset($form_fields_info['last_name']) && $form_fields_info['last_name']) ? $form_fields_info['last_name'] : __('N/A', 'better-payment');
                                 $td_email = $bp_admin_transaction->email;
                                 $td_amount = $bp_admin_transaction->amount . ' ' . $bp_admin_transaction->currency;
-                                $td_source_image_url = $bp_admin_transaction->source == 'paypal' ? WPBP_ADMIN_ASSET_URL . 'img/paypal.png' : WPBP_ADMIN_ASSET_URL . 'img/stripe.svg';
+                                $td_source_image_url = $bp_admin_transaction->source == 'paypal' ? BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/paypal.png' : BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/stripe.svg';
                                 $td_status = $bp_admin_transaction->status ? $bp_admin_transaction->status : __('N/A', 'better-payment');
                                 $td_status_btn_color = $td_status == 'paid' ? 'label__primary' : 'label__warning';
                                 $td_status_btn_color = $td_status == 'unpaid' ? 'label__danger' : $td_status_btn_color;
 
                                 //Additional fields:
                                 $td_order_id = $bp_admin_transaction->order_id;
-                                $td_payment_date = wp_date(get_option('date_format'), strtotime($bp_admin_transaction->payment_date));
+                                $td_payment_date = wp_date(get_option('date_format').' '.get_option('time_format'), strtotime($bp_admin_transaction->payment_date));
                                 $td_referer = $bp_admin_transaction->referer;
                                 $td_obj_id = $bp_admin_transaction->obj_id;
 
@@ -70,7 +70,7 @@
 
                                 if(!empty($bp_transaction_referer_content)){
                                     $referer_content_form_name = !empty($bp_transaction_referer_content['form_name']) ? $bp_transaction_referer_content['form_name'] : $referer_content_form_name;
-                                    $referer_content_form_name =  $td_referer != 'elementor-form' && !empty($bp_transaction_referer_content['betterpayment_form_title']) ? $bp_transaction_referer_content['betterpayment_form_title'] : $referer_content_form_name;
+                                    $referer_content_form_name =  $td_referer != 'elementor-form' && !empty($bp_transaction_referer_content['better_payment_form_title']) ? $bp_transaction_referer_content['better_payment_form_title'] : $referer_content_form_name;
                                     
                                     $referer_content_page_title = !empty($referer_page_id) ? get_the_title( $referer_page_id ) : $referer_content_page_title;
                                     $referer_content_page_link = !empty($referer_page_id) ? get_permalink( $referer_page_id ) : $referer_content_page_link;
@@ -124,18 +124,19 @@
                                         <label class="<?php echo esc_attr($paid_via_paypal_selected); ?>">
                                             <?php _e('Paid via:', 'better-payment'); ?>
                                             <input type="radio" name="payment__getway" <?php echo $bp_admin_transaction->source == 'paypal' ? 'checked' : ''; ?> >
-                                            <span><img src="<?php echo esc_url(WPBP_ADMIN_ASSET_URL . 'img/paypal.png'); ?>" alt=""></span>
+                                            <span><img src="<?php echo esc_url(BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/paypal.png'); ?>" alt=""></span>
                                         </label>
 
                                         <?php else : ?>
                                         <label class="<?php echo esc_attr($paid_via_stripe_selected) ?>">
                                             <?php _e('Paid via:', 'better-payment'); ?>
                                             <input type="radio" name="payment__getway" <?php echo $bp_admin_transaction->source == 'stripe' ? 'checked' : ''; ?>>
-                                            <span><img src="<?php echo esc_url(WPBP_ADMIN_ASSET_URL . 'img/stripe.svg'); ?>" alt=""></span>
+                                            <span><img src="<?php echo esc_url(BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/stripe.svg'); ?>" alt=""></span>
                                         </label>
                                         <?php endif; ?>
                                     </div>
-                                    <p><?php _e('Transaction ID:', 'better-payment'); ?> <span><?php echo esc_html($bp_transaction_id); ?></span></p>
+                                    <?php $bp_txn_counter = 2; ?>
+                                    <p class="single-transaction-id-copy-wrap"><?php _e('Transaction ID:', 'better-payment'); ?> <span id="bp_copy_clipboard_input_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-text-black"><?php echo esc_html($bp_transaction_id); ?></span><span id="bp_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-copy-clipboard bp-text-black" title="<?php _e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span></p>
                                 </div>
                                 <div class="email__activity">
                                     <h4 class="title"><i class="bp-icon bp-wave"></i> <?php _e('Email Activity', 'better-payment'); ?></h4>
@@ -151,6 +152,7 @@
                                         </li>
                                     </ul>
                                 </div>
+                                <?php do_action('better_payment/admin/transaction_refund_content', $bp_admin_transaction); ?>  
                             </div>
                         </div>
                     </div>

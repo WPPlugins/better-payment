@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
-.betterpayment--wrapper {
+.better-payment--wrapper {
     overflow: hidden;
     font-family: "Poppins", sans-serif;
 }
 
-.betterpayment--wrapper * {
+.better-payment--wrapper * {
     outline: none;
     border: none;
     -webkit-box-sizing: border-box;
@@ -39,15 +39,15 @@ button:not(:disabled) {
     padding-bottom: 230px;
 }
 
-.betterpayment--wrapper .background__grey {
+.better-payment--wrapper .background__grey {
     background: #f4f5f7;
 }
 
-.betterpayment--wrapper .background__red {
+.better-payment--wrapper .background__red {
     background: #ff6161;
 }
 
-.betterpayment__form--one {
+.better_payment__form--one {
     max-width: 835px;
     margin: 0 auto;
     position: relative;
@@ -55,12 +55,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--one {
+    .better_payment__form--one {
         padding-top: 50px;
     }
 }
 
-.betterpayment__form--one:before {
+.better_payment__form--one:before {
     position: absolute;
     background: #252aff;
     top: 0;
@@ -71,7 +71,7 @@ button:not(:disabled) {
     border-radius: 10px;
 }
 
-.betterpayment__form--one form {
+.better_payment__form--one form {
     background: #ffffff;
     margin: 0 75px;
     position: relative;
@@ -82,23 +82,23 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--one form {
+    .better_payment__form--one form {
         margin: 0 35px;
         padding: 50px;
     }
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--one form {
+    .better_payment__form--one form {
         padding: 30px;
     }
 }
 
-.betterpayment__form--one form .bp-form__group {
+.better_payment__form--one form .bp-form__group {
     margin-bottom: 30px;
 }
 
-.betterpayment__form--one form .bp-form__group .bp-form__control {
+.better_payment__form--one form .bp-form__group .bp-form__control {
     height: 75px;
     width: 100%;
     border-radius: 5px;
@@ -112,30 +112,30 @@ button:not(:disabled) {
     padding: 0 30px;
 }
 
-.betterpayment__form--one form .bp-form__group .bp-form__control::-webkit-input-placeholder {
+.better_payment__form--one form .bp-form__group .bp-form__control::-webkit-input-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--one form .bp-form__group .bp-form__control::-moz-placeholder {
+.better_payment__form--one form .bp-form__group .bp-form__control::-moz-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--one form .bp-form__group .bp-form__control:-ms-input-placeholder {
+.better_payment__form--one form .bp-form__group .bp-form__control:-ms-input-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--one form .bp-form__group .bp-form__control:-moz-placeholder {
+.better_payment__form--one form .bp-form__group .bp-form__control:-moz-placeholder {
     color: #707070;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--one form .bp-form__group .bp-form__control {
+    .better_payment__form--one form .bp-form__group .bp-form__control {
         height: 60px;
         font-size: 18px;
     }
 }
 
-.betterpayment__form--one form .bp-payment-amount-wrap {
+.better_payment__form--one form .bp-payment-amount-wrap {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -146,31 +146,31 @@ button:not(:disabled) {
     flex-wrap: wrap;
 }
 
-.betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group {
+.better_payment__form--one form .bp-payment-amount-wrap .bp-form__group {
     -webkit-box-flex: 0;
     -ms-flex: 0 0 calc(25% - 22.5px);
     flex: 0 0 calc(25% - 22.5px);
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group {
+    .better_payment__form--one form .bp-payment-amount-wrap .bp-form__group {
         -webkit-box-flex: 0;
         -ms-flex: 0 0 calc(50% - 10px);
         flex: 0 0 calc(50% - 10px);
     }
 }
 
-.betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control {
+.better_payment__form--one form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control {
     display: none;
 }
 
-.betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label {
+.better_payment__form--one form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label {
     border-color: #252aff;
     background: rgba(37, 42, 255, 0.1);
     color: #252aff;
 }
 
-.betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group label {
+.better_payment__form--one form .bp-payment-amount-wrap .bp-form__group label {
     height: 75px;
     width: 100%;
     border-radius: 5px;
@@ -190,7 +190,7 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group label {
+    .better_payment__form--one form .bp-payment-amount-wrap .bp-form__group label {
         line-height: 60px;
         height: 60px;
         font-size: 18px;
@@ -198,12 +198,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--one form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
+    .better_payment__form--one form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
         padding: 0 20px;
     }
 }
 
-.betterpayment__form--one form .payment__option {
+.better_payment__form--one form .payment__option {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -213,20 +213,20 @@ button:not(:disabled) {
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--one form .payment__option {
+    .better_payment__form--one form .payment__option {
         display: block;
     }
 
-    .betterpayment__form--one form .payment__option .button1:not(:last-child) {
+    .better_payment__form--one form .payment__option .button1:not(:last-child) {
         margin-bottom: 25px;
     }
 
-    .betterpayment__form--one form .payment__option .button1{
+    .better_payment__form--one form .payment__option .button1{
         width: 100%;
     }
 }
 
-.betterpayment__form--one form .payment__option .button1 {
+.better_payment__form--one form .payment__option .button1 {
     height: 75px;
     -webkit-box-flex: 0;
     -ms-flex: 0 0 calc(50% - 15px);
@@ -251,23 +251,23 @@ button:not(:disabled) {
     text-decoration: none;
 }
 
-.betterpayment__form--one form .payment__option .button1 img {
+.better_payment__form--one form .payment__option .button1 img {
     margin-right: 10px;
 }
 
-.betterpayment__form--one form .payment__option .button1.button1__selected {
+.better_payment__form--one form .payment__option .button1.button1__selected {
     background: #252aff;
     color: #ffffff;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--one form .payment__option .button1 {
+    .better_payment__form--one form .payment__option .button1 {
         height: 60px;
         font-size: 18px;
     }
 }
 
-.betterpayment__form--two {
+.better_payment__form--two {
     max-width: 835px;
     margin: 0 auto;
     position: relative;
@@ -275,12 +275,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two {
+    .better_payment__form--two {
         padding-top: 50px;
     }
 }
 
-.betterpayment__form--two:before {
+.better_payment__form--two:before {
     position: absolute;
     background: #30d19e;
     top: 0;
@@ -291,43 +291,43 @@ button:not(:disabled) {
     border-radius: 10px;
 }
 
-.betterpayment__form--two form {
+.better_payment__form--two form {
     background: #ffffff;
     margin: 0 75px;
     position: relative;
     top: 2;
 }
 
-.betterpayment__form--two form .input__wrap {
+.better_payment__form--two form .input__wrap {
     padding: 60px;
     padding-bottom: 0;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two form .input__wrap {
+    .better_payment__form--two form .input__wrap {
         padding: 50px;
         padding-bottom: 0;
     }
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--two form .input__wrap {
+    .better_payment__form--two form .input__wrap {
         padding: 30px;
         padding-bottom: 0;
     }
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two form {
+    .better_payment__form--two form {
         margin: 0 35px;
     }
 }
 
-.betterpayment__form--two form .bp-form__group {
+.better_payment__form--two form .bp-form__group {
     margin-bottom: 30px;
 }
 
-.betterpayment__form--two form .bp-form__group .bp-form__control {
+.better_payment__form--two form .bp-form__group .bp-form__control {
     height: 75px;
     width: 100%;
     border-radius: 40px;
@@ -341,30 +341,30 @@ button:not(:disabled) {
     padding: 0 30px;
 }
 
-.betterpayment__form--two form .bp-form__group .bp-form__control::-webkit-input-placeholder {
+.better_payment__form--two form .bp-form__group .bp-form__control::-webkit-input-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--two form .bp-form__group .bp-form__control::-moz-placeholder {
+.better_payment__form--two form .bp-form__group .bp-form__control::-moz-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--two form .bp-form__group .bp-form__control:-ms-input-placeholder {
+.better_payment__form--two form .bp-form__group .bp-form__control:-ms-input-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--two form .bp-form__group .bp-form__control:-moz-placeholder {
+.better_payment__form--two form .bp-form__group .bp-form__control:-moz-placeholder {
     color: #707070;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two form .bp-form__group .bp-form__control {
+    .better_payment__form--two form .bp-form__group .bp-form__control {
         height: 60px;
         font-size: 18px;
     }
 }
 
-.betterpayment__form--two form .bp-payment-amount-wrap {
+.better_payment__form--two form .bp-payment-amount-wrap {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -375,31 +375,31 @@ button:not(:disabled) {
     flex-wrap: wrap;
 }
 
-.betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group {
+.better_payment__form--two form .bp-payment-amount-wrap .bp-form__group {
     -webkit-box-flex: 0;
     -ms-flex: 0 0 calc(25% - 22.5px);
     flex: 0 0 calc(25% - 22.5px);
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group {
+    .better_payment__form--two form .bp-payment-amount-wrap .bp-form__group {
         -webkit-box-flex: 0;
         -ms-flex: 0 0 calc(50% - 10px);
         flex: 0 0 calc(50% - 10px);
     }
 }
 
-.betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control {
+.better_payment__form--two form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control {
     display: none;
 }
 
-.betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label {
+.better_payment__form--two form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label {
     border-color: #30d19e;
     background: #30d19e;
     color: #ffffff;
 }
 
-.betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group label {
+.better_payment__form--two form .bp-payment-amount-wrap .bp-form__group label {
     height: 75px;
     width: 100%;
     border-radius: 40px;
@@ -419,7 +419,7 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group label {
+    .better_payment__form--two form .bp-payment-amount-wrap .bp-form__group label {
         line-height: 60px;
         height: 60px;
         font-size: 18px;
@@ -427,12 +427,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
+    .better_payment__form--two form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
         padding: 0 20px;
     }
 }
 
-.betterpayment__form--two form .payment__option {
+.better_payment__form--two form .payment__option {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -442,12 +442,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--two form .payment__option {
+    .better_payment__form--two form .payment__option {
         font-size: 16px;
     }
 }
 
-.betterpayment__form--two form .payment__option .button1 {
+.better_payment__form--two form .payment__option .button1 {
     height: 75px;
     -webkit-box-flex: 0;
     -ms-flex: 0 0 50%;
@@ -469,7 +469,7 @@ button:not(:disabled) {
     position: relative;
 }
 
-.betterpayment__form--two form .payment__option .button1:before {
+.better_payment__form--two form .payment__option .button1:before {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -479,28 +479,28 @@ button:not(:disabled) {
     content: '';
 }
 
-.betterpayment__form--two form .payment__option .button1.button1__selected {
+.better_payment__form--two form .payment__option .button1.button1__selected {
     color: #30d19e;
 }
 
-.betterpayment__form--two form .payment__option .button1.button1__selected:before {
+.better_payment__form--two form .payment__option .button1.button1__selected:before {
     background: #30d19e;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--two form .payment__option .button1 {
+    .better_payment__form--two form .payment__option .button1 {
         height: 60px;
         font-size: 18px;
     }
 }
 
-.betterpayment__form--three {
+.better_payment__form--three {
     max-width: 690px;
     margin: 0 auto;
     position: relative;
 }
 
-.betterpayment__form--three form {
+.better_payment__form--three form {
     background: #ffebeb;
     position: relative;
     top: 2;
@@ -510,24 +510,24 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--three form {
+    .better_payment__form--three form {
         margin: 0 35px;
         padding: 50px;
     }
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--three form {
+    .better_payment__form--three form {
         padding: 30px;
     }
 }
 
-.betterpayment__form--three form .bp-form__group {
+.better_payment__form--three form .bp-form__group {
     margin-bottom: 30px;
     position: relative;
 }
 
-.betterpayment__form--three form .bp-form__group .bp-form__control {
+.better_payment__form--three form .bp-form__group .bp-form__control {
     height: 75px;
     width: 100%;
     border-radius: 0;
@@ -540,24 +540,24 @@ button:not(:disabled) {
     padding: 0 30px;
 }
 
-.betterpayment__form--three form .bp-form__group .bp-form__control::-webkit-input-placeholder {
+.better_payment__form--three form .bp-form__group .bp-form__control::-webkit-input-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--three form .bp-form__group .bp-form__control::-moz-placeholder {
+.better_payment__form--three form .bp-form__group .bp-form__control::-moz-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--three form .bp-form__group .bp-form__control:-ms-input-placeholder {
+.better_payment__form--three form .bp-form__group .bp-form__control:-ms-input-placeholder {
     color: #707070;
 }
 
-.betterpayment__form--three form .bp-form__group .bp-form__control:-moz-placeholder {
+.better_payment__form--three form .bp-form__group .bp-form__control:-moz-placeholder {
     color: #707070;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--three form .bp-form__group .bp-form__control {
+    .better_payment__form--three form .bp-form__group .bp-form__control {
         height: 60px;
         font-size: 18px;
         padding: 0 20px;
@@ -565,20 +565,20 @@ button:not(:disabled) {
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--three form .bp-form__group .bp-form__control {
+    .better_payment__form--three form .bp-form__group .bp-form__control {
         padding: 0;
     }
 }
 
-.betterpayment__form--three form .bp-form__group .bp-form__control:focus ~ label {
+.better_payment__form--three form .bp-form__group .bp-form__control:focus ~ label {
     color: #ff6161;
 }
 
-.betterpayment__form--three form .bp-form__group input[type="text"].bp-form__control:valid ~ label {
+.better_payment__form--three form .bp-form__group input[type="text"].bp-form__control:valid ~ label {
     display: none;
 }
 
-.betterpayment__form--three form .bp-form__group label {
+.better_payment__form--three form .bp-form__group label {
     position: absolute;
     top: 25px;
     left: 30px;
@@ -586,12 +586,12 @@ button:not(:disabled) {
     font-size: 20px;
 }
 
-.betterpayment__form--three form .bp-form__group label i {
+.better_payment__form--three form .bp-form__group label i {
     margin-right: 15px;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--three form .bp-form__group label {
+    .better_payment__form--three form .bp-form__group label {
         top: 17.5px;
         font-size: 18px;
         left: 20px;
@@ -599,12 +599,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--three form .bp-form__group label {
+    .better_payment__form--three form .bp-form__group label {
         left: 0;
     }
 }
 
-.betterpayment__form--three form .bp-payment-amount-wrap {
+.better_payment__form--three form .bp-payment-amount-wrap {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -615,31 +615,31 @@ button:not(:disabled) {
     flex-wrap: wrap;
 }
 
-.betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group {
+.better_payment__form--three form .bp-payment-amount-wrap .bp-form__group {
     -webkit-box-flex: 0;
     -ms-flex: 0 0 calc(25% - 22.5px);
     flex: 0 0 calc(25% - 22.5px);
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group {
+    .better_payment__form--three form .bp-payment-amount-wrap .bp-form__group {
         -webkit-box-flex: 0;
         -ms-flex: 0 0 calc(50% - 10px);
         flex: 0 0 calc(50% - 10px);
     }
 }
 
-.betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control {
+.better_payment__form--three form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control {
     display: none;
 }
 
-.betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label {
+.better_payment__form--three form .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label {
     border-color: #ff6161;
     background: #ff6161;
     color: #ffffff;
 }
 
-.betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group label {
+.better_payment__form--three form .bp-payment-amount-wrap .bp-form__group label {
     position: static;
     height: 75px;
     width: 100%;
@@ -660,25 +660,25 @@ button:not(:disabled) {
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group label {
+    .better_payment__form--three form .bp-payment-amount-wrap .bp-form__group label {
         line-height: 60px;
         height: 60px;
         font-size: 18px;
     }
 }
 
-.betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
+.better_payment__form--three form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
     border: 1px solid #c2c2c2;
     border-radius: 5px;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--three form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
+    .better_payment__form--three form .bp-payment-amount-wrap .bp-form__group .bp-form__control {
         padding: 0 20px;
     }
 }
 
-.betterpayment__form--three form .payment__option {
+.better_payment__form--three form .payment__option {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -688,16 +688,16 @@ button:not(:disabled) {
 }
 
 @media (max-width: 575.98px) {
-    .betterpayment__form--three form .payment__option {
+    .better_payment__form--three form .payment__option {
         display: block;
     }
 
-    .betterpayment__form--three form .payment__option .button1:not(:last-child) {
+    .better_payment__form--three form .payment__option .button1:not(:last-child) {
         margin-bottom: 25px;
     }
 }
 
-.betterpayment__form--three form .payment__option .button1 {
+.better_payment__form--three form .payment__option .button1 {
     height: 75px;
     -webkit-box-flex: 0;
     -ms-flex: 0 0 calc(50% - 15px);
@@ -720,23 +720,23 @@ button:not(:disabled) {
     background: #ff6161;
 }
 
-.betterpayment__form--three form .payment__option .button1 img {
+.better_payment__form--three form .payment__option .button1 img {
     margin-right: 10px;
 }
 
-.betterpayment__form--three form .payment__option .button1.button1__selected {
+.better_payment__form--three form .payment__option .button1.button1__selected {
     background: #ff6161;
     color: #ffffff;
 }
 
 @media (max-width: 991.98px) {
-    .betterpayment__form--three form .payment__option .button1 {
+    .better_payment__form--three form .payment__option .button1 {
         height: 60px;
         font-size: 18px;
     }
 }
 
-.betterpayment-payment__report {
+.better-payment-payment__report {
     background: #fff;
     border-radius: 10px;
     -webkit-box-shadow: 51.43px 30.902px 125px 0px rgba(0, 9, 78, 0.11);
@@ -748,15 +748,15 @@ button:not(:disabled) {
     padding: 80px 30px;
 }
 
-.betterpayment-payment__report .report__thumb {
+.better-payment-payment__report .report__thumb {
     margin-bottom: 20px;
 }
 
-.betterpayment-payment__report .report__thumb img {
+.better-payment-payment__report .report__thumb img {
     display: inline-block;
 }
 
-.betterpayment-payment__report .report__content h3 {
+.better-payment-payment__report .report__content h3 {
     font-size: 40px;
     font-weight: 500;
     font-family: "Poppins", sans-serif;
@@ -764,20 +764,20 @@ button:not(:disabled) {
 }
 
 @media (max-width: 767.98px) {
-    .betterpayment-payment__report .report__content h3 {
+    .better-payment-payment__report .report__content h3 {
         font-size: 32px;
     }
 }
 
-.betterpayment-payment__report .report__content h3.transaction__success {
+.better-payment-payment__report .report__content h3.transaction__success {
     color: #1cc56f;
 }
 
-.betterpayment-payment__report .report__content h3.transaction__failed {
+.better-payment-payment__report .report__content h3.transaction__failed {
     color: #f43333;
 }
 
-.betterpayment-payment__report .report__content p {
+.better-payment-payment__report .report__content p {
     font-size: 25px;
     font-weight: 400;
     color: #727272;
@@ -787,12 +787,12 @@ button:not(:disabled) {
 }
 
 @media (max-width: 767.98px) {
-    .betterpayment-payment__report .report__content p {
+    .better-payment-payment__report .report__content p {
         font-size: 18px;
     }
 }
 
-.betterpayment-form-layout.betterpayment-hide-placeholder input::-webkit-input-placeholder {
+.better-payment-form-layout.better-payment-hide-placeholder input::-webkit-input-placeholder {
     opacity: 0;
     visibility: hidden;
 }
@@ -890,12 +890,12 @@ button:not(:disabled) {
     border-left: none;
 }
 
-.betterpayment-success-report .report__thumb img,
- .betterpayment-error-report .report__thumb img {
+.better-payment-success-report .report__thumb img,
+ .better-payment-error-report .report__thumb img {
     max-width: 300px;
  }
 
- .betterpayment-success-report .report__thumb i,
-.betterpayment-error-report .report__thumb i {
+ .better-payment-success-report .report__thumb i,
+.better-payment-error-report .report__thumb i {
     font-size: 50px;
  }

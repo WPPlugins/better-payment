@@ -8,34 +8,34 @@ use ElementorPro\Modules\Forms\Classes\Action_Base;
 use ElementorPro\Modules\Forms\Classes\Ajax_Handler;
 use ElementorPro\Modules\Forms\Classes\Form_Record;
 
-class BetterPayment_Pay_Amount_Integration extends Action_Base {
-    private $betterpayment_global_settings = [];
+class Better_Payment_Pay_Amount_Integration extends Action_Base {
+    private $better_payment_global_settings = [];
 
     public function get_name() {
         return '';
     }
 
     public function get_label() {
-        return __( 'BetterPayment', 'better-payment' );
+        return __( 'Better Payment', 'better-payment' );
     }
 
     /**
      * @param \Elementor\Widget_Base $widget
      */
     public function register_settings_section( $widget ) {
-        $this->betterpayment_global_settings = BetterPayment_DB::get_settings();
+        $this->better_payment_global_settings = Better_Payment_DB::get_settings();
 
         $widget->start_controls_section(
-            'section_betterpayment_pay_amount',
+            'section_better_payment_pay_amount',
             [
-                'label'     => __( 'BetterPayment', 'better-payment' ),
+                'label'     => __( 'Better Payment', 'better-payment' ),
                 'condition' => [
                 ],
             ]
         );
 
         $widget->add_control(
-            'betterpayment_pay_amount_enable',
+            'better_payment_pay_amount_enable',
             [
                 'label'        => __( 'Pay Amount Field', 'better-payment' ),
                 'description'        => __( 'We add an extra field type pay amount which offers you to accept payment via stripe and paypal. Disable it if you want to hide the field type.', 'better-payment' ),
@@ -55,7 +55,7 @@ class BetterPayment_Pay_Amount_Integration extends Action_Base {
      */
     public function on_export( $element ) {
         unset(
-            $element[ 'settings' ][ 'betterpayment_pay_amount_enable' ]
+            $element[ 'settings' ][ 'better_payment_pay_amount_enable' ]
         );
 
         return $element;

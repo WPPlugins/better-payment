@@ -1,7 +1,7 @@
 <?php
 /*
  * Transactions parial content
- *  All undefined vars comes from 'render_betterpayment_admin_pages' method
+ *  All undefined vars comes from 'render_better_payment_admin_pages' method
  *  $bp_admin_all_transactions : contains all values
  */
 ?>
@@ -59,9 +59,9 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                 ?>
 
                 <?php
-                $bp_transaction_customer_name = is_object($bp_customer_info) && isset($bp_form_fields_info['first_name']) ? sanitize_text_field($bp_form_fields_info['first_name']) : '';
+                $bp_transaction_customer_name = isset($bp_form_fields_info['first_name']) ? sanitize_text_field($bp_form_fields_info['first_name']) : '';
                 $bp_transaction_customer_name .= ' ';
-                $bp_transaction_customer_name .= is_object($bp_customer_info) && isset($bp_form_fields_info['last_name']) ? sanitize_text_field($bp_form_fields_info['last_name']) : '';
+                $bp_transaction_customer_name .= isset($bp_form_fields_info['last_name']) ? sanitize_text_field($bp_form_fields_info['last_name']) : '';
                 ?>
 
                 <div class="table__row">
@@ -94,11 +94,11 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                     </div>
                     <div class="table__col col__amount">
                         <?php $bp_payment_date = sanitize_text_field($bp_transaction->payment_date); ?>
-                        <?php $bp_payment_date = wp_date(get_option('date_format'), strtotime($bp_payment_date)); ?>
+                        <?php $bp_payment_date = wp_date(get_option('date_format').' '.get_option('time_format'), strtotime($bp_payment_date)); ?>
                         <p> <?php echo esc_html($bp_payment_date); ?> </p>
                     </div>
                     <div class="table__col col__action action-buttons">
-                        <a href='<?php echo esc_url(admin_url("admin.php?page=betterpayment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><?php echo __('View', 'better-payment'); ?></a>
+                        <a href='<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><?php echo __('View', 'better-payment'); ?></a>
                     </div>
                 </div>
             <?php endforeach; ?>

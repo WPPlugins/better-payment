@@ -2,42 +2,42 @@
 
 defined( 'ABSPATH' ) || exit();
 
-class BetterPayment_Actions {
+class Better_Payment_Actions {
     public function __construct() {
         add_action( 'admin_post_paypal_form_handle', [ $this, 'paypal_form_handle' ] );
         add_action( 'admin_post_nopriv_paypal_form_handle', [ $this, 'paypal_form_handle' ] );
 
-        add_action( 'wp_ajax_betterpayment_stripe_get_token', [ $this, 'betterpayment_stripe_get_token' ] );
-        add_action( 'wp_ajax_nopriv_betterpayment_stripe_get_token', [ $this, 'betterpayment_stripe_get_token' ] );
+        add_action( 'wp_ajax_better_payment_stripe_get_token', [ $this, 'better_payment_stripe_get_token' ] );
+        add_action( 'wp_ajax_nopriv_better_payment_stripe_get_token', [ $this, 'better_payment_stripe_get_token' ] );
     }
 
 
     public function paypal_form_handle() {
-        check_admin_referer( 'betterpayment-paypal', 'security' );
+        check_admin_referer( 'better-payment-paypal', 'security' );
 
-        if ( !empty( $_POST[ 'betterpayment_page_id' ] ) ) {
-            $page_id = intval( $_POST[ 'betterpayment_page_id' ], 10 );
+        if ( !empty( $_POST[ 'better_payment_page_id' ] ) ) {
+            $page_id = intval( $_POST[ 'better_payment_page_id' ], 10 );
         } else {
             $this->redirect_previous_page();
         }
 
-        if ( !empty( $_POST[ 'betterpayment_widget_id' ] ) ) {
-            $widget_id = sanitize_text_field( $_POST[ 'betterpayment_widget_id' ] );
+        if ( !empty( $_POST[ 'better_payment_widget_id' ] ) ) {
+            $widget_id = sanitize_text_field( $_POST[ 'better_payment_widget_id' ] );
         } else {
             $this->redirect_previous_page();
         }
 
-        $el_settings = $this->betterpayment_widget_settings( $page_id, $widget_id );
+        $el_settings = $this->better_payment_widget_settings( $page_id, $widget_id );
 
         if ( empty( $el_settings ) ) {
             $this->redirect_previous_page();
         }
 
-        if ( empty( $el_settings[ 'betterpayment_paypal_business_email' ] ) ) {
+        if ( empty( $el_settings[ 'better_payment_paypal_business_email' ] ) ) {
             $this->redirect_previous_page();
         }
 
-        if ( $el_settings[ 'betterpayment_paypal_live_mode' ] == 'yes' ) {
+        if ( $el_settings[ 'better_payment_paypal_live_mode' ] == 'yes' ) {
             $path = "paypal";
         } else {
             $path = "sandbox.paypal";
@@ -45,15 +45,15 @@ class BetterPayment_Actions {
 
         $order_id     = 'paypal_' . uniqid();
         $request_data = [
-            'business'      => $el_settings[ 'betterpayment_paypal_business_email' ],
-            'currency_code' => $el_settings[ 'betterpayment_form_currency' ],
+            'business'      => $el_settings[ 'better_payment_paypal_business_email' ],
+            'currency_code' => $el_settings[ 'better_payment_form_currency' ],
             'rm'            => '2',
             'return'        => esc_url_raw( $_POST[ 'return' ] ),
             'cancel_return' => esc_url_raw( $_POST[ 'cancel_return' ] ),
             'item_number'   => $order_id,
-            'item_name'     => sanitize_text_field( $el_settings[ 'betterpayment_form_title' ] ),
+            'item_name'     => sanitize_text_field( $el_settings[ 'better_payment_form_title' ] ),
             'amount'        => floatval( $_POST[ 'pay_amount' ] ),
-            'cmd'           => $el_settings[ 'betterpayment_paypal_button_type' ],
+            'cmd'           => $el_settings[ 'better_payment_paypal_button_type' ],
         ];
 
         if ( !empty( $_POST[ 'first_name' ] ) ) {
@@ -73,20 +73,20 @@ class BetterPayment_Actions {
             'first_name' => !empty( $_POST[ 'first_name' ] ) ? sanitize_text_field( $_POST[ 'first_name' ] ) : '' ,
             'last_name' => !empty( $_POST[ 'last_name' ] ) ? sanitize_text_field( $_POST[ 'last_name' ] ) : '',
             'email' => !empty( $_POST[ 'email' ] ) ? sanitize_email( $_POST[ 'email' ] ) : '',
-            'amount' => $el_settings[ 'betterpayment_form_currency' ] . floatval( $_POST[ 'pay_amount' ] ),
+            'amount' => $el_settings[ 'better_payment_form_currency' ] . floatval( $_POST[ 'pay_amount' ] ),
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
             'source' => 'paypal'
         ];
         
-        BetterPayment_Handler::payment_create(
+        Better_Payment_Handler::payment_create(
             [
                 'amount'       => floatval( $_POST[ 'pay_amount' ] ),
                 'order_id'     => $order_id,
                 'payment_date' => date( 'Y-m-d H:i:s' ),
                 'source'       => 'paypal',
                 'form_fields_info'     => maybe_serialize( $better_form_fields ),
-                'currency'     => $el_settings[ 'betterpayment_form_currency' ],
+                'currency'     => $el_settings[ 'better_payment_form_currency' ],
                 'referer'      => "widget",
             ]
         );
@@ -95,8 +95,8 @@ class BetterPayment_Actions {
         wp_redirect( esc_url_raw($paypal_url) );
     }
 
-    public function betterpayment_stripe_get_token() {
-        if ( !check_admin_referer( 'betterpayment', 'security' ) ) {
+    public function better_payment_stripe_get_token() {
+        if ( !check_admin_referer( 'better-payment', 'security' ) ) {
             wp_send_json_error();
         }
 
@@ -117,33 +117,33 @@ class BetterPayment_Actions {
             wp_send_json_error( esc_html($err_msg) );
         }
 
-        $el_settings = $this->betterpayment_widget_settings( $page_id, $widget_id );
+        $el_settings = $this->better_payment_widget_settings( $page_id, $widget_id );
         if ( empty( $el_settings ) ) {
             wp_send_json_error( esc_html(__( 'Setting Data is missing', 'better-payment' )) );
         }
 
         $amount = isset($_POST[ 'fields' ][ 'pay_amount' ]) ? floatval($_POST[ 'fields' ][ 'pay_amount' ]) : 0;
         
-        if ( empty( $el_settings[ 'betterpayment_stripe_public_key' ] ) || empty( $el_settings[ 'betterpayment_stripe_secret_key' ] ) ) {
+        if ( empty( $el_settings[ 'better_payment_stripe_public_key' ] ) || empty( $el_settings[ 'better_payment_stripe_secret_key' ] ) ) {
             wp_send_json_error( esc_html(__( 'Stripe Key missing', 'better-payment' )) );
         }
 
         $header_info = array(
-            'Authorization'  => 'Basic ' . base64_encode( sanitize_text_field( $el_settings[ 'betterpayment_stripe_secret_key' ] ) . ':' ),
+            'Authorization'  => 'Basic ' . base64_encode( sanitize_text_field( $el_settings[ 'better_payment_stripe_secret_key' ] ) . ':' ),
             'Stripe-Version' => '2019-05-16'
         );
 
         $order_id = 'stripe_' . uniqid();
         $request  = [
             'success_url'                => add_query_arg( [
-                'betterpayment_stripe_status' => 'success',
-                'betterpayment_stripe_id'     => $order_id,
-                'betterpayment_widget_id'     => $widget_id
+                'better_payment_stripe_status' => 'success',
+                'better_payment_stripe_id'     => $order_id,
+                'better_payment_widget_id'     => $widget_id
             ], get_permalink( $setting_data_page_id ) ),
             'cancel_url'                 => add_query_arg( [
-                'betterpayment_error_status' => 'error',
-                'betterpayment_stripe_id'    => $order_id,
-                'betterpayment_widget_id'    => $widget_id
+                'better_payment_error_status' => 'error',
+                'better_payment_stripe_id'    => $order_id,
+                'better_payment_widget_id'    => $widget_id
             ], get_permalink( $setting_data_page_id ) ),
             'locale'                     => 'auto',
             'payment_method_types'       => [ 'card' ],
@@ -155,14 +155,14 @@ class BetterPayment_Actions {
             'line_items'                 => [
                 [
                     'amount'   => ( $amount * 100 ),
-                    'currency' => $el_settings[ 'betterpayment_form_currency' ],
-                    'name'     => $el_settings[ 'betterpayment_form_title' ],
+                    'currency' => $el_settings[ 'better_payment_form_currency' ],
+                    'name'     => $el_settings[ 'better_payment_form_title' ],
                     'quantity' => 1
                 ]
             ],
             'payment_intent_data'        => [
                 'capture_method' => 'automatic',
-                'description'    => $el_settings[ 'betterpayment_form_title' ],
+                'description'    => $el_settings[ 'better_payment_form_title' ],
                 'metadata'       => [
                     'order_id' => $order_id
                 ]
@@ -209,7 +209,7 @@ class BetterPayment_Actions {
             'first_name' => $post_data_first_name ,
             'last_name' => $post_data_last_name,
             'email' => $post_data_email,
-            'amount' => $el_settings[ 'betterpayment_form_currency' ]. $amount,
+            'amount' => $el_settings[ 'better_payment_form_currency' ]. $amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
             'source' => 'stripe'
@@ -218,7 +218,7 @@ class BetterPayment_Actions {
         $response_ar = json_decode( $response[ 'body' ] );
         
         if ( !empty( $response_ar->payment_intent ) ) {
-            BetterPayment_Handler::payment_create(
+            Better_Payment_Handler::payment_create(
                 [
                     'amount'         => $amount,
                     'order_id'       => $order_id,
@@ -229,14 +229,14 @@ class BetterPayment_Actions {
                     'form_fields_info'  => maybe_serialize( $better_form_fields ),
                     'obj_id'         => sanitize_text_field($response_ar->id),
                     'status'         => sanitize_text_field($response_ar->payment_status),
-                    'currency'       => $el_settings[ 'betterpayment_form_currency' ],
+                    'currency'       => $el_settings[ 'better_payment_form_currency' ],
                     'referer'        => "widget",
                 ]
             );
             wp_send_json_success(
                 [
                     'stripe_data'       => sanitize_text_field($response_ar->id),
-                    'stripe_public_key' => sanitize_text_field( $el_settings[ 'betterpayment_stripe_public_key' ] )
+                    'stripe_public_key' => sanitize_text_field( $el_settings[ 'better_payment_stripe_public_key' ] )
                 ]
             );
         } else {
@@ -250,7 +250,7 @@ class BetterPayment_Actions {
         }
     }
 
-    public function betterpayment_widget_settings( $page_id, $widget_id ) {
+    public function better_payment_widget_settings( $page_id, $widget_id ) {
         $document = \Elementor\Plugin::$instance->documents->get( $page_id );
         $settings = [];
         if ( $document ) {

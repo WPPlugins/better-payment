@@ -8,11 +8,11 @@ use ElementorPro\Modules\Forms\Classes\Action_Base;
 use ElementorPro\Modules\Forms\Classes\Ajax_Handler;
 use ElementorPro\Modules\Forms\Classes\Form_Record;
 
-class BetterPayment_Stripe_Integration extends Action_Base {
-    private $betterpayment_global_settings = [];
+class Better_Payment_Stripe_Integration extends Action_Base {
+    private $better_payment_global_settings = [];
 
     public function __construct() {
-        wp_enqueue_script( 'betterpayment' );
+        wp_enqueue_script( 'better-payment' );
     }
 
     public function get_name() {
@@ -24,7 +24,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
     }
 
     public function get_script_depends() {
-        return [ 'betterpayment' ];
+        return [ 'better-payment' ];
     }
 
     /**
@@ -32,7 +32,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
      */
     public function register_settings_section( $widget ) {
 
-        $this->betterpayment_global_settings = BetterPayment_DB::get_settings();
+        $this->better_payment_global_settings = Better_Payment_DB::get_settings();
 
         $widget->start_controls_section(
             'section_stripe_payment',
@@ -40,17 +40,17 @@ class BetterPayment_Stripe_Integration extends Action_Base {
                 'label'     => __( 'Stripe', 'better-payment' ),
                 'condition' => [
                     'submit_actions' => $this->get_name(),
-                    'betterpayment_pay_amount_enable' => 'yes'
+                    'better_payment_pay_amount_enable' => 'yes'
                 ],
             ]
         );
 
         $widget->add_control(
-            'betterpayment_form_stripe_currency',
+            'better_payment_form_stripe_currency',
             [
                 'label'   => esc_html__( 'Currency Symbols', 'better-payment' ),
                 'type'    => Controls_Manager::SELECT,
-                'default' => esc_html($this->betterpayment_global_settings['betterpayment_settings_general_general_currency']),
+                'default' => esc_html($this->better_payment_global_settings['better_payment_settings_general_general_currency']),
                 'options' => [
                     'AUD' => 'AUD',
                     'CAD' => 'CAD',
@@ -79,7 +79,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
         );
 
         $widget->add_control(
-            'betterpayment_stripe_public_key',
+            'better_payment_stripe_public_key',
             [
                 'label'       => __( 'Public Key', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
@@ -91,7 +91,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
         );
 
         $widget->add_control(
-            'betterpayment_stripe_secret_key',
+            'better_payment_stripe_secret_key',
             [
                 'label'       => __( 'Secret Key', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
@@ -104,7 +104,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
         );
 
         $widget->add_control(
-            'betterpayment_stripe_live_mode',
+            'better_payment_stripe_live_mode',
             [
                 'label'        => __( 'Live Mode', 'better-payment' ),
                 'type'         => Controls_Manager::SWITCHER,
@@ -123,10 +123,10 @@ class BetterPayment_Stripe_Integration extends Action_Base {
      */
     public function on_export( $element ) {
         unset(
-            $element[ 'settings' ][ 'betterpayment_form_stripe_currency' ],
-            $element[ 'settings' ][ 'betterpayment_stripe_public_key' ],
-            $element[ 'settings' ][ 'betterpayment_stripe_secret_key' ],
-            $element[ 'settings' ][ 'betterpayment_stripe_live_mode' ]
+            $element[ 'settings' ][ 'better_payment_form_stripe_currency' ],
+            $element[ 'settings' ][ 'better_payment_stripe_public_key' ],
+            $element[ 'settings' ][ 'better_payment_stripe_secret_key' ],
+            $element[ 'settings' ][ 'better_payment_stripe_live_mode' ]
         );
         return $element;
     }
@@ -137,7 +137,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
      */
     public function run( $record, $ajax_handler ) {
 
-        $secret_key  = $record->get_form_settings( 'betterpayment_stripe_secret_key' );
+        $secret_key  = $record->get_form_settings( 'better_payment_stripe_secret_key' );
         $post_data   = [];
         $header_info = array(
             'Authorization'  => 'Basic ' . base64_encode( $secret_key . ':' ),
@@ -165,14 +165,14 @@ class BetterPayment_Stripe_Integration extends Action_Base {
         $order_id = 'stripe_' . uniqid();
         $request  = [
             'success_url'                => add_query_arg( [
-                'betterpayment_stripe_status' => 'success',
-                'betterpayment_stripe_id'     => $order_id,
-                'betterpayment_widget_id'     => sanitize_text_field( $record->get( 'form_settings' )[ 'id' ] )
+                'better_payment_stripe_status' => 'success',
+                'better_payment_stripe_id'     => $order_id,
+                'better_payment_widget_id'     => sanitize_text_field( $record->get( 'form_settings' )[ 'id' ] )
             ], get_permalink() ),
             'cancel_url'                 => add_query_arg( [
-                'betterpayment_error_status' => 'error',
-                'betterpayment_stripe_id'    => $order_id,
-                'betterpayment_widget_id'    => sanitize_text_field( $record->get( 'form_settings' )[ 'id' ] )
+                'better_payment_error_status' => 'error',
+                'better_payment_stripe_id'    => $order_id,
+                'better_payment_widget_id'    => sanitize_text_field( $record->get( 'form_settings' )[ 'id' ] )
             ], get_permalink() ),
             'locale'                     => 'auto',
             'payment_method_types'       => [ 'card' ],
@@ -184,7 +184,7 @@ class BetterPayment_Stripe_Integration extends Action_Base {
             'line_items'                 => [
                 [
                     'amount'   => ( $amount * 100 ),
-                    'currency' => sanitize_text_field($record->get_form_settings( 'betterpayment_form_stripe_currency' )),
+                    'currency' => sanitize_text_field($record->get_form_settings( 'better_payment_form_stripe_currency' )),
                     'name'     => sanitize_text_field( $record->get_form_settings( 'form_name' ) ),
                     'quantity' => $quantity
                 ]
@@ -232,14 +232,14 @@ class BetterPayment_Stripe_Integration extends Action_Base {
             //Form fields data to send via email
             $better_form_fields = [
                 'email' => !empty( $sent_data[ 'email' ]) ? sanitize_email($sent_data[ 'email' ]) : '',
-                'amount' => sanitize_text_field($record->get_form_settings( 'betterpayment_form_stripe_currency' )) . floatval( $amount ),
+                'amount' => sanitize_text_field($record->get_form_settings( 'better_payment_form_stripe_currency' )) . floatval( $amount ),
                 'el_form_fields' => maybe_serialize($sent_data),
                 'referer_page_id' => $page_id,
                 'referer_widget_id' => $widget_id,
                 'source' => 'stripe'
             ];
             
-            BetterPayment_Handler::payment_create(
+            Better_Payment_Handler::payment_create(
                 [
                     'amount'         => $amount,
                     'order_id'       => $order_id,
@@ -250,13 +250,13 @@ class BetterPayment_Stripe_Integration extends Action_Base {
                     'form_fields_info' => maybe_serialize( $better_form_fields ),
                     'obj_id'         => sanitize_text_field($response_ar->id),
                     'status'         => sanitize_text_field($response_ar->payment_status),
-                    'currency'       => sanitize_text_field($record->get_form_settings( 'betterpayment_form_stripe_currency' )),
+                    'currency'       => sanitize_text_field($record->get_form_settings( 'better_payment_form_stripe_currency' )),
                     'referer'        => "elementor-form",
                 ]
             );
             $stripe_response = [
                 'stripe_data'       => sanitize_text_field($response_ar->id),
-                'stripe_public_key' => sanitize_text_field( $record->get_form_settings( 'betterpayment_stripe_public_key' ) )
+                'stripe_public_key' => sanitize_text_field( $record->get_form_settings( 'better_payment_stripe_public_key' ) )
             ];
 
             $ajax_handler->add_response_data( 'better_stripe_data', $stripe_response );

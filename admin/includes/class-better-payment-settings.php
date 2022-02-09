@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit();
 
-class BetterPayment_Settings
+class Better_Payment_Settings
 {
 	var $page_slug_prefix = '';
 	/**
@@ -10,20 +10,20 @@ class BetterPayment_Settings
 
 	protected $file_version;
 
-	public function __construct($page_slug_prefix = 'betterpayment')
+	public function __construct($page_slug_prefix = 'better-payment')
 	{
 		$this->page_slug_prefix = $page_slug_prefix;
 
 		add_action('admin_enqueue_scripts', [$this, 'handle_scripts_and_styles']);
-		$this->file_version = defined('WP_DEBUG') && WP_DEBUG ? time() : WPBP_PLUGIN_VERSION;
+		$this->file_version = defined('WP_DEBUG') && WP_DEBUG ? time() : BETTER_PAYMENT_VERSION;
 
 		add_action('admin_menu', [$this, 'register_menu']);
-		add_action('wp_ajax_betterpayment_settings_action', [$this, 'save_settings_ajax']);
+		add_action('wp_ajax_better_payment_settings_action', [$this, 'save_settings_ajax']);
 
 		//Transactions page: actions
-		add_action('wp_ajax_betterpayment-delete-transaction', [$this, 'admin_transaction_delete']);
-		add_action('wp_ajax_betterpayment-filter-transaction', [$this, 'admin_transaction_filter']);
-		add_action('wp_ajax_betterpayment-view-transaction', [$this, 'admin_transaction_view']);
+		add_action('wp_ajax_better-payment-delete-transaction', [$this, 'admin_transaction_delete']);
+		add_action('wp_ajax_better-payment-filter-transaction', [$this, 'admin_transaction_filter']);
+		add_action('wp_ajax_better-payment-view-transaction', [$this, 'admin_transaction_view']);
 		
 		//EL Editor Style
         add_action('elementor/editor/before_enqueue_scripts', [$this, 'editor_enqueue_scripts']);
@@ -31,7 +31,7 @@ class BetterPayment_Settings
 
 	public function handle_scripts_and_styles()
 	{
-		$menu_slugs = $this->betterpayment_menu_slugs();
+		$menu_slugs = $this->better_payment_menu_slugs();
 
 		if (!empty($_REQUEST['page']) && in_array($_REQUEST['page'], $menu_slugs)) {
 			$this->enqueue_styles();
@@ -41,10 +41,10 @@ class BetterPayment_Settings
 
 	public function enqueue_scripts()
 	{
-		wp_enqueue_script('bp-admin-settings', WPBP_ADMIN_ASSET_URL . 'js/admin.min.js', ['jquery'], $this->file_version, true);
+		wp_enqueue_script('bp-admin-settings', BETTER_PAYMENT_ADMIN_ASSET_URL . 'js/admin.min.js', ['jquery'], $this->file_version, true);
 
-		wp_localize_script('bp-admin-settings', 'betterpaymentObj', array(
-			'nonce'  => wp_create_nonce('betterpayment_admin_nonce'),
+		wp_localize_script('bp-admin-settings', 'betterPaymentObj', array(
+			'nonce'  => wp_create_nonce('better_payment_admin_nonce'),
 			'alerts' => [
 				'confirm' => __('Are you sure?', 'better-payment'),
 				'confirm_description' => __("You won't be able to revert this!", 'better-payment'),
@@ -58,20 +58,22 @@ class BetterPayment_Settings
 			]
 		));
 
-		wp_enqueue_script('toastr-js-admin', WPBP_PLUGIN_URL . 'asset/vendor/toastr/js/toastr.min.js', array('jquery'), WPBP_PLUGIN_VERSION, true);
-        wp_enqueue_script( 'sweetalert2-js', WPBP_PLUGIN_URL . 'asset/vendor/sweetalert2/js/sweetalert2.min.js', array( 'jquery' ), WPBP_PLUGIN_VERSION, true );
+		wp_enqueue_script('toastr-js-admin', BETTER_PAYMENT_URL . 'asset/vendor/toastr/js/toastr.min.js', array('jquery'), BETTER_PAYMENT_VERSION, true);
+        wp_enqueue_script( 'sweetalert2-js', BETTER_PAYMENT_URL . 'asset/vendor/sweetalert2/js/sweetalert2.min.js', array( 'jquery' ), BETTER_PAYMENT_VERSION, true );
 		wp_enqueue_script( 'jquery-ui-datepicker' );
+
+		do_action('better_payment/admin/after_enqueue_scripts');
 	}
 
 	public function enqueue_styles()
 	{
-    	wp_register_style( 'jquery-ui', WPBP_PLUGIN_URL . 'asset/vendor/jquery-ui/css/jquery-ui.min.css' );
+    	wp_register_style( 'jquery-ui', BETTER_PAYMENT_URL . 'asset/vendor/jquery-ui/css/jquery-ui.min.css' );
     	wp_enqueue_style( 'jquery-ui' );  
 
-		wp_enqueue_style('bp-settings-style', WPBP_ADMIN_ASSET_URL . 'css/style.min.css', null, $this->file_version);
-		wp_enqueue_style('bp-icon-admin', WPBP_ADMIN_ASSET_URL . 'icon/style.min.css');
-		wp_enqueue_style('toastr-css-admin', WPBP_PLUGIN_URL . 'asset/vendor/toastr/css/toastr.min.css');
-        wp_enqueue_style( 'sweetalert2-css', WPBP_PLUGIN_URL . 'asset/vendor/sweetalert2/css/sweetalert2.min.css' );
+		wp_enqueue_style('bp-settings-style', BETTER_PAYMENT_ADMIN_ASSET_URL . 'css/style.min.css', null, $this->file_version);
+		wp_enqueue_style('bp-icon-admin', BETTER_PAYMENT_ADMIN_ASSET_URL . 'icon/style.min.css');
+		wp_enqueue_style('toastr-css-admin', BETTER_PAYMENT_URL . 'asset/vendor/toastr/css/toastr.min.css');
+        wp_enqueue_style( 'sweetalert2-css', BETTER_PAYMENT_URL . 'asset/vendor/sweetalert2/css/sweetalert2.min.css' );
 	}
 
 	// editor styles
@@ -80,7 +82,7 @@ class BetterPayment_Settings
         // bp icon font
         wp_enqueue_style(
             'bp-icon-admin-editor',
-            WPBP_ADMIN_ASSET_URL . 'icon/style.min.css',
+            BETTER_PAYMENT_ADMIN_ASSET_URL . 'icon/style.min.css',
             false
         );
     }
@@ -88,12 +90,12 @@ class BetterPayment_Settings
 	public function register_menu()
 	{
 		add_menu_page(
-			__('BetterPayment', 'better-payment'),
-			__('BetterPayment', 'better-payment'),
+			__('Better Payment', 'better-payment'),
+			__('Better Payment', 'better-payment'),
 			'manage_options',
 			$this->page_slug_prefix . '-settings',
-			[$this, 'render_betterpayment_admin_pages'],
-			WPBP_ADMIN_ASSET_URL . 'img/betterpayment-icon-white-small.png',
+			[$this, 'render_better_payment_admin_pages'],
+			BETTER_PAYMENT_ADMIN_ASSET_URL . 'img/better-payment-icon-white-small.png',
 			64
 		);
 
@@ -103,7 +105,7 @@ class BetterPayment_Settings
 			__('Settings', 'better-payment'),
 			'manage_options',
 			$this->page_slug_prefix . '-settings',
-			[$this, 'render_betterpayment_admin_pages'],
+			[$this, 'render_better_payment_admin_pages'],
 			64
 		);
 
@@ -113,30 +115,30 @@ class BetterPayment_Settings
 			__('Transactions', 'better-payment'),
 			'manage_options',
 			$this->page_slug_prefix . '-transactions',
-			[$this, 'render_betterpayment_admin_pages'],
+			[$this, 'render_better_payment_admin_pages'],
 			64
 		);
 	}
 
-	public function render_betterpayment_admin_pages()
+	public function render_better_payment_admin_pages()
 	{
-		$bp_admin_saved_settings = BetterPayment_DB::get_settings();
-		$bp_admin_all_transactions_count = BetterPayment_DB::get_transaction_count();
+		$bp_admin_saved_settings = Better_Payment_DB::get_settings();
+		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count();
 
-		$template = !empty($_GET['page']) ? sanitize_text_field($_GET['page']) : 'betterpayment-settings';
+		$template = !empty($_GET['page']) ? sanitize_text_field($_GET['page']) : 'better-payment-settings';
 
-		$menu_slugs = $this->betterpayment_menu_slugs();
-		$template = in_array($template, $menu_slugs) ? $template : 'betterpayment-settings';
+		$menu_slugs = $this->better_payment_menu_slugs();
+		$template = in_array($template, $menu_slugs) ? $template : 'better-payment-settings';
 
 		$transaction_pagination_args = [];
 		$bp_admin_all_transactions_paginations = '';
 		$viewMode = 0;
 
-		if ($template == 'betterpayment-transactions') {
+		if ($template == 'better-payment-transactions') {
 			//Transactions Page
 			$action = isset($_GET['action']) ? sanitize_text_field($_GET['action']) : 'list';
 			$id     = isset($_GET['id']) ? intval($_GET['id']) : 0;
-			$template = 'betterpayment-transaction';
+			$template = 'better-payment-transaction';
 
 			switch ($action) {
 				case 'edit':
@@ -175,8 +177,8 @@ class BetterPayment_Settings
 			$paginations_showing_entities_html = self::bp_paginate_showing_entities_html(intval($transaction_pagination_paged), intval($transaction_pagination_per_page), intval($bp_admin_all_transactions_count));
 		}
 
-		$bp_admin_all_transactions = BetterPayment_DB::get_transactions($transaction_pagination_args);
-		$bp_admin_all_transactions_analytics = BetterPayment_DB::get_transactions_analytics();
+		$bp_admin_all_transactions = Better_Payment_DB::get_transactions($transaction_pagination_args);
+		$bp_admin_all_transactions_analytics = Better_Payment_DB::get_transactions_analytics();
 		
 		//Transaction details/view page
 		if($viewMode){
@@ -185,10 +187,10 @@ class BetterPayment_Settings
 				_e('Record not found!', 'better-payment');
 				exit;
 			}
-			$bp_admin_transaction = BetterPayment_DB::get_transaction($transaction_id);
+			$bp_admin_transaction = Better_Payment_DB::get_transaction($transaction_id);
 			
 			//Fetch referer content
-			$betterpayment_helper = new BetterPayment_Helper();
+			$better_payment_helper = new Better_Payment_Helper();
 			$bp_admin_transaction_form_fields = is_object($bp_admin_transaction) && isset($bp_admin_transaction) ? maybe_unserialize($bp_admin_transaction->form_fields_info) : [];
 			$referer_page_id = !empty($bp_admin_transaction_form_fields['referer_page_id']) ? $bp_admin_transaction_form_fields['referer_page_id'] : '';
 			$referer_widget_id = !empty($bp_admin_transaction_form_fields['referer_widget_id']) ? $bp_admin_transaction_form_fields['referer_widget_id'] : '';
@@ -196,16 +198,16 @@ class BetterPayment_Settings
 			$bp_transaction_referer_content = '';
 			
 			if($referer_page_id != '' && $referer_widget_id != ''){
-				$bp_transaction_referer_content = $betterpayment_helper->get_betterpayment_widget_settings($referer_page_id, $referer_widget_id);
+				$bp_transaction_referer_content = $better_payment_helper->get_better_payment_widget_settings($referer_page_id, $referer_widget_id);
 			}
 		}
 
-		include_once WPBP_ADMIN_VIEW_PATH . "$template.php";
+		include_once BETTER_PAYMENT_ADMIN_VIEW_PATH . "$template.php";
 	}
 
-	public function betterpayment_menu_slugs()
+	public function better_payment_menu_slugs()
 	{
-		return ['betterpayment-settings', 'betterpayment-transactions'];
+		return ['better-payment-settings', 'better-payment-transactions'];
 	}
 
 	public static function save_settings_ajax()
@@ -213,7 +215,7 @@ class BetterPayment_Settings
 		/**
 		 * Verify the Nonce
 		 */
-		if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'betterpayment_admin_nonce')) {
+		if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'better_payment_admin_nonce')) {
 			return;
 		}
 
@@ -240,8 +242,11 @@ class BetterPayment_Settings
 	 */
 	public static function save_settings($posted_fields = [])
 	{
-		$saved_settings = BetterPayment_DB::get_settings();
+		$saved_settings = Better_Payment_DB::get_settings();
+		$default_settings = Better_Payment_DB::default_settings();
 
+		$saved_settings = wp_parse_args($default_settings, $saved_settings); // newly added default values to merge
+		
 		$data = [];
 
 		if (!empty($posted_fields)) {
@@ -252,6 +257,7 @@ class BetterPayment_Settings
 		}
 
 		if (count($new_posted_fields)) {
+			
 			foreach ($saved_settings as $saved_settings_item_key => $saved_settings_item_value) {
 				if (isset($new_posted_fields[$saved_settings_item_key]) && $new_posted_fields[$saved_settings_item_key] != '') {
 					$data[$saved_settings_item_key] = self::sanitize_field($saved_settings_item_key, $new_posted_fields[$saved_settings_item_key]);
@@ -262,7 +268,7 @@ class BetterPayment_Settings
 		}
 
 		if (count($data)) {
-			BetterPayment_DB::update_settings($data);
+			Better_Payment_DB::update_settings($data);
 		}
 
 		return;
@@ -270,22 +276,22 @@ class BetterPayment_Settings
 
 	public static function save_default_settings($reset = 0)
 	{
-		$default_settings = BetterPayment_DB::default_settings();
-		$saved_settings = BetterPayment_DB::get_settings();
+		$default_settings = Better_Payment_DB::default_settings();
+		$saved_settings = Better_Payment_DB::get_settings();
 
 		//Do nothing : if already saved && not reset
 		if (!empty($saved_settings) && (!$reset)) {
 			return false;
 		}
 
-		return BetterPayment_DB::update_settings($default_settings);
+		return Better_Payment_DB::update_settings($default_settings);
 	}
 
 	public function admin_transaction_view()
 	{
 		$response = [];
 
-		if (!wp_verify_nonce($_REQUEST['nonce'], 'betterpayment_admin_nonce')) {
+		if (!wp_verify_nonce($_REQUEST['nonce'], 'better_payment_admin_nonce')) {
 			$response['message'] = __("Access Denied!", 'better-payment');
 			wp_send_json_error($response);
 		}
@@ -303,9 +309,9 @@ class BetterPayment_Settings
 			return __('Record not found!', 'better-payment');
 		}
 
-		$bp_admin_transaction = BetterPayment_DB::get_transaction($transaction_id);
+		$bp_admin_transaction = Better_Payment_DB::get_transaction($transaction_id);
 
-		include_once WPBP_ADMIN_VIEW_PATH . "template-transaction-view.php";
+		include_once BETTER_PAYMENT_ADMIN_VIEW_PATH . "template-transaction-view.php";
 		exit;
 	}
 
@@ -313,7 +319,7 @@ class BetterPayment_Settings
 	{
 		$response = [];
 
-		if (!wp_verify_nonce($_REQUEST['nonce'], 'betterpayment_admin_nonce')) {
+		if (!wp_verify_nonce($_REQUEST['nonce'], 'better_payment_admin_nonce')) {
 			$response['message'] = __("Access Denied!", 'better-payment');
 			wp_send_json_error($response);
 		}
@@ -325,7 +331,7 @@ class BetterPayment_Settings
 
 		$id = isset($_REQUEST['id']) ? intval($_REQUEST['id']) : 0;
 
-		if (BetterPayment_DB::delete_transaction($id)) {
+		if (Better_Payment_DB::delete_transaction($id)) {
 			$response['message'] = __("Deleted successfully", 'better-payment');
 
 			$current_page = sanitize_text_field($_REQUEST['currentPage']);
@@ -345,7 +351,7 @@ class BetterPayment_Settings
 	{
 		$response = [];
 
-		if (!wp_verify_nonce($_REQUEST['nonce'], 'betterpayment_admin_nonce')) {
+		if (!wp_verify_nonce($_REQUEST['nonce'], 'better_payment_admin_nonce')) {
 			$response['message'] = __("Access Denied!", 'better-payment');
 			wp_send_json_error($response);
 		}
@@ -383,14 +389,14 @@ class BetterPayment_Settings
 		}
 
 		$args['offset'] = ( $args['paged'] - 1) * $args['per_page'];  
-		$bp_admin_all_transactions = BetterPayment_DB::get_transactions($args);
+		$bp_admin_all_transactions = Better_Payment_DB::get_transactions($args);
 		
 		//Pagination
-		$bp_admin_all_transactions_count = BetterPayment_DB::get_transaction_count($args);
+		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count($args);
 		$bp_admin_all_transactions_paginations = self::bp_paginate_links($args['paged'], $args['per_page'], $bp_admin_all_transactions_count );
 		$paginations_showing_entities_html = self::bp_paginate_showing_entities_html($args['paged'], $args['per_page'], $bp_admin_all_transactions_count );
 
-		include_once WPBP_ADMIN_VIEW_PATH . "template-transaction-list.php";
+		include_once BETTER_PAYMENT_ADMIN_VIEW_PATH . "template-transaction-list.php";
 		exit;
 	}
 
@@ -410,8 +416,8 @@ class BetterPayment_Settings
 		$prev_button_disabled = (1 == $current_page) ? 'disabled' : '';
 		$next_button_disabled = $total_page_count == $current_page ? 'disabled' : '';
 
-		$prev_button_link = ($current_page > 1) ? admin_url("admin.php?page=betterpayment-transactions&per_page={$per_page}&paged={$previous_page}") : "#";
-		$next_button_link = ($current_page < $total_page_count) ? admin_url("admin.php?page=betterpayment-transactions&per_page={$per_page}&paged={$next_page}") : "#";
+		$prev_button_link = ($current_page > 1) ? admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$previous_page}") : "#";
+		$next_button_link = ($current_page < $total_page_count) ? admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$next_page}") : "#";
 
 		$showing_entry_from = $per_page * ($current_page - 1) + 1;
 		
@@ -434,7 +440,7 @@ class BetterPayment_Settings
 		//Pagination links 
 		for ($i = 1; $i <= $total_page_count; $i++) {
 			$is_current_class = ($i == $current_page) ? 'is-current active' : '';
-			$page_link = admin_url("admin.php?page=betterpayment-transactions&per_page={$per_page}&paged={$i}");
+			$page_link = admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$i}");
 
 			$pagination_html .= "
 					<li>
