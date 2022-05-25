@@ -1,11 +1,11 @@
 === Better Payment - Instant Payments Through PayPal & Stripe ===
-Contributors: wpdevteam, re_enter_rupok, asif2bd
-Donate link: https://wpdeveloper.net
+Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper, manzurahammed
+Donate link: https://wpdeveloper.com
 Tags: better payment, elementor payment, paypal payment, stripe payment, donation, stripe donation, checkout
 Requires at least: 5.0
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 0.0.2
+Stable tag: 0.0.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -17,7 +17,7 @@ Better Payment allows you to manage your own payment checkout page on a WordPres
 
 With Better Payment, you can accept credit card payments from your website using your PayPal or Stripe accounts. 💸
 
-Simply by clicking a button, your customers can complete their payment on your website using their Stripe or PayPal accounts. You can easily send personalised success messages to customers without any coding. Also retrieve all the payment history instantly any time you want. 💰
+Simply by clicking a button, your customers can complete their payment on your website using their PayPal or Stripe accounts. You can easily send personalised success messages to customers without any coding. Also retrieve all the payment history instantly any time you want. 💰
 
 ## Top Features
 **⚙️** **Elementor Integration:** Better Payment is fully compatible with Elementor. You can make tweaks using Elementor to your Better Payment form.
@@ -49,7 +49,7 @@ Consider checking out our other WordPress solutions & boost your WordPress websi
 
 ⏰ [SchedulePress](https://wordpress.org/plugins/wp-scheduled-posts/) – Complete solution for scheduling WordPress posts through an editorial calendar & social share.
 
-Visit [WPDeveloper](https://wpdeveloper.net/) to learn more about how to do better in WordPress with [Help Tutorial, Tips & Tricks](https://wpdeveloper.net/blog).
+Visit [WPDeveloper](https://wpdeveloper.com/) to learn more about how to do better in WordPress with [Help Tutorial, Tips & Tricks](https://wpdeveloper.net/blog).
 
 
 ## 💙 Loved Better Payment? ##
@@ -84,13 +84,21 @@ Currently only collecting payment data is available. But in the near future, you
 
 = Can I Accept Payment Without Leaving My Website? =
 
-Currently, we are redirecting to stripe or PayPal. And after the completion of payment, we will redirect users back to your website.
+Currently, we are redirecting to PayPal or Stripe. And after the completion of payment, we will redirect users back to your website.
 
 
 == Screenshots ==
 
 
 == Changelog ==
+
+= 0.0.3 - 18/04/2022 =
+- Revamped: Code structure for better performance
+- Added: 3 new layouts
+- Added: WooCommerce product payment supports
+- Improved: Payment success screen design
+- Improved: Filtering options for transactions
+- Few minor bug fixes & improvements
 
 = 0.0.2 - 09/02/2022 =
 - Added: Quick Setup Wizard
