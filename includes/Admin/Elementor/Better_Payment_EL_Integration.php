@@ -54,6 +54,8 @@ class Better_Payment_EL_Integration {
             return false;
         }
 
+        wp_enqueue_style( 'better-payment-common-style' );
+
         \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'better-payment', new Better_Payment_Payment_Amount_Integration() ); 
         \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'PayPal', new Better_Payment_Paypal_Integration() );
         \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Stripe', new Better_Payment_Stripe_Integration() );

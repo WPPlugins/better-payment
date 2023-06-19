@@ -5,8 +5,6 @@ namespace Better_Payment\Lite\Admin;
 use Better_Payment\Lite\Classes\Better_Payment_Helper;
 use Better_Payment\Lite\Controller;
 
-use function Better_Payment\Lite\Classes\better_payment_dd;
-
 /**
  * Exit if accessed directly
  */
@@ -115,6 +113,8 @@ class Better_Payment_Settings extends Controller
 	{
 		$bp_admin_saved_settings = Better_Payment_DB::get_settings();
 		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count();
+		$bp_admin_completed_transactions_count = Better_Payment_DB::get_transaction_count('', 'v2', 0, 'completed');
+		$bp_admin_incomplete_transactions_count = Better_Payment_DB::get_transaction_count('', 'v2', 1, 'incomplete');
 
 		$template = !empty($_GET['page']) ? sanitize_text_field($_GET['page']) : 'better-payment-settings';
 
@@ -414,10 +414,18 @@ class Better_Payment_Settings extends Controller
 		
 		//Pagination
 		$fetchNull = !empty($args['status']) && 'incomplete' === $args['status'] ? 1 : 0;
+		$only_incompleted_transactions = !empty($args['status']) && 'incomplete' === $args['status'] ? 1 : 0;
+		$only_completed_transactions = !empty($args['status']) && 'completed' === $args['status'] ? 1 : 0;
 
 		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', $fetchNull);
 		$bp_admin_all_transactions_paginations = self::bp_paginate_links($args['paged'], $args['per_page'], $bp_admin_all_transactions_count );
 		$paginations_showing_entities_html = self::bp_paginate_showing_entities_html($args['paged'], $args['per_page'], $bp_admin_all_transactions_count );
+
+		$bp_admin_completed_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', 0, 'completed');
+		$bp_admin_incomplete_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', 1, 'incomplete');
+
+		$bp_admin_completed_transactions_count = $only_incompleted_transactions ? 0 : $bp_admin_completed_transactions_count;
+		$bp_admin_incomplete_transactions_count = $only_completed_transactions ? 0 : $bp_admin_incomplete_transactions_count;
 
 		include_once BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/template-transaction-list.php";
 		exit;

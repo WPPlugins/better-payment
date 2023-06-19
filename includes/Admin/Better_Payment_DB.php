@@ -4,8 +4,6 @@ namespace Better_Payment\Lite\Admin;
 
 use Better_Payment\Lite\Classes\Better_Payment_Helper;
 
-use function Better_Payment\Lite\Classes\better_payment_dd;
-
 /**
  * Exit if accessed directly
  */
@@ -121,7 +119,7 @@ class Better_Payment_DB {
      * @return array
      * @since 0.0.1
      */
-    public static function get_transactions($args = [], $count_only=0, $version = 'v1', $fetchNull = 0)
+    public static function get_transactions($args = [], $count_only=0, $version = 'v1', $fetchNull = 0, $transaction_type = '')
     {
         global $wpdb;
         $items = '';
@@ -152,6 +150,7 @@ class Better_Payment_DB {
         );
 
         $better_payment_db_obj = new Better_Payment_DB();
+        $better_payment_helper_obj = new Better_Payment_Helper();
 
         $allowed_statuses = $better_payment_db_obj->allowed_statuses('all', 'v2');
         $allowed_statuses_types = $better_payment_db_obj->allowed_statuses_types('v2');
@@ -174,10 +173,19 @@ class Better_Payment_DB {
             $status = in_array($args['status'], $allowed_statuses_by_version) ? sanitize_text_field($args['status']) : $defaults['status'];
         }
         
+        $statuses_by_transaction_type = array();
+
+        if( !empty($transaction_type) ){
+            $statuses_by_types = $better_payment_helper_obj->transaction_statuses_with_type_v2();
+            $statuses_by_transaction_type = isset($statuses_by_types[$transaction_type]['statuses']) ? $statuses_by_types[$transaction_type]['statuses'] : $defaults['status'];
+            $status = '';
+        }
+        
         $whereQuery = ''; 
 
-        if($search_text != '' && strlen($search_text) >= 2){
-            $whereQuery = $wpdb->prepare(' AND email LIKE %s OR transaction_id LIKE %s OR amount LIKE %s OR source LIKE %s ', $search_text, $search_text, $search_text, $search_text );
+        $valid_search_text = $search_text != '' && strlen($search_text) >= 2;
+        if($valid_search_text){
+            $whereQuery = $wpdb->prepare(' AND email LIKE %s OR form_fields_info LIKE %s OR transaction_id LIKE %s OR amount LIKE %s OR source LIKE %s ', $search_text, '%' ,$search_text, $search_text, $search_text );
         }
 
         if( $args['source'] != '' ){
@@ -192,14 +200,19 @@ class Better_Payment_DB {
                 if('v1' === $version){
                     $whereQuery .= $wpdb->prepare( " AND status = %s OR status = %s", $status, strtolower($status) ); 
                 } else {
-                    $statuses_by_type = $better_payment_db_obj->allowed_statuses($status, 'v2');
                     
+                    if($transaction_type){
+                        $statuses_by_type = $statuses_by_transaction_type;
+                    }else {
+                        $statuses_by_type = $better_payment_db_obj->allowed_statuses($status, 'v2');
+                    }
+
                     $statuses = array_map(function($status) {
                         return "'" . esc_sql($status) . "'";
                     }, $statuses_by_type);
             
                     $statuses = implode(',', $statuses);
-
+                    
                     $nullDataQuery = $fetchNull ? " OR status IS NULL " : '';
                     $whereQuery .= " AND ( status IN ( $statuses ) " . esc_sql($nullDataQuery) . " ) "; 
                 }
@@ -211,32 +224,56 @@ class Better_Payment_DB {
         }
 
         if($count_only === 1){
-            $items = $wpdb->get_var(
-                $wpdb->prepare(
-                    "SELECT count(id) FROM $table WHERE 1
-                    $whereQuery
-                    ORDER BY $order_by $order
-                    LIMIT %d, %d
-                    ",
-                    $offset,
-                    $per_page
-                )
-            );
+            if($valid_search_text){
+                $items = $wpdb->get_var(
+                        "SELECT count(id) FROM $table WHERE 1
+                        $whereQuery
+                        ORDER BY $order_by $order
+                        "
+                );
+            }else {
+                $items = $wpdb->get_var(
+                    $wpdb->prepare(
+                        "SELECT count(id) FROM $table WHERE 1
+                        $whereQuery
+                        ORDER BY $order_by $order
+                        LIMIT %d, %d
+                        ",
+                        $offset,
+                        $per_page
+                    )
+                );
+            }
+            
         }else {
-            $items = $wpdb->get_results(
-                $wpdb->prepare(
-                    "SELECT * FROM $table WHERE 1
-                    $whereQuery
-                    ORDER BY $order_by $order
-                    LIMIT %d, %d
-                    ",
-                    $offset,
-                    $per_page
-                )
-            );
+            if($valid_search_text){
+                $items = $wpdb->get_results(
+                        "SELECT * FROM $table WHERE 1
+                        $whereQuery
+                        ORDER BY $order_by $order
+                        "
+                );
+            }else {
+                $items = $wpdb->get_results(
+                    $wpdb->prepare(
+                        "SELECT * FROM $table WHERE 1
+                        $whereQuery
+                        ORDER BY $order_by $order
+                        LIMIT %d, %d
+                        ",
+                        $offset,
+                        $per_page
+                    )
+                );
+            }
+            
         }
-
-        // better_payment_dd($items, 1);
+        
+        if($valid_search_text){
+            if( is_array($items) ){
+                $items = self::search_transactions($items, $search_text, $offset, $per_page);
+            }
+        }
 
         return $items;
     }
@@ -247,13 +284,18 @@ class Better_Payment_DB {
      * @return int
      * @since 0.0.1
      */
-    public static function get_transaction_count($args = '', $version = 'v1', $fetchNull = 0)
+    public static function get_transaction_count($args = '', $version = 'v1', $fetchNull = 0, $transaction_type = '')
     {
         global $wpdb;
         $table = self::get_table_name();
 
         $count = 0;
         
+        if( !empty($transaction_type) ){
+            $count = self::get_transactions($args, 1, $version, $fetchNull, $transaction_type);
+            return $count;
+        }
+
         if($args !== ''){
             $count = self::get_transactions($args, 1, $version, $fetchNull);
         }else {
@@ -271,7 +313,7 @@ class Better_Payment_DB {
      * @return int
      * @since 0.0.1
      */
-    public static function get_transactions_analytics()
+    public static function get_transactions_analytics($filtered_transactions = array())
     {
         global $wpdb;
         $transaction_analytics = [];
@@ -279,13 +321,13 @@ class Better_Payment_DB {
         $table = self::get_table_name();
         $better_payment_db_obj = new Better_Payment_DB();
 
-        $total_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses(array(), '', '', 'count', 1);
+        $total_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses(array(), '', '', 'count', 1, $filtered_transactions );
 
         $completed_statuses = $better_payment_db_obj->allowed_statuses('completed', 'v2');
-        $completed_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses( $completed_statuses, '', '', 'count' );
+        $completed_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses( $completed_statuses, '', '', 'count', 0, $filtered_transactions );
 
         $incomplete_statuses = $better_payment_db_obj->allowed_statuses('incomplete', 'v2');
-        $incomplete_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses( $incomplete_statuses, '', '', 'count', 1 );
+        $incomplete_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses( $incomplete_statuses, '', '', 'count', 1, $filtered_transactions );
 
         $transaction_analytics['total_transactions'] = $total_transactions;
         $transaction_analytics['completed_transactions'] = $completed_transactions;
@@ -393,6 +435,10 @@ class Better_Payment_DB {
             $amount = $wpdb->get_results(
                 "SELECT amount, payment_date FROM $table WHERE ( status IN (" . $statuses . ") " . esc_sql($nullDataQuery) . ") AND payment_date BETWEEN '" . esc_sql($payment_date_from) . "' AND '" . esc_sql($payment_date_to) . "'"
             );
+        } else if(!empty($payment_date_from) && empty($payment_date_to)){
+            $amount = $wpdb->get_results(
+                "SELECT amount, payment_date FROM $table WHERE ( status IN (" . $statuses . ") " . esc_sql($nullDataQuery) . ") AND payment_date >= '" . esc_sql($payment_date_from) . "'"
+            );
         } else {
             $amount = $wpdb->get_results(
                 "SELECT amount, payment_date FROM $table WHERE ( status IN (" . $statuses . ") " . esc_sql($nullDataQuery) . " )" 
@@ -408,7 +454,7 @@ class Better_Payment_DB {
      * @return array
      * @since 0.0.1
      */
-    public function get_transactions_amount_by_statuses($statuses = array(), $payment_date_from = '', $payment_date_to = '', $count_or_amount = 'amount', $fetchNull=0) {
+    public function get_transactions_amount_by_statuses($statuses = array(), $payment_date_from = '', $payment_date_to = '', $count_or_amount = 'amount', $fetchNull=0, $filtered_transactions = array() ) {
         global $wpdb;
 
         $table = Better_Payment_DB::get_table_name();
@@ -417,7 +463,8 @@ class Better_Payment_DB {
         $nullDataQuery = $fetchNull ? " OR status IS NULL " : '';
         
         $statuses = is_array($statuses) && count($statuses) ? $statuses : $allowed_statuses;
-        
+        $statuses_original = $statuses;
+
         #ToDo: Consider currency while calculating total amount
         $statuses = array_map(function($status) use ($allowed_statuses) {
             if(!in_array($status, $allowed_statuses)) {
@@ -429,6 +476,20 @@ class Better_Payment_DB {
 
         $statuses = implode(',', $statuses);
 
+        if( is_array($filtered_transactions) && count($filtered_transactions) ){
+            $filtered_transactions_by_statuses = array();
+
+            foreach($filtered_transactions as $filtered_transaction) {
+                if( in_array($filtered_transaction->status, $statuses_original) ) {
+                    $filtered_transactions_by_statuses[] = $filtered_transaction->id;
+                }
+            } 
+
+            if($count_or_amount == 'count'){
+                $filtered_transactions_by_statuses_count = count($filtered_transactions_by_statuses);
+                return $filtered_transactions_by_statuses_count;
+            }
+        }
         if($count_or_amount == 'count') {
             $count = (int) $wpdb->get_var(
                 "SELECT count(id) FROM $table WHERE ( status IN (" . $statuses . ") " . esc_sql($nullDataQuery) . " )"
@@ -448,5 +509,31 @@ class Better_Payment_DB {
         }
 
         return $amount;
+    }
+
+    public static function search_transactions($items, $search_text, $offset, $per_page){
+        $filtered_items = array();
+        $search_text = str_replace('%', '', $search_text);
+        
+        if(count($items) > 0){
+            $filtered_items = array_filter($items, function($item) use ($search_text){
+                $form_fields_info = maybe_unserialize($item->form_fields_info);
+                
+                if(
+                    isset($form_fields_info['first_name']) && stripos($form_fields_info['first_name'], $search_text) !== false
+                    || isset($form_fields_info['last_name']) && stripos($form_fields_info['last_name'], $search_text) !== false
+                    || isset($form_fields_info['primary_first_name']) && stripos($form_fields_info['primary_first_name'], $search_text) !== false
+                    || isset($form_fields_info['primary_last_name']) && stripos($form_fields_info['primary_last_name'], $search_text) !== false
+                    || isset($form_fields_info['email']) && stripos($form_fields_info['email'], $search_text) !== false
+                    || isset($form_fields_info['primary_email']) && stripos($form_fields_info['primary_email'], $search_text) !== false
+                ){
+                    return true;
+                }
+
+            });
+
+        }
+
+        return $filtered_items;
     }
 }

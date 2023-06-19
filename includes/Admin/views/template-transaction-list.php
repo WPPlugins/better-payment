@@ -21,6 +21,8 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
             <input type="hidden" name="paged" class="paged" value="<?php echo esc_attr($transaction_filter_paged); ?>">
             <input type="hidden" name="per_page1" class="per-page1" value="<?php echo esc_attr($transaction_filter_per_page); ?>">
             <input type="hidden" name="total_entry" class="total-entry" value="<?php echo esc_attr($bp_admin_all_transactions_count); ?>">
+            <input type="hidden" name="completed_entry" class="completed-entry" value="<?php echo esc_attr($bp_admin_completed_transactions_count); ?>">
+            <input type="hidden" name="incomplete_entry" class="incomplete-entry" value="<?php echo esc_attr($bp_admin_incomplete_transactions_count); ?>">
         </div>
         <!-- Hidden Fields End  -->
 
@@ -62,9 +64,22 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                 ?>
 
                 <?php
-                $bp_transaction_customer_name = isset($bp_form_fields_info['first_name']) ? sanitize_text_field($bp_form_fields_info['first_name']) : '';
+                $bp_transaction_customer_name = isset($bp_form_fields_info['primary_first_name']) ? sanitize_text_field($bp_form_fields_info['primary_first_name']) : '';
                 $bp_transaction_customer_name .= ' ';
-                $bp_transaction_customer_name .= isset($bp_form_fields_info['last_name']) ? sanitize_text_field($bp_form_fields_info['last_name']) : '';
+                $bp_transaction_customer_name .= isset($bp_form_fields_info['primary_last_name']) ? sanitize_text_field($bp_form_fields_info['primary_last_name']) : '';
+
+                //legacy
+                if( empty($bp_transaction_customer_name) || $bp_transaction_customer_name == ' ' ){
+                    $bp_transaction_customer_name = isset($bp_form_fields_info['first_name']) ? sanitize_text_field($bp_form_fields_info['first_name']) : '';
+                    $bp_transaction_customer_name .= ' ';
+                    $bp_transaction_customer_name .= isset($bp_form_fields_info['last_name']) ? sanitize_text_field($bp_form_fields_info['last_name']) : '';
+                }
+
+                $bp_transaction_customer_email = isset($bp_form_fields_info['primary_email']) ? sanitize_text_field($bp_form_fields_info['primary_email']) : '';
+                //legacy
+                if( empty($bp_transaction_customer_email) ){
+                    $bp_transaction_customer_email = isset($bp_form_fields_info['email']) ? sanitize_text_field($bp_form_fields_info['email']) : '';
+                }
                 ?>
 
                 <div class="table__row">
@@ -72,7 +87,8 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <p> <?php echo esc_html($bp_transaction_customer_name); ?> </p>
                     </div>
                     <div class="table__col col__email">
-                        <p> <?php echo esc_html($bp_transaction->email); ?> </p>
+                        <!-- <p> <?php //echo esc_html($bp_transaction->email); ?> </p> -->
+                        <p> <?php echo esc_html($bp_transaction_customer_email); ?> </p>
                     </div>
                     <div class="table__col col__amount">
                         <p> <?php echo esc_html($bp_transaction->currency) . ' ' . esc_html($bp_transaction->amount); ?> </p>

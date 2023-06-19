@@ -49,11 +49,11 @@ class Better_Payment_Widget extends Widget_Base {
     }
 
     public function get_style_depends() { 
-        return apply_filters( 'better_payment/elementor/editor/get_style_depends', [ 'better-payment-el', 'better-payment-common-style', 'bp-icon-front', 'better-payment-style', 'better-payment-common-style', 'better-payment-admin-style' ] );
+        return apply_filters( 'better_payment/elementor/editor/get_style_depends', [ 'better-payment-el', 'bp-icon-front', 'better-payment-style', 'better-payment-common-style', 'better-payment-admin-style' ] );
     }
     
     public function get_script_depends() {
-        return apply_filters( 'better_payment/elementor/editor/get_script_depends', ['better-payment-common-script', 'better-payment'] );
+        return apply_filters( 'better_payment/elementor/editor/get_script_depends', [ 'better-payment-common-script', 'better-payment' ] );
     }
 
     protected function register_controls() {
@@ -176,26 +176,117 @@ class Better_Payment_Widget extends Widget_Base {
         );
 
         $better_payment_helper = new \Better_Payment\Lite\Classes\Better_Payment_Helper();
+        $better_payment_general_currency = $this->better_payment_global_settings['better_payment_settings_general_general_currency'];
+        
+        $better_payment_general_currency_wocommerce = $better_payment_general_currency;
+        if( class_exists('woocommerce')  ) {
+            $better_payment_general_currency_wocommerce = get_woocommerce_currency() ? get_woocommerce_currency() : $better_payment_general_currency_wocommerce;        
+        }
+        
+        $this->add_control(
+            'better_payment_form_currency_use_wocommerce',
+            [
+                'label'      => esc_html__( 'Use Wocommerce Currency?', 'better-payment' ),
+                'type'       => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => '',
+                'condition' => [
+                    'better_payment_form_payment_source' => 'woocommerce',
+                ],
+            ]
+        );
 
         $this->add_control(
             'better_payment_form_currency',
             [
-                'label'      => esc_html__( 'Currency Symbols', 'better-payment' ),
+                'label'      => esc_html__( 'Currency', 'better-payment' ),
                 'type'       => Controls_Manager::SELECT,
-                'default'    => esc_html($this->better_payment_global_settings['better_payment_settings_general_general_currency']), //USD
+                'default'    => esc_html($better_payment_general_currency), //USD
                 'options'    => $better_payment_helper->get_currency_list(),
                 'conditions' => [
-                    'relation' => 'or',
-                    'terms'    => [
+					'relation' => 'or',
+					'terms' => [
+                        // [
+						// 	'name' => 'better_payment_form_currency_use_wocommerce',
+						// 	'operator' => '===',
+                        //     'value' => '',
+						// ],
+						[
+							'relation' => 'and',
+							'terms' => [
+								[
+									'name' => 'better_payment_form_paypal_enable',
+									'value' => 'yes',
+								],
+								[
+                                    'name' => 'better_payment_form_payment_source',
+                                    'value' => 'manual',
+                                ],
+							],
+						],
+
+						[
+							'relation' => 'and',
+							'terms' => [
+								[
+									'name' => 'better_payment_form_stripe_enable',
+									'value' => 'yes',
+								],
+                                [
+                                    'name' => 'better_payment_form_payment_source',
+                                    'value' => 'manual',
+                                ],
+							],
+						],
+
                         [
-                            'name'  => 'better_payment_form_paypal_enable',
-                            'value' => 'yes',
-                        ],
-                        [
-                            'name'  => 'better_payment_form_stripe_enable',
-                            'value' => 'yes',
-                        ],
-                    ],
+							'relation' => 'and',
+							'terms' => [
+								[
+									'name' => 'better_payment_form_paypal_enable',
+									'value' => 'yes',
+								],
+								[
+                                    'name' => 'better_payment_form_currency_use_wocommerce',
+                                    'value' => '',
+                                ],
+							],
+						],
+
+						[
+							'relation' => 'and',
+							'terms' => [
+								[
+									'name' => 'better_payment_form_stripe_enable',
+									'value' => 'yes',
+								],
+                                [
+                                    'name' => 'better_payment_form_currency_use_wocommerce',
+                                    'value' => '',
+                                ],
+							],
+						],
+                        
+					],
+				],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_currency_wocommerce',
+            [
+                'label'      => esc_html__( 'Wocommerce Currency', 'better-payment' ),
+                'type'       => Controls_Manager::SELECT,
+                'default'    => $better_payment_general_currency_wocommerce,
+                'options'    => [ 
+                    $better_payment_general_currency_wocommerce => $better_payment_general_currency_wocommerce,
+                ],
+                'condition' => [
+                    'better_payment_form_payment_source' => 'woocommerce',
+                    'better_payment_form_currency_use_wocommerce' => 'yes',
+
                 ]
             ]
         );
@@ -284,9 +375,28 @@ class Better_Payment_Widget extends Widget_Base {
         );
 
         $form_fields_repeater->add_control(
+            'better_payment_primary_field_type',
+            [
+                'label'       => __( 'Primary Field Type', 'better-payment' ),
+                'description'       => __( 'If this is a primary field (first name, last name, email etc), then please select one.', 'better-payment' ),
+                'type'        => Controls_Manager::SELECT,
+                'default'     => 'primary_none',
+                'options'     => [
+                    'primary_first_name'       => __( 'First Name', 'better-payment' ),
+                    'primary_last_name'      => __( 'Last Name', 'better-payment' ),
+                    'primary_email'     => __( 'Email', 'better-payment' ),
+                    'primary_payment_amount'     => __( 'Payment Amount', 'better-payment' ),
+                    'primary_none'     => __( 'None', 'better-payment' ),
+                ],
+                'label_block' => false,
+            ]
+        );
+
+        $form_fields_repeater->add_control(
             'better_payment_field_icon',
             [
                 'label' => esc_html__( 'Icon', 'better-payment' ),
+                'description' => esc_html__( 'Select an icon for this field (not applicable for primary field - Payment Amount).', 'better-payment' ),
                 'type'  => Controls_Manager::ICONS,
 
             ]
@@ -302,6 +412,20 @@ class Better_Payment_Widget extends Widget_Base {
                 'return_value' => 'yes',
                 'default'      => 'yes',
 
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_show_notice',
+            [
+				'type' => Controls_Manager::RAW_HTML,
+				'raw' => sprintf(
+					esc_html__( 'Field is hidden if payment source is Woocommerce.', 'better-payment' ),
+				),
+				'content_classes' => 'elementor-descriptor',
+                'condition'    => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount'
+                ],
             ]
         );
 
@@ -383,6 +507,7 @@ class Better_Payment_Widget extends Widget_Base {
 						'better_payment_field_name_heading' => esc_html__( 'First Name', 'better-payment' ),
 						'better_payment_field_name_placeholder' => esc_html__( 'First Name', 'better-payment' ),
 						'better_payment_field_type' => 'text',
+						'better_payment_primary_field_type' => 'primary_first_name',
 						'better_payment_field_name_show' => 'yes',
 						'better_payment_field_name_required' => 'no',
 					],
@@ -390,6 +515,7 @@ class Better_Payment_Widget extends Widget_Base {
 						'better_payment_field_name_heading' => esc_html__( 'Last Name', 'better-payment' ),
 						'better_payment_field_name_placeholder' => esc_html__( 'Last Name', 'better-payment' ),
 						'better_payment_field_type' => 'text',
+						'better_payment_primary_field_type' => 'primary_last_name',
 						'better_payment_field_name_show' => 'yes',
 						'better_payment_field_name_required' => 'no',
 					],
@@ -397,6 +523,15 @@ class Better_Payment_Widget extends Widget_Base {
 						'better_payment_field_name_heading' => esc_html__( 'Email Address', 'better-payment' ),
 						'better_payment_field_name_placeholder' => esc_html__( 'Email Address', 'better-payment' ),
 						'better_payment_field_type' => 'email',
+						'better_payment_primary_field_type' => 'primary_email',
+						'better_payment_field_name_show' => 'yes',
+						'better_payment_field_name_required' => 'yes',
+					],
+                    [
+						'better_payment_field_name_heading' => esc_html__( 'Payment Amount', 'better-payment' ),
+						'better_payment_field_name_placeholder' => esc_html__( 'Payment Amount', 'better-payment' ),
+						'better_payment_field_type' => 'number',
+						'better_payment_primary_field_type' => 'primary_payment_amount',
 						'better_payment_field_name_show' => 'yes',
 						'better_payment_field_name_required' => 'yes',
 					],
@@ -414,23 +549,6 @@ class Better_Payment_Widget extends Widget_Base {
                 'label' => esc_html__( 'Payment Amount', 'better-payment' ),
                 'type'  => Controls_Manager::NUMBER,
                 'min'   => 1,
-            ]
-        );
-
-        $this->add_control(
-            'better_payment_show_payment_amount_field',
-            [
-                'label'        => __( 'Show Payment Amount Field', 'better-payment' ),
-                'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __( 'Yes', 'better-payment' ),
-                'label_off'    => __( 'No', 'better-payment' ),
-                'return_value' => 'yes',
-                'default'      => 'yes',
-                'default'      => 'yes',
-                'separator'    => 'before',
-                'condition' => [
-                    'better_payment_form_payment_source!' => 'woocommerce',
-                ],
             ]
         );
 
@@ -1655,10 +1773,10 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'label'      => __( 'Input Width', 'better-payment' ),
                 'type'       => Controls_Manager::SLIDER,
-                'default'    => [
-                    'size' => '150',
-                    'unit' => 'px',
-                ],
+                // 'default'    => [
+                //     'size' => '150',
+                //     'unit' => 'px',
+                // ],
                 'range'      => [
                     'px' => [
                         'min'  => 0,
@@ -2018,483 +2136,6 @@ class Better_Payment_Widget extends Widget_Base {
         $this->end_controls_section();
     }
 
-    // public function success_message_style() {
-
-    //     $this->start_controls_section(
-    //         'better_payment_section_success_style',
-    //         [
-    //             'label' => __( 'Success Message', 'better-payment' ),
-    //             'tab'   => Controls_Manager::TAB_STYLE,
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Background::get_type(),
-    //         [
-    //             'name'     => 'better_payment_success_background',
-    //             'label'    => __( 'Background', 'better-payment' ),
-    //             'types'    => [ 'classic', 'gradient' ],
-    //             'selector' => '{{WRAPPER}} .better-payment-success-report',
-    //         ]
-    //     );
-
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_alignment',
-    //         [
-    //             'label'      => esc_html__( 'Form Max Width', 'better-payment' ),
-    //             'type'       => Controls_Manager::SLIDER,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'range'      => [
-    //                 'px' => [
-    //                     'min' => 10,
-    //                     'max' => 1500,
-    //                 ],
-    //                 'em' => [
-    //                     'min' => 1,
-    //                     'max' => 80,
-    //                 ],
-    //             ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report' => 'max-width: {{SIZE}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_margin',
-    //         [
-    //             'label'      => esc_html__( 'Margin', 'better-payment' ),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_padding',
-    //         [
-    //             'label'      => esc_html__( 'Form Padding', 'better-payment' ),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_success_border_radius',
-    //         [
-    //             'label'      => esc_html__( 'Border Radius', 'better-payment' ),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'separator'  => 'before',
-    //             'size_units' => [ 'px' ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Border::get_type(),
-    //         [
-    //             'name'     => 'better_payment_success_border',
-    //             'selector' => '{{WRAPPER}} .better-payment-success-report',
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Box_Shadow::get_type(),
-    //         [
-    //             'name'     => 'better_payment_success_box_shadow',
-    //             'selector' => '{{WRAPPER}} .better-payment-success-report',
-    //         ]
-    //     );
-
-    //     // Success Icon Style : Starts 
-    //     $this->add_control(
-    //         'better_payment_success_icon_style',
-    //         [
-    //             'label'            => __('Icon Style', 'better-payment'),
-    //             'type'             => Controls_Manager::HEADING,
-    //             'separator' => 'before',
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_icon_margin',
-    //         [
-    //             'label'      => __('Margin', 'better-payment'),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => ['px', '%', 'em'],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report .report__thumb' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_icon_padding',
-    //         [
-    //             'label'      => __('Padding', 'better-payment'),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => ['px', '%', 'em'],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report .report__thumb' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_icon_max_width',
-    //         [
-    //             'label'      => esc_html__( 'Max Width', 'better-payment' ),
-    //             'type'       => Controls_Manager::SLIDER,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'range'      => [
-    //                 'px' => [
-    //                     'min' => 10,
-    //                     'max' => 1000,
-    //                 ],
-    //                 'em' => [
-    //                     'min' => 1,
-    //                     'max' => 50,
-    //                 ],
-    //             ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report .report__thumb img' => 'max-width: {{SIZE}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_success_icon_font_size',
-    //         [
-    //             'label'      => esc_html__( 'Icon Font Size', 'better-payment' ),
-    //             'type'       => Controls_Manager::SLIDER,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'range'      => [
-    //                 'px' => [
-    //                     'min' => 10,
-    //                     'max' => 100,
-    //                 ],
-    //                 'em' => [
-    //                     'min' => 1,
-    //                     'max' => 50,
-    //                 ],
-    //             ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-success-report .report__thumb i' => 'font-size: {{SIZE}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-    //     // Success Icon Style : Ends 
-
-    //     $this->add_control(
-    //         'better_payment_success_heading_style',
-    //         [
-    //             'label'     => esc_html__( 'Heading Style', 'better-payment' ),
-    //             'type'      => Controls_Manager::HEADING,
-    //             'separator' => 'before',
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_success_heading_color',
-    //         [
-    //             'label'     => __( 'Color', 'better-payment' ),
-    //             'type'      => Controls_Manager::COLOR,
-    //             'selectors' => [
-    //                 '{{WRAPPER}} .better-payment-success-report .transaction__success' => 'color: {{VALUE}}',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Typography::get_type(),
-    //         [
-    //             'name'     => 'better_payment_success_heading_typography',
-    //             'label'    => __( 'Typography', 'better-payment' ),
-    //             'scheme'   => Typography::TYPOGRAPHY_4,
-    //             'selector' => '{{WRAPPER}} .better-payment-success-report .transaction__success',
-    //         ]
-    //     );
-
-
-    //     $this->add_control(
-    //         'better_payment_success_transaction_style',
-    //         [
-    //             'label'     => esc_html__( 'Transaction Style', 'better-payment' ),
-    //             'type'      => Controls_Manager::HEADING,
-    //             'separator' => 'before',
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_success_transaction_color',
-    //         [
-    //             'label'     => __( 'Color', 'better-payment' ),
-    //             'type'      => Controls_Manager::COLOR,
-    //             'selectors' => [
-    //                 '{{WRAPPER}} .better-payment-success-report .transaction__number' => 'color: {{VALUE}}',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Typography::get_type(),
-    //         [
-    //             'name'     => 'better_payment_success_transaction_typography',
-    //             'label'    => __( 'Typography', 'better-payment' ),
-    //             'scheme'   => Typography::TYPOGRAPHY_4,
-    //             'selector' => '{{WRAPPER}} .better-payment-success-report .transaction__number',
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_success_thank_you_style',
-    //         [
-    //             'label'     => esc_html__( 'Thank You Message', 'better-payment' ),
-    //             'type'      => Controls_Manager::HEADING,
-    //             'separator' => 'before',
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_success_thank_you_color',
-    //         [
-    //             'label'     => __( 'Color', 'better-payment' ),
-    //             'type'      => Controls_Manager::COLOR,
-    //             'selectors' => [
-    //                 '{{WRAPPER}} .better-payment-success-report .payment__greeting' => 'color: {{VALUE}}',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Typography::get_type(),
-    //         [
-    //             'name'     => 'better_payment_success_thank_you_typography',
-    //             'label'    => __( 'Typography', 'better-payment' ),
-    //             'scheme'   => Typography::TYPOGRAPHY_4,
-    //             'selector' => '{{WRAPPER}} .better-payment-success-report .payment__greeting',
-    //         ]
-    //     );
-
-    //     $this->end_controls_section();
-    // }
-
-    // public function error_message_style() {
-
-    //     $this->start_controls_section(
-    //         'better_payment_section_error_style',
-    //         [
-    //             'label' => __( 'Error Message', 'better-payment' ),
-    //             'tab'   => Controls_Manager::TAB_STYLE,
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Background::get_type(),
-    //         [
-    //             'name'     => 'better_payment_error_background',
-    //             'label'    => __( 'Background', 'better-payment' ),
-    //             'types'    => [ 'classic', 'gradient' ],
-    //             'selector' => '{{WRAPPER}} .better-payment-error-report',
-    //         ]
-    //     );
-
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_alignment',
-    //         [
-    //             'label'      => esc_html__( 'Form Max Width', 'better-payment' ),
-    //             'type'       => Controls_Manager::SLIDER,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'range'      => [
-    //                 'px' => [
-    //                     'min' => 10,
-    //                     'max' => 1500,
-    //                 ],
-    //                 'em' => [
-    //                     'min' => 1,
-    //                     'max' => 80,
-    //                 ],
-    //             ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report' => 'max-width: {{SIZE}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_margin',
-    //         [
-    //             'label'      => esc_html__( 'Margin', 'better-payment' ),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_padding',
-    //         [
-    //             'label'      => esc_html__( 'Form Padding', 'better-payment' ),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_error_border_radius',
-    //         [
-    //             'label'      => esc_html__( 'Border Radius', 'better-payment' ),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'separator'  => 'before',
-    //             'size_units' => [ 'px' ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Border::get_type(),
-    //         [
-    //             'name'     => 'better_payment_error_border',
-    //             'selector' => '{{WRAPPER}} .better-payment-error-report',
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Box_Shadow::get_type(),
-    //         [
-    //             'name'     => 'better_payment_error_box_shadow',
-    //             'selector' => '{{WRAPPER}} .better-payment-error-report',
-    //         ]
-    //     );
-
-    //     // Error Icon Style : Starts 
-    //     $this->add_control(
-    //         'better_payment_error_icon_style',
-    //         [
-    //             'label'            => __('Icon Style', 'better-payment'),
-    //             'type'             => Controls_Manager::HEADING,
-    //             'separator' => 'before',
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_icon_margin',
-    //         [
-    //             'label'      => __('Margin', 'better-payment'),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => ['px', '%', 'em'],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report .report__thumb' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_icon_padding',
-    //         [
-    //             'label'      => __('Padding', 'better-payment'),
-    //             'type'       => Controls_Manager::DIMENSIONS,
-    //             'size_units' => ['px', '%', 'em'],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report .report__thumb' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_icon_max_width',
-    //         [
-    //             'label'      => esc_html__( 'Max Width', 'better-payment' ),
-    //             'type'       => Controls_Manager::SLIDER,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'range'      => [
-    //                 'px' => [
-    //                     'min' => 10,
-    //                     'max' => 1000,
-    //                 ],
-    //                 'em' => [
-    //                     'min' => 1,
-    //                     'max' => 50,
-    //                 ],
-    //             ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report .report__thumb img' => 'max-width: {{SIZE}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_responsive_control(
-    //         'better_payment_error_icon_font_size',
-    //         [
-    //             'label'      => esc_html__( 'Icon Font Size', 'better-payment' ),
-    //             'type'       => Controls_Manager::SLIDER,
-    //             'size_units' => [ 'px', 'em', '%' ],
-    //             'range'      => [
-    //                 'px' => [
-    //                     'min' => 10,
-    //                     'max' => 100,
-    //                 ],
-    //                 'em' => [
-    //                     'min' => 1,
-    //                     'max' => 50,
-    //                 ],
-    //             ],
-    //             'selectors'  => [
-    //                 '{{WRAPPER}} .better-payment-error-report .report__thumb i' => 'font-size: {{SIZE}}{{UNIT}};',
-    //             ],
-    //         ]
-    //     );
-    //     // Error Icon Style : Ends
-
-    //     $this->add_control(
-    //         'better_payment_error_heading_style',
-    //         [
-    //             'label'     => esc_html__( 'Heading Style', 'better-payment' ),
-    //             'type'      => Controls_Manager::HEADING,
-    //             'separator' => 'before',
-    //         ]
-    //     );
-
-    //     $this->add_control(
-    //         'better_payment_error_heading_color',
-    //         [
-    //             'label'     => __( 'Color', 'better-payment' ),
-    //             'type'      => Controls_Manager::COLOR,
-    //             'selectors' => [
-    //                 '{{WRAPPER}} .better-payment-error-report .transaction__failed' => 'color: {{VALUE}}',
-    //             ],
-    //         ]
-    //     );
-
-    //     $this->add_group_control(
-    //         Group_Control_Typography::get_type(),
-    //         [
-    //             'name'     => 'better_payment_error_heading_typography',
-    //             'label'    => __( 'Typography', 'better-payment' ),
-    //             'scheme'   => Typography::TYPOGRAPHY_4,
-    //             'selector' => '{{WRAPPER}} .better-payment-error-report .transaction__failed',
-    //         ]
-    //     );
-
-    //     $this->end_controls_section();
-    // }
-
     /**
      * Render the widget output on the frontend.
      *
@@ -2530,7 +2171,7 @@ class Better_Payment_Widget extends Widget_Base {
 
         $payment_field = "number" ;
 
-        $response = Better_Payment_Handler::manage_response( $settings );
+        $response = Better_Payment_Handler::manage_response( $settings, $this->get_id() );
         if ( $response ) {
             return false;
         }
@@ -2584,12 +2225,12 @@ class Better_Payment_Widget extends Widget_Base {
     public function render_amount_element( $settings ) {
         $id = esc_attr( $this->get_id() );
         ?>
-        <div class="pt-5">
+        <!-- <div class="pt-5"> -->
         <?php 
         foreach ( $settings[ 'better_payment_amount' ] as $item ) {
             $uid = uniqid();
             ?>
-            <div class="bp-form__group">
+            <div class="bp-form__group pt-5">
                 <input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
                        id="bp_payment_amount-<?php echo esc_attr($uid); ?>" class="bp-form__control bp-form_pay-radio "
                        name="payment_amount[<?php echo esc_attr($id); ?>]">
@@ -2598,7 +2239,7 @@ class Better_Payment_Widget extends Widget_Base {
             <?php
         }
         ?>
-        </div>
+        <!-- </div> -->
         <?php
     }
 

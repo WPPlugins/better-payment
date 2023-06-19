@@ -63,7 +63,18 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 									</div>
 									$bp_payment_amount_input
 								</div>";
-		
+
+		$bp_payment_amount_html_v2 = "<div class='better-payment is-full-width'>
+										<div class='better-payment-field-advanced-layout field-primary_payment_amount elementor-repeater-item-".$this->get_attribute_id( $item )."'>
+											<div class='control has-icons-left'>
+												<input class='input is-medium required bp-custom-payment-amount bp-custom-payment-amount-el-integration' type='number' placeholder='" . esc_attr($item['bp_placeholder']) . "' name='" . esc_attr($this->get_attribute_name( $item )) . "' required='required' min='1' value='' >
+												<span class='icon is-medium is-left'>
+													<span class='bp-currency-symbol'>" . esc_html($better_payment_form_currency_symbol) . "</span>
+												</span>
+											</div>
+										</div>
+									</div>";
+
 		$allowed_html = array(
 			'a'      => array(
 				'id'  => array(),
@@ -90,10 +101,16 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 				'min' => array(),
 				'max' => array(),
 			),
+			'span' => array(
+				'class'  => array(),
+				'id'  => array(),
+				'title' => array(),
+			),
 
 		);
 
-		echo wp_kses($bp_payment_amount_html, $allowed_html) ;
+		// echo wp_kses($bp_payment_amount_html, $allowed_html) ;
+		echo wp_kses($bp_payment_amount_html_v2, $allowed_html) ;
 	}
 
 	/**

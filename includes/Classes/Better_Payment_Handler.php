@@ -55,7 +55,7 @@ class Better_Payment_Handler {
         $stripe_hidden_class = 'is-hidden';
         
         if( !empty( $settings[ 'better_payment_form_stripe_enable' ] ) && 'yes' === $settings[ 'better_payment_form_stripe_enable' ] ){
-            $stripe_hidden_class = empty( $settings[ 'better_payment_form_paypal_enable' ] ) ? '' : $stripe_hidden_class;
+            $stripe_hidden_class = empty( $settings[ 'better_payment_form_paypal_enable' ] ) || ( isset( $settings[ 'better_payment_form_paypal_enable' ] ) && 'no' === $settings[ 'better_payment_form_paypal_enable' ] ) ? '' : $stripe_hidden_class;
         }
 
         ob_start();
@@ -89,9 +89,14 @@ class Better_Payment_Handler {
      * 
      * @since 0.0.1
      */
-    public static function manage_response( $settings = [] ) {
+    public static function manage_response( $settings = [], $widget_id = '' ) {
         $status = false;
 
+        //if widget id is different then return false
+        if ( !empty( $_REQUEST[ 'better_payment_widget_id' ] ) && $_REQUEST[ 'better_payment_widget_id' ] !== $widget_id ) {
+            return $status;
+        }
+        
         if ( !empty( $_REQUEST[ 'better_payment_error_status' ] ) ) {
             self::failed_message_template( $settings );
             return $status;
@@ -276,7 +281,7 @@ class Better_Payment_Handler {
         if ( empty( $tr_id ) || is_wp_error($tr_id)) {
             return false;
         }
-
+        wp_enqueue_script('better-payment-admin-script');
         $image_url = BETTER_PAYMENT_ASSETS . '/img/success.svg';
         $show_icon = 0;
 
@@ -300,7 +305,10 @@ class Better_Payment_Handler {
                 </div>
                 <div class="report__content">
                     <h3 class="transaction__success"><?php echo ( isset( $settings[ 'better_payment_form_success_message_heading' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_heading' ] ) : __( 'Payment Successful', 'better-payment' ); ?> </h3>
-                    <p class="transaction__number"><?php printf( "%s : <span class='better-payment-success-transaction-number'>%s</span>", ( isset( $settings[ 'better_payment_form_success_message_transaction' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_transaction' ] ) : __( 'Transaction Number', 'better-payment' ), $tr_id );; ?></p>
+                    <p class="transaction__number">
+                        <?php printf( "%s : <span id='bp_copy_clipboard_input_1' class='better-payment-success-transaction-number'>%s</span>", ( isset( $settings[ 'better_payment_form_success_message_transaction' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_transaction' ] ) : __( 'Transaction Number', 'better-payment' ), $tr_id );; ?>
+                        <span id="bp_copy_clipboard_1" class="bp-icon bp-copy-square bp-copy-clipboard" title="Copy" data-bp_txn_counter="1" style="color: rgb(42, 50, 86);"></span>
+                    </p>
                     <p class="payment__greeting"><?php echo ( isset( $settings[ 'better_payment_form_success_message_thanks' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_thanks' ] ) : __( 'Thank you for your payment', 'better-payment' ); ?></p>
                 </div>
             </div>
@@ -577,10 +585,6 @@ class Better_Payment_Handler {
         $customer_name =
         $customer_first_name = 
         $customer_last_name = 
-        $customer_middle_name = 
-        $customer_sur_name = 
-        $customer_full_name = 
-        $customer_name_only = 
         $amount = '';
         
         if(null !== $transaction_obj && is_object($transaction_obj)){
@@ -629,26 +633,23 @@ class Better_Payment_Handler {
                     continue;
                 }
 
-                if($key === 'first_name'){
+                if($key === 'primary_first_name'){
+                    $key = 'first_name';
                     $customer_first_name = $field;
                 }
-                if($key === 'last_name'){
+                if($key === 'primary_last_name'){
+                    $key = 'last_name';
                     $customer_last_name = $field;
                 }
-                if($key === 'middle_name'){
-                    $customer_middle_name = $field;
-                }
-                if($key === 'sur_name'){
-                    $customer_sur_name = $field;
-                }                
-                if($key === 'full_name'){
-                    $customer_full_name = $field;
-                }
-                
-                if($key === 'name'){
-                    $customer_name_only = $field;
+
+                if($key === 'primary_email'){
+                    $key = 'email';
                 }
 
+                if($key === 'primary_payment_amount'){
+                    $key = 'payment_amount';
+                }
+                
                 $key_formatted = self::better_title_case($key);
                 if($key_formatted === 'Amount'){
                     $key_formatted = __('Paid', 'better-payment');
@@ -663,20 +664,8 @@ class Better_Payment_Handler {
             if($customer_first_name) {
                 $customer_name = $customer_first_name . ' ';
             }
-            if($customer_middle_name) {
-                $customer_name .= $customer_middle_name . ' ';
-            }
             if($customer_last_name) {
                 $customer_name .= $customer_last_name . ' ';
-            }
-            if($customer_sur_name) {
-                $customer_name .= $customer_sur_name . ' ';
-            }
-            if($customer_full_name) {
-                $customer_name .= $customer_full_name . ' ';
-            }
-            if($customer_name_only) {
-                $customer_name = $customer_name_only;
             }
 
             $bp_form_fields_html_body = $content;

@@ -44,7 +44,8 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                             <i class="bp-icon bp-swap"></i>
                         </div>
                         <div class="statistic__body">
-                            <h3><?php _e($bp_admin_settings_total_transactions_count, 'better-payment'); ?></h3>
+                            <!-- <h3><?php //_e($bp_admin_settings_total_transactions_count, 'better-payment'); ?></h3> -->
+                            <h3 class="bp-stat-all-transactions-count"><?php _e($bp_admin_all_transactions_count, 'better-payment'); ?></h3>
                             <p><?php _e('Total Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('all', 'v2'), ', ', ', NULL' )), 'better-payment');  ?>"></p>
                         </div>
@@ -56,7 +57,8 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                             <i class="bp-icon bp-list-check"></i>
                         </div>
                         <div class="statistic__body">
-                            <h3><?php _e($bp_admin_settings_completed_transactions_count, 'better-payment'); ?></h3>
+                            <!-- <h3><?php //_e($bp_admin_settings_completed_transactions_count, 'better-payment'); ?></h3> -->
+                            <h3 class="bp-stat-completed-transactions-count"><?php _e($bp_admin_completed_transactions_count, 'better-payment'); ?></h3>
                             <p><?php _e('Completed Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('completed', 'v2') )), 'better-payment');  ?>" ></p>
                         </div>
@@ -68,7 +70,8 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                             <i class="bp-icon bp-server"></i>
                         </div>
                         <div class="statistic__body">
-                            <h3><?php _e($bp_admin_settings_incomplete_transactions_count, 'better-payment'); ?></h3>
+                            <!-- <h3><?php //_e($bp_admin_settings_incomplete_transactions_count, 'better-payment'); ?></h3> -->
+                            <h3 class="bp-stat-incomplete-transactions-count"><?php _e($bp_admin_incomplete_transactions_count, 'better-payment'); ?></h3>
                             <p ><?php _e('Incomplete Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('incomplete', 'v2'), ', ', ', NULL' )), 'better-payment');  ?>" ></p>
                         </div>

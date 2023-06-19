@@ -1,11 +1,11 @@
 === Better Payment - Instant Payments Through PayPal & Stripe ===
-Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper, manzurahammed
+Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper
 Donate link: https://wpdeveloper.com
 Tags: better payment, elementor payment, paypal payment, stripe payment, donation, stripe donation, checkout
 Requires at least: 5.0
-Tested up to: 6.0
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 0.0.3
+Stable tag: 0.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,12 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 0.0.4 - 19/06/2023 =
+- Revamped: Code structure for better performance
+- Improved: Asset mechanism
+- Improved: Search filter in Dashboard => Transactions page
+- Few minor bug fixes & improvements
 
 = 0.0.3 - 18/04/2022 =
 - Revamped: Code structure for better performance

@@ -7,8 +7,6 @@
 
 use Better_Payment\Lite\Classes\Better_Payment_Helper;
 
-use function Better_Payment\Lite\Classes\better_payment_dd;
-
 ?>
 
 <div class="better-payment">
@@ -53,9 +51,22 @@ use function Better_Payment\Lite\Classes\better_payment_dd;
                                 <?php
                                 $form_fields_info = maybe_unserialize($bp_admin_transaction->form_fields_info);
 
-                                $td_first_name = (isset($form_fields_info['first_name']) && $form_fields_info['first_name']) ? $form_fields_info['first_name'] : __('', 'better-payment');
-                                $td_last_name = (isset($form_fields_info['last_name']) && $form_fields_info['last_name']) ? $form_fields_info['last_name'] : __('', 'better-payment');
-                                $td_email = $bp_admin_transaction->email;
+                                $td_first_name = (isset($form_fields_info['primary_first_name']) && $form_fields_info['primary_first_name']) ? $form_fields_info['primary_first_name'] : __('', 'better-payment');
+                                $td_last_name = (isset($form_fields_info['primary_last_name']) && $form_fields_info['primary_last_name']) ? $form_fields_info['primary_last_name'] : __('', 'better-payment');
+                                
+                                if(empty($td_first_name)){
+                                    $td_first_name = (isset($form_fields_info['first_name']) && $form_fields_info['first_name']) ? $form_fields_info['first_name'] : __('', 'better-payment');
+                                }
+
+                                if(empty($td_last_name)){
+                                    $td_last_name = (isset($form_fields_info['last_name']) && $form_fields_info['last_name']) ? $form_fields_info['last_name'] : __('', 'better-payment');
+                                }
+
+                                // $td_email = $bp_admin_transaction->email;
+                                $td_email = (isset($form_fields_info['primary_email']) && $form_fields_info['primary_email']) ? $form_fields_info['primary_email'] : __('', 'better-payment');
+                                if(empty($td_email)){
+                                    $td_email = (isset($form_fields_info['email']) && $form_fields_info['email']) ? $form_fields_info['email'] : __('', 'better-payment');
+                                }
                                 $td_amount = $bp_admin_transaction->amount . ' ' . $bp_admin_transaction->currency;
                                 $td_source_image_url = $bp_admin_transaction->source == 'paypal' ? BETTER_PAYMENT_ASSETS . '/img/paypal.png' : BETTER_PAYMENT_ASSETS . '/img/stripe.svg';
                                 
@@ -119,7 +130,7 @@ use function Better_Payment\Lite\Classes\better_payment_dd;
                                         <li><span><?php _e('Order ID:', 'better-payment'); ?></span> <?php echo esc_html($td_order_id) ?></li>
                                         <li><span><?php _e('Payment Date:', 'better-payment'); ?></span> <?php echo esc_html($td_payment_date) ?></li>
                                         <li><span><?php _e('Referer Page:', 'better-payment'); ?></span> <a target="_blank" class="color__themeColor" href="<?php echo esc_url($referer_content_page_link) ?>"><?php echo esc_html($referer_content_page_title); ?></a> </li>
-                                        <li><span><?php _e('Referer Widget:', 'better-payment'); ?></span> <?php echo esc_html($referer_content_form_name) ?></li>
+                                        <li class="is-hidden"><span><?php _e('Referer Widget:', 'better-payment'); ?></span> <?php echo esc_html($referer_content_form_name) ?></li>
                                     </ul>
                                 </div>
                             </div>
@@ -148,7 +159,7 @@ use function Better_Payment\Lite\Classes\better_payment_dd;
                                         <?php endif; ?>
                                     </div>
                                     <?php $bp_txn_counter = 2; ?>
-                                    <p class="single-transaction-id-copy-wrap"><?php _e('Transaction ID:', 'better-payment'); ?> <span id="bp_copy_clipboard_input_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-text-black"><?php echo esc_html($bp_transaction_id); ?></span><span id="bp_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-copy-clipboard bp-text-black" title="<?php _e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span></p>
+                                    <p class="single-transaction-id-copy-wrap"><?php _e('Transaction ID:', 'better-payment'); ?> <span id="bp_copy_clipboard_input_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-text-black"><?php echo esc_html($bp_transaction_id); ?></span><span id="bp_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-copy-clipboard has-text-black-fix" title="<?php _e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span></p>
                                 </div>
                                 <div class="email__activity">
                                     <h4 class="title"><i class="bp-icon bp-wave"></i> <?php _e('Email Activity', 'better-payment'); ?></h4>

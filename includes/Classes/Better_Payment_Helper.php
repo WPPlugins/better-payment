@@ -415,7 +415,7 @@ class Better_Payment_Helper extends Controller
 
 //Helper Functions
 if( !function_exists('better_payment_dd') ){
-    function better_payment_dd($data, $show_query = 0) {
+    function better_payment_dd($data, $show_query = 0, $print_only = 0) {
         global $wpdb;
 
         if(1 === $show_query){
@@ -431,6 +431,8 @@ if( !function_exists('better_payment_dd') ){
         
         echo "<pre>";
         print_r($data);
-        wp_die('Printed!');
+        if(!$print_only){
+            wp_die('Printed!');
+        }
     }
 }

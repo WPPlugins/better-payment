@@ -35,6 +35,7 @@ class Better_Payment_Actions {
      * @since 0.0.1
      */
     public function paypal_form_handle() {
+
         check_admin_referer( 'better-payment-paypal', 'security' );
 
         if ( !empty( $_POST[ 'better_payment_page_id' ] ) ) {
@@ -65,50 +66,58 @@ class Better_Payment_Actions {
             $path = "sandbox.paypal";
         }
 
+        $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
+        
+        if(!empty($el_settings['better_payment_form_currency_use_wocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_wocommerce'] &&
+        !empty($el_settings['better_payment_form_currency_wocommerce'])){
+            $el_settings_currency = $el_settings['better_payment_form_currency_wocommerce'];
+        }
+
+        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+
         $order_id     = 'paypal_' . uniqid();
         $request_data = [
             'business'      => $el_settings[ 'better_payment_paypal_business_email' ],
-            'currency_code' => $el_settings[ 'better_payment_form_currency' ],
+            'currency_code' => $el_settings_currency,
             'rm'            => '2',
             'return'        => esc_url_raw( $_POST[ 'return' ] ),
             'cancel_return' => esc_url_raw( $_POST[ 'cancel_return' ] ),
             'item_number'   => $order_id,
-            'item_name'     => sanitize_text_field( $el_settings[ 'better_payment_form_title' ] ),
-            'amount'        => floatval( $_POST[ 'payment_amount' ] ),
+            'item_name'     => esc_html__('Better Payment', 'better-payment'),
+            'amount'        => floatval( $_POST[ 'primary_payment_amount' ] ),
             'cmd'           => $el_settings[ 'better_payment_paypal_button_type' ],
         ];
 
-        if ( !empty( $_POST[ 'first_name' ] ) ) {
-            $request_data[ 'first_name' ] = sanitize_text_field( $_POST[ 'first_name' ] );
-        }
-
-        if ( !empty( $_POST[ 'last_name' ] ) ) {
-            $request_data[ 'last_name' ] = sanitize_text_field( $_POST[ 'last_name' ] );
-        }
-
-        if ( !empty( $_POST[ 'email' ] ) ) {
-            $request_data[ 'email' ] = sanitize_email( $_POST[ 'email' ] );
-        }
-
         //Form fields data to send via email
         $better_form_fields = [
-            'first_name' => !empty( $_POST[ 'first_name' ] ) ? sanitize_text_field( $_POST[ 'first_name' ] ) : '' ,
-            'last_name' => !empty( $_POST[ 'last_name' ] ) ? sanitize_text_field( $_POST[ 'last_name' ] ) : '',
-            'email' => !empty( $_POST[ 'email' ] ) ? sanitize_email( $_POST[ 'email' ] ) : '',
-            'amount' => $el_settings[ 'better_payment_form_currency' ] . floatval( $_POST[ 'payment_amount' ] ),
+            'amount' => sanitize_text_field($el_settings_currency_symbol) . floatval( $_POST[ 'primary_payment_amount' ] ),
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
             'source' => 'paypal'
         ];
+
+        $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST) );
+        
+        if ( !empty( $better_form_fields[ 'primary_first_name' ] ) ) {
+            $request_data[ 'primary_first_name' ] = sanitize_text_field( $better_form_fields[ 'primary_first_name' ] );
+        }
+
+        if ( !empty( $better_form_fields[ 'primary_last_name' ] ) ) {
+            $request_data[ 'primary_last_name' ] = sanitize_text_field( $better_form_fields[ 'primary_last_name' ] );
+        }
+
+        if ( !empty( $better_form_fields[ 'primary_email' ] ) ) {
+            $request_data[ 'primary_email' ] = sanitize_email( $better_form_fields[ 'primary_email' ] );
+        }
         
         Better_Payment_Handler::payment_create(
             [
-                'amount'       => floatval( $_POST[ 'payment_amount' ] ),
+                'amount'       => floatval( $_POST[ 'primary_payment_amount' ] ),
                 'order_id'     => $order_id,
                 'payment_date' => date( 'Y-m-d H:i:s' ),
                 'source'       => 'paypal',
                 'form_fields_info'     => maybe_serialize( $better_form_fields ),
-                'currency'     => $el_settings[ 'better_payment_form_currency' ],
+                'currency'     => sanitize_text_field($el_settings_currency),
                 'referer'      => "widget",
             ]
         );
@@ -149,7 +158,7 @@ class Better_Payment_Actions {
             wp_send_json_error( esc_html(__( 'Setting Data is missing', 'better-payment' )) );
         }
 
-        $amount = isset($_POST[ 'fields' ][ 'payment_amount' ]) ? floatval($_POST[ 'fields' ][ 'payment_amount' ]) : 0;
+        $amount = isset($_POST[ 'fields' ][ 'primary_payment_amount' ]) ? floatval($_POST[ 'fields' ][ 'primary_payment_amount' ]) : 0;
         
         if ( empty( $el_settings[ 'better_payment_stripe_public_key' ] ) || empty( $el_settings[ 'better_payment_stripe_secret_key' ] ) ) {
             wp_send_json_error( esc_html(__( 'Stripe Key missing', 'better-payment' )) );
@@ -161,6 +170,16 @@ class Better_Payment_Actions {
         );
 
         $order_id = 'stripe_' . uniqid();
+
+        $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
+        
+        if(!empty($settings['better_payment_form_currency_use_wocommerce']) && 'yes' === $settings['better_payment_form_currency_use_wocommerce'] &&
+        !empty($settings['better_payment_form_currency_wocommerce'])){
+            $el_settings_currency = $settings['better_payment_form_currency_wocommerce'];
+        }
+
+        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+
         $request  = [
             'success_url'                => add_query_arg( [
                 'better_payment_stripe_status' => 'success',
@@ -182,44 +201,38 @@ class Better_Payment_Actions {
             'line_items'                 => [
                 [
                     'amount'   => ( $amount * 100 ),
-                    'currency' => $el_settings[ 'better_payment_form_currency' ],
-                    'name'     => $el_settings[ 'better_payment_form_title' ],
+                    'currency' => $el_settings_currency,
+                    // 'name'     => $el_settings[ 'better_payment_form_title' ],
+                    'name'     => esc_html__('Better Payment', 'better-payment'),
                     'quantity' => 1
                 ]
             ],
             'payment_intent_data'        => [
                 'capture_method' => 'automatic',
-                'description'    => $el_settings[ 'better_payment_form_title' ],
+                // 'description'    => $el_settings[ 'better_payment_form_title' ],
+                'description'    => esc_html__('Better Payment', 'better-payment'),
                 'metadata'       => [
                     'order_id' => $order_id
                 ]
             ]
         ];
-
-        $post_data_email = '';
         
-        if( isset($_POST[ 'fields' ][ 'email' ]) ){
-            $post_data_email = sanitize_email($_POST[ 'fields' ][ 'email' ]);
-        } else if( isset($_POST[ 'fields' ][ 'email_address' ]) ){
-            $post_data_email = sanitize_email($_POST[ 'fields' ][ 'email_address' ]);
-        }
-        
-        $post_data_first_name = isset($_POST[ 'fields' ][ 'first_name' ]) ? sanitize_text_field($_POST[ 'fields' ][ 'first_name' ]) : '';
-        $post_data_last_name = isset($_POST[ 'fields' ][ 'last_name' ]) ? sanitize_text_field($_POST[ 'fields' ][ 'last_name' ]) : '';
+        //Form fields data to send via email
+        $better_form_fields = [
+            'amount' => $el_settings_currency_symbol . $amount,
+            'referer_page_id' => $page_id,
+            'referer_widget_id' => $widget_id,
+            'source' => 'stripe'
+        ];
 
-        if ( !empty( $post_data_email ) ) {
-            $request[ 'customer_email' ]                                        = $post_data_email;
-            $request[ 'metadata' ][ 'customer_email' ]                          = $request[ 'customer_email' ];
-            $request[ 'payment_intent_data' ][ 'metadata' ][ 'customer_email' ] = $request[ 'customer_email' ];
+        $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST['fields']) );
 
+        if ( !empty( $better_form_fields['primary_first_name'] ) ) {
+            $request[ 'customer_name' ] = $better_form_fields['primary_first_name'];
         }
 
-        if ( !empty( $post_data_first_name ) ) {
-            $request[ 'customer_name' ] = $post_data_first_name;
-        }
-
-        if ( !empty( $post_data_last_name ) ) {
-            $request[ 'customer_name' ] = !empty( $request[ 'customer_name' ] ) ? $request[ 'customer_name' ] . ' ' . $post_data_last_name : $post_data_last_name;
+        if ( !empty( $better_form_fields['primary_last_name'] ) ) {
+            $request[ 'customer_name' ] = !empty( $request[ 'customer_name' ] ) ? $request[ 'customer_name' ] . ' ' . $better_form_fields['primary_last_name'] : $better_form_fields['primary_last_name'];
         }
 
         if ( !empty( $request[ 'customer_name' ] ) ) {
@@ -228,6 +241,14 @@ class Better_Payment_Actions {
             unset( $request[ 'customer_name' ] );
         }
 
+        if ( !empty( $$better_form_fields['primary_email'] ) ) {
+            $request[ 'customer_email' ]                                        = $$better_form_fields['primary_email'];
+            $request[ 'metadata' ][ 'customer_email' ]                          = $request[ 'customer_email' ];
+            $request[ 'payment_intent_data' ][ 'metadata' ][ 'customer_email' ] = $request[ 'customer_email' ];
+
+        }
+
+        #ToDo: Need to prefill name field on stripe checkout
         $response = wp_safe_remote_post(
             'https://api.stripe.com/v1/checkout/sessions',
             array(
@@ -237,17 +258,6 @@ class Better_Payment_Actions {
                 'timeout' => 70,
             )
         );
-
-        //Form fields data to send via email
-        $better_form_fields = [
-            'first_name' => $post_data_first_name ,
-            'last_name' => $post_data_last_name,
-            'email' => $post_data_email,
-            'amount' => $el_settings[ 'better_payment_form_currency' ]. $amount,
-            'referer_page_id' => $page_id,
-            'referer_widget_id' => $widget_id,
-            'source' => 'stripe'
-        ];
 
         $response_ar = json_decode( $response[ 'body' ] );
         
@@ -263,7 +273,7 @@ class Better_Payment_Actions {
                     'form_fields_info'  => maybe_serialize( $better_form_fields ),
                     'obj_id'         => sanitize_text_field($response_ar->id),
                     'status'         => sanitize_text_field($response_ar->payment_status),
-                    'currency'       => $el_settings[ 'better_payment_form_currency' ],
+                    'currency'       => $el_settings_currency,
                     'referer'        => "widget",
                 ]
             );
@@ -336,6 +346,64 @@ class Better_Payment_Actions {
         $location = $_SERVER[ 'HTTP_REFERER' ];
         wp_safe_redirect( $location );
         exit();
+    }
+
+    /**
+     * Fetch form fields
+     * 
+     * @since 0.0.4
+     */
+
+    public function fetch_better_form_fields($el_settings, $post_data_form_fields) {
+        $better_form_fields = array();
+
+        $better_payment_helper_obj = new Better_Payment_Helper();
+        $post_data_primary_first_name = '';
+        $post_data_primary_last_name = '';
+        $post_data_primary_email = '';
+        
+        $post_fields = $post_data_form_fields;
+
+        //in case of duplicate post name using the first one
+        if(isset($el_settings['better_payment_form_fields']) && count($el_settings['better_payment_form_fields'])){
+            foreach ($el_settings['better_payment_form_fields'] as $item) {
+
+                $item_field_name = $better_payment_helper_obj->titleToSnake($item["better_payment_field_name_heading"]);
+                if(!empty($item['better_payment_primary_field_type']) ){
+                    $item_primary_field_type = $item['better_payment_primary_field_type'];
+
+                    if( isset($post_fields[$item_primary_field_type]) ) {
+                        $post_fields[$item_primary_field_type] =  is_array($post_fields[$item_primary_field_type]) ? $post_fields[$item_primary_field_type][0] : $post_fields[$item_primary_field_type];
+                    }
+                    
+                    if( isset($post_fields[$item_field_name]) ) {
+                        $post_fields[$item_field_name] =  is_array($post_fields[$item_field_name]) ? $post_fields[$item_field_name][0] : $post_fields[$item_field_name];
+                    }
+
+                    if ( 'primary_first_name' == $item_primary_field_type && isset($post_fields[$item_primary_field_type])){                        
+                        $better_form_fields[$item_primary_field_type] =  sanitize_text_field($post_fields[$item_primary_field_type]);
+                        $post_data_primary_first_name = sanitize_text_field($post_fields[$item_primary_field_type]);
+                    
+                    }else if ( 'primary_last_name' == $item_primary_field_type && isset($post_fields[$item_primary_field_type])){
+                        $better_form_fields[$item_primary_field_type] = sanitize_text_field($post_fields[$item_primary_field_type]);
+                        $post_data_primary_last_name = sanitize_text_field($post_fields[$item_primary_field_type]);
+                    
+                    }else if( 'primary_email' == $item_primary_field_type && isset($post_fields[$item_primary_field_type])){
+                        $better_form_fields[$item_primary_field_type] = sanitize_email($post_fields[$item_primary_field_type]);
+                        $post_data_primary_email = sanitize_email($post_fields[$item_primary_field_type]);
+                    
+                    }else if ( 'primary_payment_amount' == $item_primary_field_type && isset($post_fields[$item_primary_field_type]) ){
+                        $better_form_fields[$item_primary_field_type] = floatval($post_fields[$item_primary_field_type]);
+                    
+                    } else {
+                        $better_form_fields[$item_field_name] = !empty($post_fields[$item_field_name]) ? sanitize_text_field($post_fields[$item_field_name]) : '';
+                    }
+
+                }
+            }
+        }
+        
+        return $better_form_fields;
     }
     
 }
