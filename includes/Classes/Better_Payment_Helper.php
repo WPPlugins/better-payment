@@ -168,6 +168,7 @@ class Better_Payment_Helper extends Controller
      */
     public function get_currency_list(){
         $currency_list = [
+            'AED' => 'AED',
             'AUD' => 'AUD',
             'CAD' => 'CAD',
             'CZK' => 'CZK',
@@ -189,7 +190,8 @@ class Better_Payment_Helper extends Controller
             'CHF' => 'CHF',
             'TWD' => 'TWD',
             'THB' => 'THB',
-            'USD' => 'USD'
+            'USD' => 'USD',
+            'ZAR' => 'ZAR'
         ];
 
         return $currency_list;

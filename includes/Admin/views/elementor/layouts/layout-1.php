@@ -19,12 +19,12 @@
                             <div class="tile is-child">
                                 <div class="dynamic-amount-section-inner has-text-white p-6">
                                     <div class="pt-3 pb-3">
-                                        <h4 class="is-size-2-fix bp-dynamic-amount-section-amount-summary"><?php _e(sprintf('%s<span class="bp-transaction-details-amount-text">%s</span>', $layout_form_currency_symbol, floatval($product_price)), 'better-payment'); ?></h4>
+                                        <h4 class="is-size-2-fix bp-dynamic-amount-section-amount-summary"><?php _e(sprintf('%s<span class="bp-transaction-details-amount-text">%s</span>%s', esc_html( $layout_form_currency_left ), '' !== $product_price ? floatval($product_price) : '', esc_html( $layout_form_currency_right ) ), 'better-payment'); ?></h4>
                                         <h4 class="is-size-5-fix pt-5 bp-dynamic-amount-section-title"><?php esc_html_e($layout_form_transaction_details_heading, 'better-payment'); ?></h4>
                                         <p class="is-size-6-fix pt-3 bp-dynamic-amount-section-sub-title"><?php esc_html_e($layout_form_transaction_details_sub_heading, 'better-payment'); ?></p>
                                         <p class="is-size-6-fix pt-2 bp-dynamic-amount-section-amount">
                                             <?php _e(sprintf("%s <a class='has-text-white %s ' href='%s'>%s</a>", $layout_form_transaction_details_product_title, $layout_dynamic_payment_hide_show, $product_permalink, $product_name), 'better-payment'); ?><br>
-                                            <?php _e(sprintf("%s <span class='bp-transaction-details-amount-text'>%s</span>", $layout_form_transaction_details_amount_text, floatval($product_price)), 'better-payment'); ?>
+                                            <?php _e(sprintf("%s <span class='bp-transaction-details-amount-text'>%s</span>", $layout_form_transaction_details_amount_text, '' !== $product_price ? floatval($product_price) : ''), 'better-payment'); ?>
                                         </p>
                                     </div>
                                 </div>

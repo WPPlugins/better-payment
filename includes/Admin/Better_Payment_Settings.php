@@ -151,15 +151,20 @@ class Better_Payment_Settings extends Controller
 			$template .= $ui_postfix;
 
 			//Pagination
-			$transaction_pagination_paged = isset($_GET['paged']) && intval($_GET['paged']) > 1 ? intval($_GET['paged']) : 1;
-			$transaction_pagination_order = isset($_GET['order']) ? sanitize_text_field($_GET['order']) : 'DESC';
-			$transaction_pagination_orderby = isset($_GET['orderby']) ? sanitize_text_field($_GET['orderby']) : 'id';
-			$transaction_pagination_per_page = isset($_GET['per_page']) ? intval($_GET['per_page']) : 20;
-			$transaction_pagination_source = isset($_GET['source']) ? sanitize_text_field($_GET['source']) : '';
-			$transaction_pagination_status = isset($_GET['status']) ? sanitize_text_field($_GET['status']) : 'all';
+			$transaction_pagination_paged 		= isset($_GET['paged']) && intval($_GET['paged']) > 1 	? intval($_GET['paged']) : 1;
+			$transaction_pagination_order 		= isset($_GET['order']) 		? sanitize_text_field($_GET['order']) 		: 'DESC';
+			$transaction_pagination_orderby 	= isset($_GET['orderby']) 		? sanitize_text_field($_GET['orderby']) 	: 'id';
+			$transaction_pagination_per_page 	= isset($_GET['per_page']) 		? intval($_GET['per_page']) 				: 20;
+			$transaction_pagination_source 		= isset($_GET['source']) 		? sanitize_text_field($_GET['source']) 		: '';
+			$transaction_pagination_status 		= isset($_GET['status']) 		? sanitize_text_field($_GET['status']) 		: 'all';
+			$transaction_pagination_search_text = isset($_GET['search_text']) 	? sanitize_text_field($_GET['search_text']) : '';
 
 			if ($transaction_pagination_paged) {
+				$args = 
 				$transaction_pagination_args = [
+					'search_text' => $transaction_pagination_search_text,
+					'per_page' => $transaction_pagination_per_page,
+					'paged' => $transaction_pagination_paged,
 					'number' => $transaction_pagination_per_page,
 					'offset' => ($transaction_pagination_paged - 1) * $transaction_pagination_per_page,
 					'orderby' => $transaction_pagination_orderby,
@@ -167,8 +172,11 @@ class Better_Payment_Settings extends Controller
 					'status' => $transaction_pagination_status
 				];
 			}
-			$bp_admin_all_transactions_paginations = self::bp_paginate_links($transaction_pagination_paged, $transaction_pagination_per_page, $bp_admin_all_transactions_count);
-			$paginations_showing_entities_html = self::bp_paginate_showing_entities_html(intval($transaction_pagination_paged), intval($transaction_pagination_per_page), intval($bp_admin_all_transactions_count));
+			$bp_admin_filtered_all_transactions_count = Better_Payment_DB::get_transaction_count( $transaction_pagination_args, 'v2', 1);
+			$bp_admin_filtered_all_transactions_count = $transaction_pagination_search_text ? $bp_admin_filtered_all_transactions_count : $bp_admin_all_transactions_count;
+
+			$bp_admin_all_transactions_paginations = self::bp_paginate_links( $transaction_pagination_args, $bp_admin_filtered_all_transactions_count );
+			$paginations_showing_entities_html = self::bp_paginate_showing_entities_html( $transaction_pagination_args, $bp_admin_filtered_all_transactions_count );
 		
 			$fetchNullIfIncomplete = $transaction_pagination_status === 'incomplete' ? 1 : 0;
 			$bp_admin_all_transactions = Better_Payment_DB::get_transactions($transaction_pagination_args, 0, 'v2', $fetchNullIfIncomplete);	
@@ -349,8 +357,13 @@ class Better_Payment_Settings extends Controller
 			$current_page = sanitize_text_field($_REQUEST['currentPage']);
 			$per_page = sanitize_text_field($_REQUEST['perPage']);
 			$total_entry_count = sanitize_text_field($_REQUEST['totalEntryCount']);
+			
+			$args = [
+				'paged' 	=> $current_page,
+				'per_page' 	=> $per_page,
+			];
 
-			$response['pagination_showing_entities_html'] = self::bp_paginate_showing_entities_html(intval($current_page), intval($per_page), intval($total_entry_count) - 1);
+			$response['pagination_showing_entities_html'] = self::bp_paginate_showing_entities_html($args, intval($total_entry_count) - 1);
 			
 			wp_send_json_success($response);
 		} else {
@@ -418,8 +431,8 @@ class Better_Payment_Settings extends Controller
 		$only_completed_transactions = !empty($args['status']) && 'completed' === $args['status'] ? 1 : 0;
 
 		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', $fetchNull);
-		$bp_admin_all_transactions_paginations = self::bp_paginate_links($args['paged'], $args['per_page'], $bp_admin_all_transactions_count );
-		$paginations_showing_entities_html = self::bp_paginate_showing_entities_html($args['paged'], $args['per_page'], $bp_admin_all_transactions_count );
+		$bp_admin_all_transactions_paginations = self::bp_paginate_links($args, $bp_admin_all_transactions_count );
+		$paginations_showing_entities_html = self::bp_paginate_showing_entities_html($args, $bp_admin_all_transactions_count );
 
 		$bp_admin_completed_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', 0, 'completed');
 		$bp_admin_incomplete_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', 1, 'incomplete');
@@ -436,24 +449,31 @@ class Better_Payment_Settings extends Controller
 	 *
 	 * @since 0.0.1
 	 */
-	public static function bp_paginate_links($current_page, $per_page, $total_entry_count)
+	public static function bp_paginate_links($args, $total_entry_count )
 	{
 		$pagination_html = '';
 
-		$current_page = intval($current_page);
-		$per_page = intval($per_page);
-		$total_entry_count = intval($total_entry_count);
+		$defaults = array(
+            'search_text' => '',
+            'per_page' => 20, 
+            'paged' => 1, 
+        );
+		
+		$args = wp_parse_args($args, $defaults);
 
-		$total_page_count = ceil($total_entry_count / $per_page);
+		$current_page 		= intval($args['paged']);
+		$per_page 			= intval($args['per_page']);
+		$total_entry_count 	= intval($total_entry_count);
+		$total_page_count 	= ceil($total_entry_count / $per_page);
 
-		$previous_page = $current_page - 1;
-		$next_page = $current_page + 1;
+		$previous_page 		= $current_page - 1;
+		$next_page 			= $current_page + 1;
 
 		$prev_button_disabled = (1 == $current_page) ? 'disabled' : '';
 		$next_button_disabled = $total_page_count == $current_page ? 'disabled' : '';
 
-		$prev_button_link = ($current_page > 1) ? admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$previous_page}") : "#";
-		$next_button_link = ($current_page < $total_page_count) ? admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$next_page}") : "#";
+		$prev_button_link = ($current_page > 1) ? self::get_pagination_link($args, $previous_page) : "#";
+		$next_button_link = ($current_page < $total_page_count) ? self::get_pagination_link($args, $next_page) : "#";
 
 		$showing_entry_from = $per_page * ($current_page - 1) + 1;
 		
@@ -476,13 +496,47 @@ class Better_Payment_Settings extends Controller
 		//Pagination links 
 		for ($i = 1; $i <= $total_page_count; $i++) {
 			$is_current_class = ($i == $current_page) ? 'is-current active' : '';
-			$page_link = admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$i}");
+			$page_link = self::get_pagination_link($args, $i);
 
-			$pagination_html .= "
+			if ( $total_page_count > 5 ) {
+				$first_page = 1;
+				$last_page 	= $total_page_count;
+				
+				switch( $i ){
+					case $first_page		:
+					case $last_page			:
+					case $current_page - 2 	:
+					case $current_page - 1	:
+					case $current_page		:
+					case $current_page + 1	:
+					case $current_page + 2	:
+					case $i + 3 && $current_page < 6 && $i < 6:
+					case $i + 4 && $current_page < 6 && $i < 6:
+						$pagination_html .= "
+							<li>
+								<a href=\"$page_link\" class=\"pagination-link $is_current_class \" aria-label=\"Page $i\"> $i </a>
+							</li>
+						";
+						break;
+					case $current_page - 3	:
+					case $current_page + 3	:
+						$pagination_html .= "
+							<li>
+								...
+							</li>
+						";
+						break;
+					default:
+						break;
+				}
+
+			} else {
+				$pagination_html .= "
 					<li>
 						<a href=\"$page_link\" class=\"pagination-link $is_current_class \" aria-label=\"Page $i\"> $i </a>
 					</li>
 				";
+			}
 		}
 
 		//Next button
@@ -495,20 +549,41 @@ class Better_Payment_Settings extends Controller
 		return $pagination_html;
 	}
 
+	protected static function get_pagination_link( $args, $target_paged ){
+		$per_page 			= ! empty( $args['per_page'] ) ? intval( $args['per_page'] ) : 20;
+		$search_text 		= ! empty( $args['search_text'] ) ? sanitize_text_field( $args['search_text'] ) : '';
+        $valid_search_text 	= $search_text != '' && strlen($search_text) >= 2;
+
+		$button_link 		= admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$target_paged}");
+		
+		if($valid_search_text){
+			$button_link = admin_url("admin.php?page=better-payment-transactions&per_page={$per_page}&paged={$target_paged}&search_text={$search_text}");
+		}
+
+		return $button_link;
+	}
+
 	/**
 	 * Pagination showing entities html
 	 *
 	 * @since 0.0.1
 	 */
-	public static function bp_paginate_showing_entities_html($current_page, $per_page, $total_entry_count)
+	public static function bp_paginate_showing_entities_html($args, $total_entry_count)
 	{
 		$pagination_showing_entries_html = '';
 
-		$current_page = intval($current_page);
-		$per_page = intval($per_page);
-		$total_entry_count = intval($total_entry_count);
+		$defaults = array(
+            'per_page' => 20, 
+            'paged' => 1, 
+        );
+		
+		$args = wp_parse_args($args, $defaults);
 
-		$total_page_count = ceil($total_entry_count / $per_page);
+		$current_page 		= intval($args['paged']);
+		$per_page 			= intval($args['per_page']);
+		
+		$total_entry_count 	= intval($total_entry_count);
+		$total_page_count 	= ceil($total_entry_count / $per_page);
 
 		$showing_entry_from = $per_page * ($current_page - 1) + 1;
 		$showing_entry_to = $per_page * $current_page;

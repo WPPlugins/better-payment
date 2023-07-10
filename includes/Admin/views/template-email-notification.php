@@ -79,7 +79,7 @@
                     margin-bottom: 10px;
                     font-size: 14px;
                     line-height: 1.7;
-                    "> <?php //_e('Powered By', 'better-payment') ?>
+                    ">
                         <br><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt="Better Payment">
                     </p>
                 </td>

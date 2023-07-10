@@ -68,13 +68,18 @@ class Better_Payment_Actions {
 
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
         
-        if(!empty($el_settings['better_payment_form_currency_use_wocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_wocommerce'] &&
-        !empty($el_settings['better_payment_form_currency_wocommerce'])){
-            $el_settings_currency = $el_settings['better_payment_form_currency_wocommerce'];
+        if(!empty($el_settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_woocommerce'] &&
+        !empty($el_settings['better_payment_form_currency_woocommerce'])){
+            $el_settings_currency = $el_settings['better_payment_form_currency_woocommerce'];
         }
 
         $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
 
+        $primary_payment_amount = floatval( $_POST[ 'primary_payment_amount' ] );
+
+        if( empty( $_POST['primary_payment_amount'] ) && ! empty( $_POST['primary_payment_amount_radio'] ) ){
+            $primary_payment_amount = floatval( $_POST['primary_payment_amount_radio'] );
+        }
         $order_id     = 'paypal_' . uniqid();
         $request_data = [
             'business'      => $el_settings[ 'better_payment_paypal_business_email' ],
@@ -84,13 +89,13 @@ class Better_Payment_Actions {
             'cancel_return' => esc_url_raw( $_POST[ 'cancel_return' ] ),
             'item_number'   => $order_id,
             'item_name'     => esc_html__('Better Payment', 'better-payment'),
-            'amount'        => floatval( $_POST[ 'primary_payment_amount' ] ),
+            'amount'        => $primary_payment_amount,
             'cmd'           => $el_settings[ 'better_payment_paypal_button_type' ],
         ];
 
         //Form fields data to send via email
         $better_form_fields = [
-            'amount' => sanitize_text_field($el_settings_currency_symbol) . floatval( $_POST[ 'primary_payment_amount' ] ),
+            'amount' => sanitize_text_field($el_settings_currency_symbol) . $primary_payment_amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
             'source' => 'paypal'
@@ -159,6 +164,9 @@ class Better_Payment_Actions {
         }
 
         $amount = isset($_POST[ 'fields' ][ 'primary_payment_amount' ]) ? floatval($_POST[ 'fields' ][ 'primary_payment_amount' ]) : 0;
+        if ( empty( $_POST[ 'fields' ][ 'primary_payment_amount' ] ) && ! empty( $_POST[ 'fields' ][ 'primary_payment_amount_radio' ] ) ) {
+            $amount = floatval($_POST[ 'fields' ][ 'primary_payment_amount_radio' ]);
+        }
         
         if ( empty( $el_settings[ 'better_payment_stripe_public_key' ] ) || empty( $el_settings[ 'better_payment_stripe_secret_key' ] ) ) {
             wp_send_json_error( esc_html(__( 'Stripe Key missing', 'better-payment' )) );
@@ -173,24 +181,27 @@ class Better_Payment_Actions {
 
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
         
-        if(!empty($settings['better_payment_form_currency_use_wocommerce']) && 'yes' === $settings['better_payment_form_currency_use_wocommerce'] &&
-        !empty($settings['better_payment_form_currency_wocommerce'])){
-            $el_settings_currency = $settings['better_payment_form_currency_wocommerce'];
+        if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
+        !empty($settings['better_payment_form_currency_woocommerce'])){
+            $el_settings_currency = $settings['better_payment_form_currency_woocommerce'];
         }
 
         $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+
+        $redirection_url_success    = ! empty( $el_settings['better_payment_form_success_page_url']['url'] )   ? esc_url( $el_settings['better_payment_form_success_page_url']['url'] )   : get_permalink( $setting_data_page_id );
+        $redirection_url_error      = ! empty( $el_settings['better_payment_form_error_page_url']['url'] )     ? esc_url( $el_settings['better_payment_form_error_page_url']['url'] )     : get_permalink( $setting_data_page_id );
 
         $request  = [
             'success_url'                => add_query_arg( [
                 'better_payment_stripe_status' => 'success',
                 'better_payment_stripe_id'     => $order_id,
                 'better_payment_widget_id'     => $widget_id
-            ], get_permalink( $setting_data_page_id ) ),
+            ], $redirection_url_success ),
             'cancel_url'                 => add_query_arg( [
                 'better_payment_error_status' => 'error',
                 'better_payment_stripe_id'    => $order_id,
                 'better_payment_widget_id'    => $widget_id
-            ], get_permalink( $setting_data_page_id ) ),
+            ], $redirection_url_error ),
             'locale'                     => 'auto',
             'payment_method_types'       => [ 'card' ],
             'client_reference_id'        => time(),
@@ -202,14 +213,12 @@ class Better_Payment_Actions {
                 [
                     'amount'   => ( $amount * 100 ),
                     'currency' => $el_settings_currency,
-                    // 'name'     => $el_settings[ 'better_payment_form_title' ],
                     'name'     => esc_html__('Better Payment', 'better-payment'),
                     'quantity' => 1
                 ]
             ],
             'payment_intent_data'        => [
                 'capture_method' => 'automatic',
-                // 'description'    => $el_settings[ 'better_payment_form_title' ],
                 'description'    => esc_html__('Better Payment', 'better-payment'),
                 'metadata'       => [
                     'order_id' => $order_id
@@ -241,8 +250,8 @@ class Better_Payment_Actions {
             unset( $request[ 'customer_name' ] );
         }
 
-        if ( !empty( $$better_form_fields['primary_email'] ) ) {
-            $request[ 'customer_email' ]                                        = $$better_form_fields['primary_email'];
+        if ( !empty( $better_form_fields['primary_email'] ) ) {
+            $request[ 'customer_email' ]                                        = $better_form_fields['primary_email'];
             $request[ 'metadata' ][ 'customer_email' ]                          = $request[ 'customer_email' ];
             $request[ 'payment_intent_data' ][ 'metadata' ][ 'customer_email' ] = $request[ 'customer_email' ];
 

@@ -62,7 +62,6 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                     $td_last_name = (isset($form_fields_info['last_name']) && $form_fields_info['last_name']) ? $form_fields_info['last_name'] : __('', 'better-payment');
                                 }
 
-                                // $td_email = $bp_admin_transaction->email;
                                 $td_email = (isset($form_fields_info['primary_email']) && $form_fields_info['primary_email']) ? $form_fields_info['primary_email'] : __('', 'better-payment');
                                 if(empty($td_email)){
                                     $td_email = (isset($form_fields_info['email']) && $form_fields_info['email']) ? $form_fields_info['email'] : __('', 'better-payment');
@@ -76,9 +75,6 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                 $bp_helper_obj = new Better_Payment_Helper();
                                 $td_status_btn_color = $bp_helper_obj->get_color_by_transaction_status($bp_transaction_status_for_color, 'v2');
                                 $td_status_btn_text_v2 = $bp_helper_obj->get_type_by_transaction_status($bp_transaction_status_for_color, 'v2');
-                                
-                                // $td_status_btn_color = ( 'paid' === strtolower( $td_status ) || 'completed' === strtolower( $td_status ) ) ? 'label__primary' : 'label__warning';
-                                // $td_status_btn_color = ( 'unpaid' === strtolower( $td_status ) ) ? 'label__danger' : $td_status_btn_color;
 
                                 //Additional fields:
                                 $td_order_id = $bp_admin_transaction->order_id;

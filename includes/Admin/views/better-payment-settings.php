@@ -218,7 +218,7 @@ $currency_list = [
                                                     <div class="input__wrap">
                                                         <p class="title"><?php _e('Bcc', 'better-payment'); ?></p>
                                                         <div class="input__area">
-                                                            <input type="email" class="form__control" name="better_payment_settings_general_email_bcc" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_bcc']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_bcc'] ) : '' ?>" type="email" placeholder="<?php _e('Bcc email', 'better-payment'); ?>">
+                                                            <input type="email" class="form__control" name="better_payment_settings_general_email_bcc" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_bcc']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_bcc'] ) : '' ?>" type="email">
                                                             <p><?php _e('Email address that will be displayed in the email header as Bcc Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
@@ -294,7 +294,7 @@ $currency_list = [
                                                     <div class="input__wrap">
                                                         <p class="title"><?php _e('Bcc', 'better-payment'); ?></p>
                                                         <div class="input__area">
-                                                            <input type="email" class="form__control" name="better_payment_settings_general_email_bcc_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_bcc_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_bcc_customer'] ) : '' ?>" type="email" placeholder="<?php _e('Bcc email', 'better-payment'); ?>">
+                                                            <input type="email" class="form__control" name="better_payment_settings_general_email_bcc_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_bcc_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_bcc_customer'] ) : '' ?>" type="email">
                                                             <p><?php _e('Email address that will be displayed in the email header as Bcc Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>

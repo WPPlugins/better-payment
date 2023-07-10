@@ -15,7 +15,6 @@
                         $required_class = $is_item_required ? ' required' : '';
                         $required_placeholder = $is_item_required ? ' *' : '';
     
-                        // $render_attribute_type = !empty( $item["better_payment_field_name_heading"] ) && str_contains($item['better_payment_field_name_heading'], 'Email') ? 'email' : 'text';
                         $layout_better_payment_helper_class = new \Better_Payment\Lite\Classes\Better_Payment_Helper();
                         
                         $render_attribute_name = $layout_better_payment_helper_class->titleToSnake($item["better_payment_field_name_heading"]);

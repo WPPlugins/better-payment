@@ -5,7 +5,7 @@
  * Description: Make instant payment with one click through Better Payment. It offers seamless integrations with Elementor and allows you to get payment through PayPal and Stripe.
  * Plugin URI: https://wpdeveloper.com/
  * Author: WPDeveloper
- * Version: 0.0.4
+ * Version: 0.0.5
  * Author URI: https://wpdeveloper.com/
  * Text Domain: better-payment
  * Domain Path: /languages
@@ -30,7 +30,7 @@ final class Better_Payment {
      * @var string
      * @since 0.0.1
      */
-    const version = '0.0.4';
+    const version = '0.0.5';
 
     /**
      * Class construcotr

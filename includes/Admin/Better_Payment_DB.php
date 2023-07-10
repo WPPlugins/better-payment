@@ -185,7 +185,7 @@ class Better_Payment_DB {
 
         $valid_search_text = $search_text != '' && strlen($search_text) >= 2;
         if($valid_search_text){
-            $whereQuery = $wpdb->prepare(' AND email LIKE %s OR form_fields_info LIKE %s OR transaction_id LIKE %s OR amount LIKE %s OR source LIKE %s ', $search_text, '%' ,$search_text, $search_text, $search_text );
+            $whereQuery = $wpdb->prepare(' AND email LIKE %s OR form_fields_info LIKE %s OR transaction_id LIKE %s OR amount LIKE %s OR source LIKE %s ', $search_text, $search_text ,$search_text, $search_text, $search_text );
         }
 
         if( $args['source'] != '' ){
@@ -246,33 +246,18 @@ class Better_Payment_DB {
             }
             
         }else {
-            if($valid_search_text){
-                $items = $wpdb->get_results(
-                        "SELECT * FROM $table WHERE 1
-                        $whereQuery
-                        ORDER BY $order_by $order
-                        "
-                );
-            }else {
-                $items = $wpdb->get_results(
-                    $wpdb->prepare(
-                        "SELECT * FROM $table WHERE 1
-                        $whereQuery
-                        ORDER BY $order_by $order
-                        LIMIT %d, %d
-                        ",
-                        $offset,
-                        $per_page
-                    )
-                );
-            }
+            $items = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT * FROM $table WHERE 1
+                    $whereQuery
+                    ORDER BY $order_by $order
+                    LIMIT %d, %d
+                    ",
+                    $offset,
+                    $per_page
+                )
+            );
             
-        }
-        
-        if($valid_search_text){
-            if( is_array($items) ){
-                $items = self::search_transactions($items, $search_text, $offset, $per_page);
-            }
         }
 
         return $items;

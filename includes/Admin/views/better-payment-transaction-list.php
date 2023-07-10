@@ -19,7 +19,7 @@ $better_payment_db_obj = new Better_Payment_DB();
 $better_payment_helper_obj = new Better_Payment_Helper();
 
 $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('all','v2');
-
+$search_text = $args['search_text'] ? $args['search_text'] : '';
 ?>
 
 <div class="better-payment">
@@ -27,10 +27,16 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
         <header class="pb30">
             <div class="bp-container">
                 <div class="bp-row">
-                    <div class="bp-col">
+                    <div class="bp-col-9">
                         <div class="logo">
                             <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt=""></a>
                         </div>
+                    </div>
+
+                    <div class="bp-col-3">
+                        <p class="has-text-right">
+                            <button class="button better-payment-transaction-export button__active"> <?php _e('Export All', 'better-payment'); ?> </button>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -44,7 +50,6 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                             <i class="bp-icon bp-swap"></i>
                         </div>
                         <div class="statistic__body">
-                            <!-- <h3><?php //_e($bp_admin_settings_total_transactions_count, 'better-payment'); ?></h3> -->
                             <h3 class="bp-stat-all-transactions-count"><?php _e($bp_admin_all_transactions_count, 'better-payment'); ?></h3>
                             <p><?php _e('Total Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('all', 'v2'), ', ', ', NULL' )), 'better-payment');  ?>"></p>
@@ -57,7 +62,6 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                             <i class="bp-icon bp-list-check"></i>
                         </div>
                         <div class="statistic__body">
-                            <!-- <h3><?php //_e($bp_admin_settings_completed_transactions_count, 'better-payment'); ?></h3> -->
                             <h3 class="bp-stat-completed-transactions-count"><?php _e($bp_admin_completed_transactions_count, 'better-payment'); ?></h3>
                             <p><?php _e('Completed Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('completed', 'v2') )), 'better-payment');  ?>" ></p>
@@ -70,7 +74,6 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                             <i class="bp-icon bp-server"></i>
                         </div>
                         <div class="statistic__body">
-                            <!-- <h3><?php //_e($bp_admin_settings_incomplete_transactions_count, 'better-payment'); ?></h3> -->
                             <h3 class="bp-stat-incomplete-transactions-count"><?php _e($bp_admin_incomplete_transactions_count, 'better-payment'); ?></h3>
                             <p ><?php _e('Incomplete Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('incomplete', 'v2'), ', ', ', NULL' )), 'better-payment');  ?>" ></p>
@@ -86,7 +89,7 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                                 <div class="mb20">
                                     <label class="is-hidden" for="#"><?php _e('Search', 'better-payment'); ?></label>
                                     <div class="form__group">
-                                        <input name="search_text" type="text" class="form__control serch-text" placeholder="<?php _e('Search Anything', 'better-payment'); ?>" value="<?php echo isset($search_text) ? esc_attr($search_text) : '' ?>" title="<?php _e('Search by email, amount, transaction id, source', 'better-payment'); ?>" >
+                                        <input name="search_text" type="text" class="form__control serch-text" placeholder="<?php _e('Search', 'better-payment'); ?>" value="<?php echo isset($search_text) ? esc_attr($search_text) : '' ?>" title="<?php _e('Search by email, amount, transaction id, source', 'better-payment'); ?>" >
                                     </div>
                                 </div>
                                 <div class="mb20">
@@ -217,7 +220,7 @@ $better_payment_allowed_statuses = (new Better_Payment_DB())->allowed_statuses('
                                     </div>
                                 </div>
                                 <button class="button button__active better-payment-transaction-filter"> <?php _e('Filter', 'better-payment'); ?> </button>
-
+                                <button class="button better-payment-transaction-reset"> <?php _e('Reset', 'better-payment'); ?> </button>
 
                                 <div class="bp-modal">
                                     <div class="modal bp-custom-time-period">

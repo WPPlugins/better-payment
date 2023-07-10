@@ -75,6 +75,9 @@ class Better_Payment_Stripe_Integration extends Action_Base {
                 ],
                 'label_block' => true,
                 'default'     => $better_payment_is_stripe_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_live_public']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_test_public']),
+                'ai' => [
+                    'active' => false,
+                ],
             ]
         );
 
@@ -88,7 +91,10 @@ class Better_Payment_Stripe_Integration extends Action_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_stripe_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_test_secret']), 
+                'default'     => $better_payment_is_stripe_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_test_secret']),
+                'ai' => [
+                    'active' => false,
+                ],
             ]
         );
 

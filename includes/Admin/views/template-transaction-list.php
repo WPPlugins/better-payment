@@ -87,7 +87,6 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <p> <?php echo esc_html($bp_transaction_customer_name); ?> </p>
                     </div>
                     <div class="table__col col__email">
-                        <!-- <p> <?php //echo esc_html($bp_transaction->email); ?> </p> -->
                         <p> <?php echo esc_html($bp_transaction_customer_email); ?> </p>
                     </div>
                     <div class="table__col col__amount">
@@ -111,8 +110,6 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         $td_status_btn_text_v2 = $bp_helper_obj->get_type_by_transaction_status($bp_transaction_status_for_color, 'v2');
 
                         $bp_transaction_status = $bp_transaction->status ? sanitize_text_field($bp_transaction->status) : __('N/A', 'better-payment');
-                        // $bp_transaction_status_color = ( 'paid' === strtolower( $bp_transaction_status ) || 'completed' === strtolower( $bp_transaction_status ) ) ? 'color__primary ' : 'color__warning';
-                        // $bp_transaction_status_color = ( 'unpaid' === strtolower( $bp_transaction_status ) ) ? 'color__danger' : $bp_transaction_status_color;
                         ?>
                         <p class="" data-id="<?php echo esc_attr($bp_transaction->id) ?>"> <span style="color:#fff; padding:7px 15px; border-radius: 20px;background: <?php echo esc_attr($bp_transaction_status_color); ?>"><?php echo esc_html(ucfirst($td_status_btn_text_v2)); //$bp_transaction_status ?></span> </p>
                     </div>
@@ -143,6 +140,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
             <div class="bp-col-3">
                 <p class="showing-entities-html">
                     <select class="per-page" name="per_page" id="">
+                        <option value="10" <?php 10 === $transaction_filter_per_page ? esc_attr_e('selected') : '' ?> ><?php esc_html_e('10', 'better-payment'); ?></option>
                         <option value="20" <?php 20 === $transaction_filter_per_page ? esc_attr_e('selected') : '' ?> ><?php esc_html_e('20', 'better-payment'); ?></option>
                         <option value="50" <?php 50 === $transaction_filter_per_page ? esc_attr_e('selected') : '' ?> ><?php esc_html_e('50', 'better-payment'); ?></option>
                         <option value="100" <?php 100 === $transaction_filter_per_page ? esc_attr_e('selected') : '' ?> ><?php esc_html_e('100', 'better-payment'); ?></option>

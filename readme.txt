@@ -5,7 +5,7 @@ Tags: better payment, elementor payment, paypal payment, stripe payment, donatio
 Requires at least: 5.0
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 0.0.4
+Stable tag: 0.0.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,21 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 0.0.5 - 10/07/2023 =
+- Added: Export transactions feature
+- Added: Two additional currencies (AED & ZAR) support
+- Added: Layout's border radius responsive control
+- Added: Payment button text change control
+- Added: Custom currency position support
+- Added: Custom redirection after payment
+- Fixed: Amount field is required error when hidden
+- Fixed: Elementor form integration shows error when required is enabled
+- Improved: If different email is used to do payment, then we send email to both addresses.
+- Improved: Write with AI control used where needed.
+- Improved: Pagination improved with dots
+- Improved: Search filter pagination support
+- Few minor bug fixes & improvements
 
 = 0.0.4 - 19/06/2023 =
 - Revamped: Code structure for better performance

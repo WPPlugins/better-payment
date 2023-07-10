@@ -7,6 +7,7 @@ use Better_Payment\Lite\Admin\Elementor\Better_Payment_Widget;
 use Better_Payment\Lite\Admin\Elementor\Widget;
 use Better_Payment\Lite\Admin\Menu;
 use Better_Payment\Lite\Classes\Better_Payment_Helper;
+use Better_Payment\Lite\Classes\Export;
 
 /**
  * Exit if accessed directly
@@ -77,6 +78,8 @@ class Admin extends Controller{
 
         $bpElementorWidgetObj = new Widget();
 
+        $bpExportObj = new Export();
+
         // Handle select2 ajax search
         add_action('wp_ajax_better_payment_select2_search_post', [$bpElementorWidgetObj, 'select2_ajax_posts_filter_autocomplete']);
         add_action('wp_ajax_nopriv_better_payment_select2_search_post', [$bpElementorWidgetObj, 'select2_ajax_posts_filter_autocomplete']);
@@ -86,5 +89,8 @@ class Admin extends Controller{
 
         // Elements
         add_action('elementor/controls/controls_registered',[$bpElementorWidgetObj, 'register_controls']);
+
+        //Page: Transactions
+        add_action('wp_ajax_better-payment-transactions-export',[$bpExportObj, 'export_transactions']);
     }
 }

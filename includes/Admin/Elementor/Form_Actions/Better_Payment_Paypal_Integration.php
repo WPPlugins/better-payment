@@ -71,6 +71,9 @@ class Better_Payment_Paypal_Integration extends Action_Base {
                 ],
                 'label_block' => true,
                 'default' => esc_html($this->better_payment_global_settings['better_payment_settings_payment_paypal_email']),
+                'ai' => [
+                    'active' => false,
+                ],
             ]
         );
 

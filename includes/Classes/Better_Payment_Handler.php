@@ -25,19 +25,28 @@ class Better_Payment_Handler {
      */
     public static function paypal_button( $widget_id = '' , $settings = [] ) {
         global $wp;
-        $return_url = add_query_arg( $wp->query_vars, get_the_permalink() . '?better_payment_paypal_status=success&better_payment_widget_id=' . $widget_id );
-        $cancel_url = add_query_arg( $wp->query_vars, get_the_permalink() . '?better_payment_error_status=error&better_payment_widget_id=' . $widget_id );
+        $redirection_url_success = ! empty( $settings['better_payment_form_success_page_url']['url'] ) ? esc_url( $settings['better_payment_form_success_page_url']['url'] ) : get_the_permalink();
+        $redirection_url_error = ! empty( $settings['better_payment_form_error_page_url']['url'] ) ? esc_url( $settings['better_payment_form_error_page_url']['url'] ) : get_the_permalink();
+        
+        $wp_query_vars = $wp->query_vars;
+        if ( isset( $wp_query_vars['pagename'] ) ) {
+            unset( $wp_query_vars['pagename'] );
+        }
+
+        $return_url = add_query_arg( $wp_query_vars, $redirection_url_success . '?better_payment_paypal_status=success&better_payment_widget_id=' . $widget_id );
+        $cancel_url = add_query_arg( $wp_query_vars, $redirection_url_error . '?better_payment_error_status=error&better_payment_widget_id=' . $widget_id );
+        $paypal_button_text = ! empty( $settings["better_payment_form_form_buttons_paypal_button_text"] ) ? $settings["better_payment_form_form_buttons_paypal_button_text"] : __('Proceed to Payment', 'better-payment');
+        
         ob_start();
         $error_info = [
              'business_email' => !empty($settings['better_payment_paypal_business_email'])
         ];
-
         ?>
         <input type="hidden" name="return" value="<?php echo esc_url( $return_url ); ?>">
         <input type="hidden" name="action" value="paypal_form_handle">
         <input type="hidden" name="security" value="<?php echo wp_create_nonce( 'better-payment-paypal' ); ?>">
         <input type="hidden" name="cancel_return" value="<?php echo esc_url( $cancel_url ); ?>">
-        <button data-paypal-info = <?php echo esc_attr(json_encode( $error_info) ) ; ?> class="button is-medium is-fullwidth better-payment-paypal-bt"><?php esc_html_e('Proceed to Payment', 'better-payment'); ?></button>
+        <button data-paypal-info = <?php echo esc_attr(json_encode( $error_info) ) ; ?> class="button is-medium is-fullwidth better-payment-paypal-bt"><?php echo esc_html( $paypal_button_text ); ?></button>
         
         <?php
         $paypal_button_html = ob_get_clean();
@@ -58,9 +67,11 @@ class Better_Payment_Handler {
             $stripe_hidden_class = empty( $settings[ 'better_payment_form_paypal_enable' ] ) || ( isset( $settings[ 'better_payment_form_paypal_enable' ] ) && 'no' === $settings[ 'better_payment_form_paypal_enable' ] ) ? '' : $stripe_hidden_class;
         }
 
+        $stripe_button_text = ! empty( $settings["better_payment_form_form_buttons_stripe_button_text"] ) ? $settings["better_payment_form_form_buttons_stripe_button_text"] : __('Proceed to Payment', 'better-payment');
+
         ob_start();
         ?>
-        <button class="button is-medium is-fullwidth better-payment-stripe-bt <?php echo esc_attr($stripe_hidden_class); ?>"><?php esc_html_e('Proceed to Payment', 'better-payment'); ?></button>
+        <button class="button is-medium is-fullwidth better-payment-stripe-bt <?php echo esc_attr($stripe_hidden_class); ?>"><?php echo esc_html( $stripe_button_text ); ?></button>
         <?php
         $stripe_button_html = ob_get_clean();
         $stripe_button_html = apply_filters( 'better_payment/elementor/editor/stripe_button_html', $stripe_button_html, $widget_id, $settings );
@@ -245,6 +256,7 @@ class Better_Payment_Handler {
      */
     public static function get_currency_symbols( $currency = 'USD' ) {
         $list = [
+            'AED' => "د.إ",
             'AUD' => "$",
             'CAD' => "$",
             'CZK' => "Kč",
@@ -268,6 +280,7 @@ class Better_Payment_Handler {
             'THB' => "฿",
             'TRY' => "₺",
             'USD' => "$",
+            'ZAR' => "R",
         ];
         return !empty( $list[ $currency ] ) ? $list[ $currency ] : '$';
     }
@@ -530,8 +543,17 @@ class Better_Payment_Handler {
             $better_payment_email_headers_customer[] = "From: $better_payment_email_from_name_customer <$better_payment_email_from_customer>";
         }
 
-        if($better_payment_email_cc_customer != ''){
-            $better_payment_email_headers_customer[] = "Cc: <$better_payment_email_cc_customer>";
+        $form_fields_info_array = [];
+        
+        if( ! empty( $form_fields_info ) ){
+            $form_fields_info_array = maybe_unserialize( $form_fields_info );
+        }
+
+        $form_fields_info_cus_email = ! empty( $form_fields_info_array['primary_email'] ) ? sanitize_email( $form_fields_info_array['primary_email'] ) : '';
+        
+        if($better_payment_email_cc_customer != '' || ! empty( $form_fields_info_cus_email ) ){
+            $better_payment_email_cc_customer_multiple = implode(',', [$form_fields_info_cus_email, $better_payment_email_cc_customer]);
+            $better_payment_email_headers_customer[] = "Cc: $better_payment_email_cc_customer_multiple";
         }
 
         if($better_payment_email_bcc_customer != ''){
@@ -605,16 +627,6 @@ class Better_Payment_Handler {
         $field_text = __('Field', 'better-payment');
         $value_text = __('Entry', 'better-payment');
 
-        // $bp_form_fields_html_header = '<table style="margin-bottom: 20px; font-size: 14px; border-collapse: collapse; width: 100%;">
-        // <tr style="background-color: #6E58F7; color: #fff; display: none; ">
-        //     <td style="padding: 10px; border-left: 1px solid #6E58F7; border-right: 1px solid rgba(161, 161, 161, 0.5);">
-        //     '.$field_text.'
-        //     </th>
-        //     <td style="padding: 10px; border-left: 1px solid rgba(161, 161, 161, 0.5); border-right: 1px solid #6E58F7;">
-        //     '.$value_text.'
-        //     </th>
-        // </tr>';
-
         $bp_form_fields_html_header = '<table style="margin-bottom: 20px; font-size: 14px; border-collapse: collapse; width: 100%;">';
 
         $bp_form_fields_html_footer = "</table>";
@@ -670,7 +682,6 @@ class Better_Payment_Handler {
 
             $bp_form_fields_html_body = $content;
             $bp_form_fields_html_content = $bp_form_fields_html_header . $bp_form_fields_html_body . $bp_form_fields_html_footer ;
-            // $bp_form_fields_html_content = $bp_form_fields_html_body;
 
             //Replace shortcode with form fields info
 			$email_body = str_replace( "[$bp_all_fields_shortcode]", $bp_form_fields_html_content, $email_body );

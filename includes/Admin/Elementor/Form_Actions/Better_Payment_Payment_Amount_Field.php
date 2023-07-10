@@ -109,7 +109,6 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 
 		);
 
-		// echo wp_kses($bp_payment_amount_html, $allowed_html) ;
 		echo wp_kses($bp_payment_amount_html_v2, $allowed_html) ;
 	}
 
@@ -174,7 +173,19 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 				'tabs_wrapper' => 'form_fields_tabs',
 			],
 		];
-
+		
+		foreach ( $control_data['fields'] as $index => $field ) {
+			if ( 'required' === $field['name'] ) {
+				$control_data['fields'][ $index ]['conditions']['terms'][] = [
+					'name' => 'field_type',
+					'operator' => '!in',
+					'value' => [
+						'payment_amount',
+					],
+				];
+			}
+		}
+		
 		$control_data['fields'] = $this->inject_field_controls( $control_data['fields'], $field_controls );
 		
 		$widget->update_control( 'form_fields', $control_data );

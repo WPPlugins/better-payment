@@ -14,6 +14,10 @@ $is_payment_type_woocommerce = !empty($settings["better_payment_form_payment_sou
 $layout_form_currency = !empty($settings["better_payment_form_currency"]) ? $settings["better_payment_form_currency"] : '';
 $layout_form_currency_symbol = $layout_form_currency ? Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols(esc_html($layout_form_currency)) : '<i class="bp-icon bp-logo-2"></i>';
 
+$currency_alignment             = ! empty ( $settings['better_payment_form_currency_alignment'] ) ? $settings['better_payment_form_currency_alignment'] : 'left';
+$layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
+$layout_form_currency_right     = 'right'   === $currency_alignment ? $layout_form_currency_symbol : '' ;
+
 $product_name = '';
 $product_permalink = '';
 $product_price = '';
@@ -22,10 +26,10 @@ $is_payment_amount_field_hidden = 0;
 
 if ($is_payment_type_woocommerce) {
     if( 
-        !empty($settings['better_payment_form_currency_use_wocommerce']) && 'yes' === $settings['better_payment_form_currency_use_wocommerce'] &&
-        !empty($settings['better_payment_form_currency_wocommerce'])
+        !empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
+        !empty($settings['better_payment_form_currency_woocommerce'])
     ) {
-        $layout_form_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($settings['better_payment_form_currency_wocommerce']) );
+        $layout_form_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($settings['better_payment_form_currency_woocommerce']) );
     }
 
     //Fetch product data using product ID
