@@ -5,7 +5,7 @@ namespace Better_Payment\Lite\Admin\Elementor;
 use Better_Payment\Lite\Admin\Better_Payment_DB;
 use Better_Payment\Lite\Classes\Better_Payment_Handler;
 use \Elementor\Controls_Manager as Controls_Manager;
-use Elementor\Core\Schemes\Typography;
+use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
@@ -1398,7 +1398,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title',
                 'separator' => 'after',
             ]
@@ -1454,7 +1454,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_sub_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title',
             ]
         );
@@ -1509,7 +1509,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount',
             ]
         );
@@ -1564,7 +1564,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_summary_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary',
             ]
         );
@@ -1926,7 +1926,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_input_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .better-payment .form-content-section input',
             ]
         );
@@ -2112,7 +2112,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
                 'separator' => 'before',
             ]
@@ -2248,7 +2248,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_button_normal_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Typography::TYPOGRAPHY_4,
+                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button',
                 'separator' => 'before',
             ]

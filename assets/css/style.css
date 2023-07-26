@@ -2573,15 +2573,20 @@
 
 .better-payment .better-payment-license-key-input-activate,
 .better-payment .better-payment-license-key-input-deactivate {
-  height: 60px !important;
+  height: 55px;
   padding: 10px 20px;
 }
 
 .better-payment .better-payment-license-key-button-activate,
 .better-payment .better-payment-license-key-button-deactivate {
   position: absolute !important;
-  right: 8px;
-  top: 8px;
+  right: 6px;
+  top: 6px;
+  height: unset;
+}
+.better-payment .better-payment-license-key-button-activate.button__active,
+.better-payment .better-payment-license-key-button-deactivate.button__active {
+  padding: 12px 20px;
 }
 
 .better-payment .better-payment-license-key-step-img {

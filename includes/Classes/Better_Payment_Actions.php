@@ -188,20 +188,17 @@ class Better_Payment_Actions {
 
         $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
 
-        $redirection_url_success    = ! empty( $el_settings['better_payment_form_success_page_url']['url'] )   ? esc_url( $el_settings['better_payment_form_success_page_url']['url'] )   : get_permalink( $setting_data_page_id );
-        $redirection_url_error      = ! empty( $el_settings['better_payment_form_error_page_url']['url'] )     ? esc_url( $el_settings['better_payment_form_error_page_url']['url'] )     : get_permalink( $setting_data_page_id );
-
         $request  = [
             'success_url'                => add_query_arg( [
                 'better_payment_stripe_status' => 'success',
                 'better_payment_stripe_id'     => $order_id,
                 'better_payment_widget_id'     => $widget_id
-            ], $redirection_url_success ),
+            ], get_permalink( $setting_data_page_id )  ),
             'cancel_url'                 => add_query_arg( [
                 'better_payment_error_status' => 'error',
                 'better_payment_stripe_id'    => $order_id,
                 'better_payment_widget_id'    => $widget_id
-            ], $redirection_url_error ),
+            ], get_permalink( $setting_data_page_id )  ),
             'locale'                     => 'auto',
             'payment_method_types'       => [ 'card' ],
             'client_reference_id'        => time(),

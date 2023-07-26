@@ -25,18 +25,11 @@ class Better_Payment_Handler {
      */
     public static function paypal_button( $widget_id = '' , $settings = [] ) {
         global $wp;
-        $redirection_url_success = ! empty( $settings['better_payment_form_success_page_url']['url'] ) ? esc_url( $settings['better_payment_form_success_page_url']['url'] ) : get_the_permalink();
-        $redirection_url_error = ! empty( $settings['better_payment_form_error_page_url']['url'] ) ? esc_url( $settings['better_payment_form_error_page_url']['url'] ) : get_the_permalink();
         
-        $wp_query_vars = $wp->query_vars;
-        if ( isset( $wp_query_vars['pagename'] ) ) {
-            unset( $wp_query_vars['pagename'] );
-        }
-
-        $return_url = add_query_arg( $wp_query_vars, $redirection_url_success . '?better_payment_paypal_status=success&better_payment_widget_id=' . $widget_id );
-        $cancel_url = add_query_arg( $wp_query_vars, $redirection_url_error . '?better_payment_error_status=error&better_payment_widget_id=' . $widget_id );
         $paypal_button_text = ! empty( $settings["better_payment_form_form_buttons_paypal_button_text"] ) ? $settings["better_payment_form_form_buttons_paypal_button_text"] : __('Proceed to Payment', 'better-payment');
-        
+        $return_url = add_query_arg( $wp->query_vars, get_the_permalink() . '?better_payment_paypal_status=success&better_payment_widget_id=' . $widget_id );
+        $cancel_url = add_query_arg( $wp->query_vars, get_the_permalink() . '?better_payment_error_status=error&better_payment_widget_id=' . $widget_id );
+
         ob_start();
         $error_info = [
              'business_email' => !empty($settings['better_payment_paypal_business_email'])
@@ -110,6 +103,18 @@ class Better_Payment_Handler {
         
         if ( !empty( $_REQUEST[ 'better_payment_error_status' ] ) ) {
             self::failed_message_template( $settings );
+            $redirection_url_error = ! empty( $settings['better_payment_form_error_page_url']['url'] ) ? esc_url( $settings['better_payment_form_error_page_url']['url'] ) : '';
+            
+            if( $redirection_url_error ){
+                ?>
+                <script>
+                    setTimeout(function(){
+                        window.location.replace("<?php echo esc_url( $redirection_url_error ); ?>");
+                    }, 2000);
+                </script>
+                <?php
+            }
+
             return $status;
         }
 
@@ -121,6 +126,17 @@ class Better_Payment_Handler {
 
         if ( $status ) {
             self::success_message_template( $settings, $status );
+            $redirection_url_success = ! empty( $settings['better_payment_form_success_page_url']['url'] ) ? esc_url( $settings['better_payment_form_success_page_url']['url'] ) : '';
+            
+            if( $redirection_url_success ){
+                ?>
+                <script>
+                    setTimeout(function(){
+                        window.location.replace("<?php echo esc_url( $redirection_url_success ); ?>");
+                    }, 2000);
+                </script>
+                <?php 
+            }
         }
         self::remove_arg();
 
@@ -188,10 +204,9 @@ class Better_Payment_Handler {
                 $wpdb->prepare( "SELECT id,obj_id,transaction_id,form_fields_info,referer FROM $table WHERE order_id=%s and status = 'unpaid' limit 1", sanitize_text_field( $data[ 'better_payment_stripe_id' ] ) )
             );
             
-            if ( !empty( $results->obj_id ) ) {
-
+            if ( !empty( $results->obj_id ) && !empty( $settings[ 'better_payment_stripe_secret_key' ] ) ) {
                 $header = array(
-                    'Authorization'  => 'Basic ' . base64_encode( 'sk_test_w3EkC2jHywBiypu6a3jYutgZ:' ),
+                    'Authorization'  => 'Basic ' . base64_encode( sanitize_text_field( $settings[ 'better_payment_stripe_secret_key' ] ) . ':' ),
                     'Stripe-Version' => '2019-05-16',
                 );
 
