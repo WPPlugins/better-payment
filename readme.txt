@@ -3,9 +3,9 @@ Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper
 Donate link: https://wpdeveloper.com
 Tags: better payment, elementor payment, paypal payment, stripe payment, donation, stripe donation, checkout
 Requires at least: 5.0
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 7.0
-Stable tag: 0.0.6
+Stable tag: 0.0.7
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 0.0.7 - 17/10/2023 =
+- Fixed: Settings page link missing in plugins list page
+- Few minor bug fixes & improvements
 
 = 0.0.6 - 26/07/2023 =
 - Fixed: Transaction status not getting updated

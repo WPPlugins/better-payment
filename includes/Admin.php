@@ -57,10 +57,14 @@ class Admin extends Controller{
      * @since 0.0.1
      */
     public function plugin_actions_links($links, $file) {
-        $better_payment_plugin = plugin_basename(__FILE__);
+        $better_payment_plugin = plugin_basename(BETTER_PAYMENT_FILE);
 
         if ($file == $better_payment_plugin && current_user_can('manage_options')) {
             $links[] = sprintf('<a href="%s">%s</a>', admin_url("admin.php?page=better-payment-settings"), __('Settings', 'better-payment'));
+
+            if ( ! class_exists('\Better_Payment_Pro') ) {
+                $links[] = sprintf('<a href="https://wpdeveloper.com/in/upgrade-better-payment-pro" target="_blank" style="color: #524cff; font-weight: bold;">' . __('Go Pro', 'better-payment') . '</a>');
+            }
         }
 
         return $links;
