@@ -50,7 +50,7 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
             'better_payment_payment_amount_enable',
             [
                 'label'        => __( 'Payment Amount Field', 'better-payment' ),
-                'description'        => __( 'We add an extra field type <b>Payment Amount</b> which offers you to accept payment via Paypal and Stripe. Disable it if you want to hide the field type.<br><br>Don\'t forget to add PayPal or Stripe on <strong>Actions After Submit</strong>', 'better-payment' ),
+                'description'  => __( 'We add an extra field type <b>Payment Amount</b> which offers you to accept payment via Paypal and Stripe. Disable it if you want to hide the field type.<br><br>', 'better-payment' ),
                 'type'         => Controls_Manager::SWITCHER,
                 'label_on'     => __( 'Yes', 'better-payment' ),
                 'label_off'    => __( 'No', 'better-payment' ),
@@ -58,6 +58,15 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
                 'default'      => 'no',
             ]
         );
+
+        $widget->add_control(
+			'better_payment_payment_amount_enable_notice',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw' => __( 'Don\'t forget to add PayPal or Stripe on <strong>Actions After Submit</strong>', 'better-payment' ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			]
+		);
 
         $widget->add_control(
             'better_payment_payment_amount_style',

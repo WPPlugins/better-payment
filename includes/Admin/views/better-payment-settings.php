@@ -64,13 +64,13 @@ $currency_list = [
                                 <a href="#" class="tab__link active" data-id="settings"><i class="bp-icon bp-gear-alt"></i> <?php _e('Settings', 'better-payment'); ?></a>
                             </li>
 
-                            <?php if(!class_exists('\Better_Payment_Pro')): ?>
+                            <?php if ( ! $this->pro_enabled ) : ?>
                             <li class="tab__list">
                                 <a href="#go-premium" class="tab__link" data-id="premium"><i class="bp-icon bp-crown"></i><?php _e('Go Premium', 'better-payment'); ?></a>
                             </li>
                             <?php endif; ?>
 
-                            <?php if(class_exists('\Better_Payment_Pro')): ?>
+                            <?php if ( $this->pro_enabled ) : ?>
                             <li class="tab__list">
                                 <a href="#license" class="tab__link" data-id="license"><i class="bp-icon bp-license"></i><?php _e('License', 'better-payment'); ?></a>
                             </li>
@@ -97,6 +97,7 @@ $currency_list = [
                                                     <ul class="sub__menu">
                                                         <li><a href="#" class="sidebar__link_submenu" data-id="paypal"><?php _e('PayPal', 'better-payment'); ?></a></li>
                                                         <li><a href="#" class="sidebar__link_submenu" data-id="stripe"><?php _e('Stripe', 'better-payment'); ?></a></li>
+                                                        <li><a href="#" class="sidebar__link_submenu" data-id="paystack"><?php _e('Paystack', 'better-payment'); ?></a></li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -125,6 +126,19 @@ $currency_list = [
                                                         <label class="bp-switch">
                                                             <input type="hidden" name="better_payment_settings_general_general_stripe" value="no">
                                                             <input type="checkbox" name="better_payment_settings_general_general_stripe" value="yes" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_general_stripe']) && $bp_admin_saved_settings['better_payment_settings_general_general_stripe'] == 'yes' ? ' checked' : '' ?>>
+                                                            <span class="switch__btn"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="payment__option">
+                                                    <div class="payment__option__content">
+                                                        <h4><?php _e('Paystack', 'better-payment'); ?></h4>
+                                                        <p><?php _e('Enable Paystack if you want to accept payment via Paystack.', 'better-payment'); ?></p>
+                                                    </div>
+                                                    <div class="active__status">
+                                                        <label class="bp-switch">
+                                                            <input type="hidden" name="better_payment_settings_general_general_paystack" value="no">
+                                                            <input type="checkbox" name="better_payment_settings_general_general_paystack" value="yes" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_general_paystack']) && $bp_admin_saved_settings['better_payment_settings_general_general_paystack'] == 'yes' ? ' checked' : '' ?>>
                                                             <span class="switch__btn"></span>
                                                         </label>
                                                     </div>
@@ -438,13 +452,70 @@ $currency_list = [
                                                 </div>
                                             </div>
 
+                                            <div id="paystack" class="sidebar__tab__content better-payment-settings-payment-paystack">
+                                                <div class="payment__options">
+                                                    <div class="payment__option">
+                                                        <div class="payment__option__content">
+                                                            <h4><?php _e('Live Mode', 'better-payment'); ?></h4>
+                                                            <p><?php _e('Live mode allows you to process real transactions. It just requires live Paystack keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
+                                                        </div>
+                                                        <div class="active__status">
+                                                            <label class="bp-switch">
+                                                                <input type="hidden" name="better_payment_settings_payment_paystack_live_mode" value="no">
+                                                                <input type="checkbox" name="better_payment_settings_payment_paystack_live_mode" value="yes" data-targettest="bp-paystack-test-key" data-targetlive="bp-paystack-live-key" <?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_mode']) && $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_mode'] == 'yes' ? ' checked' : '' ?>>
+                                                                <span class="switch__btn"></span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+
+                                                    <?php $better_payment_settings_payment_paystack_live = isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_mode']) && $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_mode'] == 'yes'; ?>
+
+                                                    <div class="payment__option bp-paystack-key bp-paystack-live-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-block' : 'bp-d-none' ?>">
+                                                        <div class="payment__option__content">
+                                                            <h4><?php _e('Live Public Key', 'better-payment'); ?></h4>
+                                                            <p><?php _e('Paystack live public key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                        </div>
+                                                        <div class="active__status input__wrap">
+                                                            <input type="text" class="form__control mt15" name="better_payment_settings_payment_paystack_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_public'] ) : '' ?>" type="text" placeholder="<?php //_e('Live public key', 'better-payment'); ?>">
+                                                        </div>
+                                                    </div>
+                                                    <div class="payment__option bp-paystack-key bp-paystack-live-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-block' : 'bp-d-none' ?>">
+                                                        <div class="payment__option__content">
+                                                            <h4><?php _e('Live Secret Key', 'better-payment'); ?></h4>
+                                                            <p><?php _e('Paystack live secret key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                        </div>
+                                                        <div class="active__status input__wrap">
+                                                            <input type="password" class="form__control mt15" name="better_payment_settings_payment_paystack_live_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_secret'] ) : '' ?>">
+                                                        </div>
+                                                    </div>
+                                                    <div class="payment__option bp-paystack-key bp-paystack-test-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-none' : 'bp-d-block' ?> ">
+                                                        <div class="payment__option__content">
+                                                            <h4><?php _e('Test Public Key', 'better-payment'); ?></h4>
+                                                            <p><?php _e('Paystack test public key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                        </div>
+                                                        <div class="active__status input__wrap">
+                                                            <input type="text" class="form__control mt15" name="better_payment_settings_payment_paystack_test_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_test_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_test_public'] ) : '' ?>">
+                                                        </div>
+                                                    </div>
+                                                    <div class="payment__option bp-paystack-key bp-paystack-test-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-none' : 'bp-d-block' ?> ">
+                                                        <div class="payment__option__content">
+                                                            <h4><?php _e('Test Secret Key', 'better-payment'); ?></h4>
+                                                            <p><?php _e('Paystack test secret key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                        </div>
+                                                        <div class="active__status input__wrap">
+                                                            <input type="password" class="form__control mt15" name="better_payment_settings_payment_paystack_test_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_test_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_test_secret'] ) : '' ?>">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
                             </form>
 
                             
-                            <?php if(!class_exists('\Better_Payment_Pro')): ?>
+                            <?php if ( ! $this->pro_enabled ) : ?>
                             <div class="tab__content__item background__white" id="premium">
                                 <?php 
                                 ob_start();
@@ -459,7 +530,7 @@ $currency_list = [
                             </div>
                             <?php endif; ?>
 
-                            <?php if(class_exists('\Better_Payment_Pro')): ?>
+                            <?php if ( $this->pro_enabled ) : ?>
                             <div class="tab__content__item background__white" id="license">
                                 <?php do_action('better_payment/admin/license_tab_content'); ?>
                             </div>
@@ -507,7 +578,7 @@ $currency_list = [
                             </div>
                             <h3><?php _e('Documentation', 'better-payment'); ?></h3>
                             <p><?php _e('Get started by spending some time with the documentation to get familiar with Better Payment.', 'better-payment'); ?></p>
-                            <a href="#" class="button"><?php _e('Documentation', 'better-payment'); ?></a>
+                            <a href="//wpdeveloper.com/docs-category/better-payment/" class="button" target="_blank"><?php _e('Documentation', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>
@@ -519,7 +590,7 @@ $currency_list = [
                             </div>
                             <h3><?php _e('Contribute to Better Payment', 'better-payment'); ?></h3>
                             <p><?php _e('You can contribute to make Better Payment better reporting bugs, creating issues, pull requests at ', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://github.com/WPDevelopers">Github</a>.</p>
-                            <a href="#" class="button"><?php _e('Report a Bug', 'better-payment'); ?></a>
+                            <a href="//wordpress.org/support/plugin/better-payment/" class="button" target="_blank"><?php _e('Report a Bug', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>
@@ -531,7 +602,7 @@ $currency_list = [
                             </div>
                             <h3><?php _e('Need Help?', 'better-payment'); ?></h3>
                             <p><?php _e('Stuck with something? Get help from live chat or support ticket.', 'better-payment'); ?></p>
-                            <a href="https://wpdeveloper.net/support" class="button"><?php _e('Initiate a Chat', 'better-payment'); ?></a>
+                            <a href="//wpdeveloper.com/support" class="button" target="_blank"><?php _e('Initiate a Chat', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>
@@ -544,7 +615,7 @@ $currency_list = [
                             </div>
 
                             <p><?php _e('We love to have you in Better Payment family. We are making it more awesome everyday. Take your 2 minutes to review the plugin and spread the love to encourage us to keep it going.', 'better-payment'); ?></p>
-                            <a href="#" class="button"><?php _e('Leave a Review', 'better-payment'); ?></a>
+                            <a href="//wordpress.org/support/plugin/better-payment/reviews/#new-post" class="button" target="_blank"><?php _e('Leave a Review', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>

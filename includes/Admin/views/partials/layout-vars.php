@@ -23,6 +23,7 @@ $product_permalink = '';
 $product_price = '';
 $payment_amount_field_exists = 0;
 $is_payment_amount_field_hidden = 0;
+$valid_html_tags = wp_kses_allowed_html( 'post' );
 
 if ($is_payment_type_woocommerce) {
     if( 

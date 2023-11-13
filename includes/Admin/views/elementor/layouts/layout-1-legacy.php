@@ -58,6 +58,10 @@
                         echo Better_Payment\Lite\Classes\Better_Payment_Handler::stripe_button(esc_attr($this->get_id()), $settings);
                     }
 
+                    if ($settings['better_payment_form_paystack_enable'] == 'yes') {
+                        echo Better_Payment\Lite\Classes\Better_Payment_Handler::paystack_button(esc_attr($this->get_id()), $settings);
+                    }
+
                     ?>
                 </div>
             </form>

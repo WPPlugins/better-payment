@@ -23,6 +23,9 @@ if (!defined('ABSPATH')) {
  */
 class Admin extends Controller{
 
+    // Check if pro is enabled
+    protected $pro_enabled;
+
     /**
      * Initialize the class
      * 
@@ -33,6 +36,8 @@ class Admin extends Controller{
     }
 
     public function init(){
+        $this->pro_enabled = apply_filters('better_payment/pro_enabled', false);
+
         if ( defined( 'ELEMENTOR_VERSION' ) ) {
             new Better_Payment_Settings();
         }
@@ -62,8 +67,8 @@ class Admin extends Controller{
         if ($file == $better_payment_plugin && current_user_can('manage_options')) {
             $links[] = sprintf('<a href="%s">%s</a>', admin_url("admin.php?page=better-payment-settings"), __('Settings', 'better-payment'));
 
-            if ( ! class_exists('\Better_Payment_Pro') ) {
-                $links[] = sprintf('<a href="https://wpdeveloper.com/in/upgrade-better-payment-pro" target="_blank" style="color: #524cff; font-weight: bold;">' . __('Go Pro', 'better-payment') . '</a>');
+            if ( ! $this->pro_enabled ) {
+                $links[] = sprintf('<a href="https://wpdeveloper.com/in/upgrade-better-payment-pro" target="_blank" style="color: #7561F8; font-weight: bold;">' . __('Go Pro', 'better-payment') . '</a>');
             }
         }
 

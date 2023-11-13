@@ -69,8 +69,9 @@ class Better_Payment_EL_Integration {
      */
     public function elementor_pro_form_response( $settings, $obj ) {
         wp_enqueue_style( 'better-payment-el' );
-        $response = Better_Payment_Handler::manage_response( $settings );
+        $response = Better_Payment_Handler::manage_response( $settings, $obj->get_id() );
         if ( $response ) {
+			$obj->add_render_attribute( 'form', 'style', 'display:none' );
             return false;
         }
     }

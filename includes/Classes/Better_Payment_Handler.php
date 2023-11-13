@@ -39,7 +39,7 @@ class Better_Payment_Handler {
         <input type="hidden" name="action" value="paypal_form_handle">
         <input type="hidden" name="security" value="<?php echo wp_create_nonce( 'better-payment-paypal' ); ?>">
         <input type="hidden" name="cancel_return" value="<?php echo esc_url( $cancel_url ); ?>">
-        <button data-paypal-info = <?php echo esc_attr(json_encode( $error_info) ) ; ?> class="button is-medium is-fullwidth better-payment-paypal-bt"><?php echo esc_html( $paypal_button_text ); ?></button>
+        <button data-paypal-info = <?php echo esc_attr(json_encode( $error_info) ) ; ?> class="button is-medium is-fullwidth better-payment-paypal-bt <?php echo esc_attr( self::hide_show_payment_button_class($settings, 'paypal') ); ?>"><?php echo esc_html( $paypal_button_text ); ?></button>
         
         <?php
         $paypal_button_html = ob_get_clean();
@@ -54,22 +54,77 @@ class Better_Payment_Handler {
      * @since 0.0.1
      */
     public static function stripe_button( $widget_id = '' , $settings = []) {
-        $stripe_hidden_class = 'is-hidden';
-        
-        if( !empty( $settings[ 'better_payment_form_stripe_enable' ] ) && 'yes' === $settings[ 'better_payment_form_stripe_enable' ] ){
-            $stripe_hidden_class = empty( $settings[ 'better_payment_form_paypal_enable' ] ) || ( isset( $settings[ 'better_payment_form_paypal_enable' ] ) && 'no' === $settings[ 'better_payment_form_paypal_enable' ] ) ? '' : $stripe_hidden_class;
-        }
-
         $stripe_button_text = ! empty( $settings["better_payment_form_form_buttons_stripe_button_text"] ) ? $settings["better_payment_form_form_buttons_stripe_button_text"] : __('Proceed to Payment', 'better-payment');
 
         ob_start();
         ?>
-        <button class="button is-medium is-fullwidth better-payment-stripe-bt <?php echo esc_attr($stripe_hidden_class); ?>"><?php echo esc_html( $stripe_button_text ); ?></button>
+        <button class="button is-medium is-fullwidth better-payment-stripe-bt <?php echo esc_attr( self::hide_show_payment_button_class($settings, 'stripe') ); ?>"><?php echo esc_html( $stripe_button_text ); ?></button>
         <?php
         $stripe_button_html = ob_get_clean();
         $stripe_button_html = apply_filters( 'better_payment/elementor/editor/stripe_button_html', $stripe_button_html, $widget_id, $settings );
 
         echo $stripe_button_html;
+    }
+
+    /**
+     * Paystack button
+     * 
+     * @since 0.0.1
+     */
+    public static function paystack_button( $widget_id = '' , $settings = []) {
+        $paystack_button_text = ! empty( $settings["better_payment_form_form_buttons_paystack_button_text"] ) ? $settings["better_payment_form_form_buttons_paystack_button_text"] : __('Proceed to Payment', 'better-payment');
+
+        ob_start();
+        ?>
+        <button class="button is-medium is-fullwidth better-payment-paystack-bt <?php echo esc_attr( self::hide_show_payment_button_class($settings, 'paystack') ); ?>"><?php echo esc_html( $paystack_button_text ); ?></button>
+        <?php
+        $paystack_button_html = ob_get_clean();
+        $paystack_button_html = apply_filters( 'better_payment/elementor/editor/paystack_button_html', $paystack_button_html, $widget_id, $settings );
+
+        echo $paystack_button_html;
+    }
+
+    public static function hide_show_payment_button_class( $settings, $type = 'paypal' ){
+        $button_hidden_class = 'is-hidden';
+        $types = ['paypal', 'stripe', 'paystack'];
+        
+        if( ! in_array($type, $types) ){
+            return $button_hidden_class;
+        }
+
+        $is_type_enable = ! empty( $settings[ "better_payment_form_{$type}_enable" ] ) && 'yes' === $settings[ "better_payment_form_{$type}_enable" ];
+        
+        if( ! $is_type_enable ){
+            return $button_hidden_class;
+        }
+        
+        $is_paypal_enable = ! empty( $settings[ "better_payment_form_paypal_enable" ] ) && 'yes' === $settings[ "better_payment_form_paypal_enable" ];
+        $is_stripe_enable = ! empty( $settings[ "better_payment_form_stripe_enable" ] ) && 'yes' === $settings[ "better_payment_form_stripe_enable" ];
+        $is_paystack_enable = ! empty( $settings[ "better_payment_form_paystack_enable" ] ) && 'yes' === $settings[ "better_payment_form_paystack_enable" ];
+        
+        switch( $type ){
+            case 'paypal':
+                $button_hidden_class = ''; 
+                break;
+
+            case 'stripe':
+                if( ( ! $is_paypal_enable ) ){
+                    $button_hidden_class = ''; 
+                }
+                
+                break;
+
+            case 'paystack':
+                if( ( ! $is_paypal_enable ) && ( ! $is_stripe_enable ) ){
+                    $button_hidden_class = ''; 
+                }
+                break;
+
+            default:
+                break;
+        }
+
+        return $button_hidden_class;
     }
 
     /**
@@ -122,6 +177,8 @@ class Better_Payment_Handler {
             $status = self::paypal_payment_success( $settings );
         } elseif ( !empty( $_REQUEST[ 'better_payment_stripe_status' ] ) && $_REQUEST[ 'better_payment_stripe_status' ] == 'success' ) {
             $status = self::stripe_payment_success( $settings );
+        } elseif ( !empty( $_REQUEST[ 'better_payment_paystack_status' ] ) && $_REQUEST[ 'better_payment_paystack_status' ] == 'success' ) {
+            $status = self::paystack_payment_success( $settings );
         }
 
         if ( $status ) {
@@ -263,6 +320,69 @@ class Better_Payment_Handler {
         }
         return false;
     }
+    
+    /**
+     * Paystack payment success
+     * 
+     * @since 0.0.1
+     */
+    public static function paystack_payment_success( $settings = [] ) {
+        $data = $_REQUEST;
+
+        if ( ! empty( $data[ 'better_payment_paystack_id' ] ) ) {
+            global $wpdb;
+            $table   = "{$wpdb->prefix}better_payment";
+            $results = $wpdb->get_row(
+                $wpdb->prepare( "SELECT id,obj_id,transaction_id,form_fields_info,referer FROM $table WHERE order_id=%s and status = 'unpaid' limit 1", sanitize_text_field( $data[ 'better_payment_paystack_id' ] ) )
+            );
+            
+            $header_info = array(
+                'Authorization'  => 'Bearer ' . sanitize_text_field( $settings[ 'better_payment_paystack_secret_key' ] ),
+                "Cache-Control: no-cache",
+            );
+            
+            $response = wp_safe_remote_get(
+                'https://api.paystack.co/transaction/verify/'. sanitize_text_field( $data[ 'reference' ] ),
+                array(
+                    'headers' => $header_info,
+                    'timeout' => 70,
+                )
+            );
+
+            $response = json_decode(wp_remote_retrieve_body($response));
+    
+            if ( ! empty( $response->status ) ) {
+                $updated = $wpdb->update(
+                    $table,
+                    array(
+                        'status'        => ! empty( $response->data->status ) ? sanitize_text_field( $response->data->status ) : '',
+                        'amount'        => ! empty( $response->data->amount ) ? floatval( $response->data->amount ) : 0,
+                        'obj_id'        => ! empty( $response->data->id ) ? sanitize_text_field( $response->data->id ) : '',
+                        'transaction_id' => ! empty( $response->data->reference ) ? sanitize_text_field( $response->data->reference ) : '',
+                        'customer_info' => ! empty( $response->data->customer ) ? maybe_serialize( $response->data->customer ) : '',
+                        'email'         => ! empty( $response->data->customer->email ) ? sanitize_email( $response->data->customer->email ) : '',
+                    ),
+                    array( 'ID' => $results->id )
+                );
+            }
+
+            $better_customer_email = ! empty( $response->data->customer->email ) ? maybe_serialize( $response->data->customer->email ) : '';
+            $transaction_id = ! empty( $response->data->reference ) ? sanitize_text_field( $response->data->reference ) : '';
+
+            if ( ! empty( $updated ) && $better_customer_email ) {
+                //Send email notification
+                if ( 
+                    (isset($settings[ 'better_payment_form_email_enable' ]) && $settings[ 'better_payment_form_email_enable' ] == 'yes' ) 
+                    || ( $results->referer === 'elementor-form' )
+                    ) {
+                    self::better_email_notification($transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info);                    
+                }
+
+                return $transaction_id;
+            }
+        }
+        return false;
+    }
 
     /**
      * Get currency symbols
@@ -396,11 +516,13 @@ class Better_Payment_Handler {
 
             params = new URLSearchParams(location.search);
 
-            if (params.has('better_payment_paypal_status') || params.has('better_payment_stripe_status')) {
+            if (params.has('better_payment_paypal_status') || params.has('better_payment_stripe_status') || params.has('better_payment_paystack_status')) {
                 params.delete('better_payment_paypal_status');
                 params.delete('better_payment_stripe_status');
+                params.delete('better_payment_paystack_status');
                 params.delete('better_payment_widget_id');
                 params.delete('better_payment_stripe_id');
+                params.delete('better_payment_paystack_id');
                 window.history.replaceState({}, '', `${location.pathname}?${params}`);
             }
         </script>

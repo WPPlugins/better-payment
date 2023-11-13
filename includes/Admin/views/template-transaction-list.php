@@ -120,6 +120,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                     </div>
                     <div class="table__col col__action action-buttons">
                         <a href='<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><?php echo __('View', 'better-payment'); ?></a>
+                        <button class="button button--sm delete-button" data-id="<?php echo esc_attr( $bp_transaction->id ); ?>"><?php echo __('Delete', 'better-payment'); ?></button>
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -146,7 +147,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <option value="100" <?php 100 === $transaction_filter_per_page ? esc_attr_e('selected') : '' ?> ><?php esc_html_e('100', 'better-payment'); ?></option>
                         <option value="<?php echo esc_attr($bp_admin_all_transactions_count); ?>" <?php $bp_admin_all_transactions_count === $transaction_filter_per_page ? esc_attr_e('selected') : '' ?>>All</option>
                     </select>    
-                    <?php echo wp_kses( $paginations_showing_entities_html, wp_kses_allowed_html( 'post' ) ); ?>
+                    <span><?php echo wp_kses( $paginations_showing_entities_html, wp_kses_allowed_html( 'post' ) ); ?></span>
                 </p>
             </div>
 

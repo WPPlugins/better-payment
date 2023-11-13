@@ -3,6 +3,7 @@
   \***********************************************************************************************************************************************************************************/
 .swal2-popup {
   width: 50em;
+  font-size: 0.8em;
 }
 
 .swal2-title {
@@ -102,3 +103,13 @@
 }
 
 /* Transaction Page : Ends */
+/* Transaction Details Page : Starts */
+.better-payment .transaction__info__wrap .source img {
+  max-width: 100px;
+}
+
+.better-payment .payment__info .paid_via_selected img {
+  max-width: 100px;
+}
+
+/* Transaction Details Page : Ends */

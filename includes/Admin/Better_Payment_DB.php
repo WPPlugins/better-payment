@@ -37,6 +37,7 @@ class Better_Payment_DB {
         return apply_filters('better_payment_option_default_settings', array(
             'better_payment_settings_general_general_paypal' => esc_html__('yes', 'better-payment'),
             'better_payment_settings_general_general_stripe' => esc_html__('yes', 'better-payment'),
+            'better_payment_settings_general_general_paystack' => esc_html__('', 'better-payment'),
             'better_payment_settings_general_general_email' => esc_html__('yes', 'better-payment'),
             'better_payment_settings_general_general_currency' => esc_html__('USD', 'better-payment'),
 
@@ -71,6 +72,11 @@ class Better_Payment_DB {
             'better_payment_settings_payment_stripe_live_secret' => esc_html__('', 'better-payment'),
             'better_payment_settings_payment_stripe_test_public' => esc_html__('', 'better-payment'),
             'better_payment_settings_payment_stripe_test_secret' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paystack_live_mode' => esc_html__('no', 'better-payment'),
+            'better_payment_settings_payment_paystack_live_public' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paystack_live_secret' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paystack_test_public' => esc_html__('', 'better-payment'),
+            'better_payment_settings_payment_paystack_test_secret' => esc_html__('', 'better-payment'),
         ));
     }
     /**

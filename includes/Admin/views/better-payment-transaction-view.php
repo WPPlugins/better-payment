@@ -67,7 +67,12 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                     $td_email = (isset($form_fields_info['email']) && $form_fields_info['email']) ? $form_fields_info['email'] : __('', 'better-payment');
                                 }
                                 $td_amount = $bp_admin_transaction->amount . ' ' . $bp_admin_transaction->currency;
-                                $td_source_image_url = $bp_admin_transaction->source == 'paypal' ? BETTER_PAYMENT_ASSETS . '/img/paypal.png' : BETTER_PAYMENT_ASSETS . '/img/stripe.svg';
+                                $allowed_sources = ['paypal', 'stripe', 'paystack'];
+                                $td_source_image_url = BETTER_PAYMENT_ASSETS . '/img/stripe.svg';
+
+                                if( in_array( $bp_admin_transaction->source, $allowed_sources ) ){
+                                    $td_source_image_url = $bp_admin_transaction->source == 'paypal' ? BETTER_PAYMENT_ASSETS . '/img/paypal.png' : BETTER_PAYMENT_ASSETS . "/img/{$bp_admin_transaction->source}.svg";
+                                }
                                 
                                 $td_status = $bp_admin_transaction->status ? $bp_admin_transaction->status : __('N/A', 'better-payment');
 
@@ -114,7 +119,7 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                                 <span><?php _e('Transaction ID:', 'better-payment'); ?></span> <span id="bp_copy_clipboard_input_<?php echo esc_attr($bp_txn_counter); ?>"><?php echo esc_html($bp_transaction_id); ?></span> <span id="bp_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-copy-clipboard" title="<?php _e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span>
                                             <?php endif; ?>
                                         </li>
-                                        <li><span><?php _e('Source:', 'better-payment'); ?></span> <img src="<?php echo esc_url($td_source_image_url) ?>" alt=""></li>
+                                        <li class="source"><span><?php _e('Source:', 'better-payment'); ?></span> <img src="<?php echo esc_url($td_source_image_url) ?>" alt=""></li>
                                         <li><span><?php _e('Status:', 'better-payment'); ?></span> <span style="color:#fff; padding:5px 15px; border-radius: 20px;background: <?php echo esc_attr($td_status_btn_color); ?>"> <?php echo esc_html(ucwords($td_status_btn_text_v2)); //$td_status ?> </span></li>
                                     </ul>
                                 </div>
@@ -138,12 +143,20 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                     <div class="pay__by">
                                         <?php $paid_via_paypal_selected = $bp_admin_transaction->source == 'paypal' ? 'paid_via_selected' : ''; ?>
                                         <?php $paid_via_stripe_selected = $bp_admin_transaction->source == 'stripe' ? 'paid_via_selected' : ''; ?>
+                                        <?php $paid_via_paystack_selected = $bp_admin_transaction->source == 'paystack' ? 'paid_via_selected' : ''; ?>
                                         
                                         <?php if($bp_admin_transaction->source == 'paypal'): ?>
                                         <label class="<?php echo esc_attr($paid_via_paypal_selected); ?>">
                                             <?php _e('Payment Method:', 'better-payment'); ?>
                                             <input type="radio" name="payment__getway" <?php echo $bp_admin_transaction->source == 'paypal' ? 'checked' : ''; ?> >
                                             <span><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/paypal.png'); ?>" alt=""></span>
+                                        </label>
+
+                                        <?php elseif( $bp_admin_transaction->source == 'paystack' ): ?>
+                                        <label class="<?php echo esc_attr($paid_via_paystack_selected); ?>">
+                                            <?php _e('Payment Method:', 'better-payment'); ?>
+                                            <input type="radio" name="payment__getway" <?php echo $bp_admin_transaction->source == 'paystack' ? 'checked' : ''; ?> >
+                                            <span><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/paystack.svg'); ?>" alt=""></span>
                                         </label>
 
                                         <?php else : ?>

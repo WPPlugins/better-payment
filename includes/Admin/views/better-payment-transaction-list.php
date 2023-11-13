@@ -204,6 +204,7 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                             <option value="" selected disabled> <?php _e('Source', 'better-payment'); ?> </option>
                                             <option value="paypal" <?php echo $transaction_pagination_source === 'paypal' ? 'selected' : ''; ?> > <?php _e('PayPal', 'better-payment'); ?> </option>
                                             <option value="stripe" <?php echo $transaction_pagination_source === 'stripe' ? 'selected' : ''; ?> > <?php _e('Stripe', 'better-payment'); ?> </option>
+                                            <option value="paystack" <?php echo $transaction_pagination_source === 'paystack' ? 'selected' : ''; ?> > <?php _e('Paystack', 'better-payment'); ?> </option>
                                         </select>
 
                                         <?php 
@@ -214,6 +215,7 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                             $data['dropdownItems'] = array(
                                                     'paypal' => 'PayPal',
                                                     'stripe' => 'Stripe',
+                                                    'paystack' => 'Paystack',
                                                 );
                                         ?>
                                         <?php $better_payment_helper_obj->bp_template_render(BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/partials/custom-dropdown.php", $data); ?>

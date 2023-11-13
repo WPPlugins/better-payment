@@ -19,11 +19,14 @@ if (!defined('ABSPATH')) {
  */
 class Better_Payment_Settings extends Controller
 {
+	// Check if pro is enabled
+    protected $pro_enabled;
+	
 	var $page_slug_prefix = '';
+	
 	/**
 	 * @var int|string
 	 */
-
 	protected $file_version;
 
 	/**
@@ -36,6 +39,8 @@ class Better_Payment_Settings extends Controller
 		$this->page_slug_prefix = $page_slug_prefix;
 		$this->file_version = defined('WP_DEBUG') && WP_DEBUG ? time() : BETTER_PAYMENT_VERSION;
 		
+        $this->pro_enabled = apply_filters('better_payment/pro_enabled', false);
+
 		add_action('admin_menu', [$this, 'register_menu']);
 		add_action('wp_ajax_better_payment_settings_action', [$this, 'save_settings_ajax']);
 
@@ -352,19 +357,18 @@ class Better_Payment_Settings extends Controller
 		$id = isset($_REQUEST['id']) ? intval($_REQUEST['id']) : 0;
 
 		if (Better_Payment_DB::delete_transaction($id)) {
-			$response['message'] = __("Deleted successfully", 'better-payment');
+			$response['message'] = __("Deleted Successfully!", 'better-payment');
 
 			$current_page = sanitize_text_field($_REQUEST['currentPage']);
 			$per_page = sanitize_text_field($_REQUEST['perPage']);
 			$total_entry_count = sanitize_text_field($_REQUEST['totalEntryCount']);
-			
+
 			$args = [
 				'paged' 	=> $current_page,
 				'per_page' 	=> $per_page,
 			];
 
 			$response['pagination_showing_entities_html'] = self::bp_paginate_showing_entities_html($args, intval($total_entry_count) - 1);
-			
 			wp_send_json_success($response);
 		} else {
 			$response['message'] = __("Something went wrong!", 'better-payment');

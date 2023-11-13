@@ -1,6 +1,21 @@
 /*!************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/css/common.scss ***!
   \************************************************************************************************************************************************************************************/
+.better-payment .payment-form-layout-1 .bp-three-items-enabled-wrap.field-payment_method .bp-radio-box,
+.better-payment .payment-form-layout-2 .bp-three-items-enabled-wrap.field-payment_method .bp-radio-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.better-payment .payment-form-layout-1 .bp-three-items-enabled,
+.better-payment .payment-form-layout-2 .bp-three-items-enabled {
+  display: flex;
+  align-items: center;
+}
+.better-payment .bp-three-items-enabled.pr-6 {
+  padding-right: unset !important;
+}
+
 .better-payment .bp-radio-box input[type=radio]:checked {
   border: 2px solid #006AFF;
 }
@@ -1268,6 +1283,16 @@
   box-shadow: unset;
 }
 
+/* Mobile */
+@media screen and (max-width: 768px) {
+  .better-payment .payment-form-layout-3 .payment-method-checkbox img {
+    margin-left: -35px;
+  }
+  .better-payment .payment-form-layout-1 .bp-three-items-enabled-wrap.field-payment_method .bp-radio-box,
+  .better-payment .payment-form-layout-2 .bp-three-items-enabled-wrap.field-payment_method .bp-radio-box {
+    display: unset;
+  }
+}
 /* Tablet */
 @media screen and (min-width: 769px) {
   .better-payment .columns:not(.is-desktop) {

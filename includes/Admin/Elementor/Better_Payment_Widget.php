@@ -44,8 +44,13 @@ class Better_Payment_Widget extends Widget_Base {
 
     public function get_keywords() {
         return [
-            'payment', 'better-payment' ,'paypal', 'stripe', 'sell', 'donate', 'transaction', 'online-transaction'
+            'payment', 'better-payment' ,'paypal', 'stripe', 'sell', 'donate', 'transaction', 'online-transaction', 'paystack'
         ];
+    }
+
+    public function get_custom_help_url()
+    {
+        return 'https://wpdeveloper.com/docs-category/better-payment/';
     }
 
     public function get_style_depends() { 
@@ -135,19 +140,6 @@ class Better_Payment_Widget extends Widget_Base {
         ] );
 
         $this->add_control(
-            'better_payment_form_title',
-            [
-                'label'       => __( 'Form Title', 'better-payment' ),
-                'type'        => Controls_Manager::HIDDEN,
-                'dynamic'     => [
-                    'active' => true,
-                ],
-                'label_block' => true,
-                'default'     => __( 'Form Title', 'better-payment' )
-            ]
-        );
-
-        $this->add_control(
             'better_payment_form_paypal_enable',
             [
                 'label'        => __( 'Enable PayPal', 'better-payment' ),
@@ -202,6 +194,46 @@ class Better_Payment_Widget extends Widget_Base {
                             ],
                             [
                                 'name' => 'better_payment_stripe_secret_key',
+                                'value' => '',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ] );
+
+        $this->add_control(
+            'better_payment_form_paystack_enable',
+            [
+                'label'        => __( 'Enable Paystack', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_general_general_paystack']), //yes or no
+            ]
+        );
+
+        $this->add_control( 'better_payment_form_paystack_enable_notice', [
+            'type'            => Controls_Manager::RAW_HTML,
+            'raw'             => sprintf( __( 'Whoops! It seems like you haven\'t configured <b>Paystack (Public and Secret Key) Settings</b>. Make sure to configure these settings before you publish the form.', 'better-payment' ) ),
+            'content_classes' => 'eael-warning',
+            'conditions' => [
+                'relation' => 'and',
+                'terms' => [
+                    [
+                    	'name' => 'better_payment_form_paystack_enable',
+                        'value' => 'yes',
+                    ],
+                    [
+                        'relation' => 'or',
+                        'terms' => [
+                            [
+                                'name' => 'better_payment_paystack_public_key',
+                                'value' => '',
+                            ],
+                            [
+                                'name' => 'better_payment_paystack_secret_key',
                                 'value' => '',
                             ],
                         ],
@@ -287,6 +319,20 @@ class Better_Payment_Widget extends Widget_Base {
 							'relation' => 'and',
 							'terms' => [
 								[
+									'name' => 'better_payment_form_paystack_enable',
+									'value' => 'yes',
+								],
+                                [
+                                    'name' => 'better_payment_form_payment_source',
+                                    'value' => 'manual',
+                                ],
+							],
+						],
+
+                        [
+							'relation' => 'and',
+							'terms' => [
+								[
 									'name' => 'better_payment_form_paypal_enable',
 									'value' => 'yes',
 								],
@@ -302,6 +348,20 @@ class Better_Payment_Widget extends Widget_Base {
 							'terms' => [
 								[
 									'name' => 'better_payment_form_stripe_enable',
+									'value' => 'yes',
+								],
+                                [
+                                    'name' => 'better_payment_form_currency_use_woocommerce',
+                                    'value' => '',
+                                ],
+							],
+						],
+
+                        [
+							'relation' => 'and',
+							'terms' => [
+								[
+									'name' => 'better_payment_form_paystack_enable',
 									'value' => 'yes',
 								],
                                 [
@@ -387,6 +447,7 @@ class Better_Payment_Widget extends Widget_Base {
         $this->form_element_settings();
         $this->paypal_form_setting();
         $this->stripe_form_setting();
+        $this->paystack_form_setting();
         $this->email_element_settings();
 
         $this->success_message_setting();
@@ -413,6 +474,21 @@ class Better_Payment_Widget extends Widget_Base {
                         ],
                     ]
                 ]
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_title',
+            [
+                'label'       => __( 'Form Name', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'default'     => __( 'Better Payment', 'better-payment' ),
+                'ai'     => [
+                    'active' => false,
+                ],
             ]
         );
 
@@ -861,21 +937,22 @@ class Better_Payment_Widget extends Widget_Base {
                 ]
             ]
         );
-        
-        $better_payment_is_stripe_live = $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_mode'] == 'yes' ? 1 : 0;
-        
+
         $this->add_control(
             'better_payment_stripe_public_key',
             [
-                'label'       => __( 'Public Key', 'better-payment' ),
+                'label'       => __( 'Test Public Key', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
                 'dynamic'     => [
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_stripe_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_live_public']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_test_public']),
+                'default'     => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_test_public'] ),
                 'ai' => [
                     'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_stripe_live_mode!' => 'yes',
                 ],
             ]
         );
@@ -883,16 +960,58 @@ class Better_Payment_Widget extends Widget_Base {
         $this->add_control(
             'better_payment_stripe_secret_key',
             [
-                'label'       => __( 'Secret Key', 'better-payment' ),
+                'label'       => __( 'Test Secret Key', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
                 'input_type'  => 'password',
                 'dynamic'     => [
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_stripe_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_test_secret']),
+                'default'     => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_test_secret'] ),
                 'ai' => [
                     'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_stripe_live_mode!' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_stripe_public_key_live',
+            [
+                'label'       => __( 'Live Public Key', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'default'     => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_public'] ),
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_stripe_live_mode' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_stripe_secret_key_live',
+            [
+                'label'       => __( 'Live Secret Key', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'input_type'  => 'password',
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'default'     => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_secret'] ),
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_stripe_live_mode' => 'yes',
                 ],
             ]
         );
@@ -905,7 +1024,68 @@ class Better_Payment_Widget extends Widget_Base {
                 'label_on'     => __( 'Yes', 'better-payment' ),
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
-                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_payment_paypal_live_mode']), //yes or no
+                'default'      => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_mode'] ), //yes or no
+            ]
+        );
+
+        $this->end_controls_section();
+    }
+
+    public function paystack_form_setting() {
+        $this->start_controls_section(
+            'better_payment_form_paystack_settings',
+            [
+                'label'     => esc_html__( 'Paystack Settings', 'better-payment' ),
+                'condition' => [
+                    'better_payment_form_paystack_enable' => 'yes'
+                ]
+            ]
+        );
+        
+        $better_payment_is_paystack_live = $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] == 'yes' ? 1 : 0;
+        
+        $this->add_control(
+            'better_payment_paystack_public_key',
+            [
+                'label'       => __( 'Public Key', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'default'     => $better_payment_is_paystack_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public']),
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_paystack_secret_key',
+            [
+                'label'       => __( 'Secret Key', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'input_type'  => 'password',
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'default'     => $better_payment_is_paystack_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret']),
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_paystack_live_mode',
+            [
+                'label'        => __( 'Live Mode', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode']), //yes or no
             ]
         );
 
@@ -1398,7 +1578,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title',
                 'separator' => 'after',
             ]
@@ -1454,7 +1633,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_sub_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title',
             ]
         );
@@ -1509,7 +1687,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount',
             ]
         );
@@ -1564,7 +1741,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_summary_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary',
             ]
         );
@@ -1926,7 +2102,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_input_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .better-payment .form-content-section input',
             ]
         );
@@ -2112,7 +2287,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
                 'separator' => 'before',
             ]
@@ -2248,7 +2422,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_button_normal_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'scheme'    => Global_Typography::TYPOGRAPHY_ACCENT,
                 'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button',
                 'separator' => 'before',
             ]
@@ -2325,7 +2498,7 @@ class Better_Payment_Widget extends Widget_Base {
 
         $settings = $this->get_settings_for_display();
 
-        if ( $settings[ 'better_payment_form_paypal_enable' ] != 'yes' && $settings[ 'better_payment_form_stripe_enable' ] != 'yes' ) {
+        if ( $settings[ 'better_payment_form_paypal_enable' ] != 'yes' && $settings[ 'better_payment_form_stripe_enable' ] != 'yes' && $settings[ 'better_payment_form_paystack_enable' ] != 'yes' ) {
             return false;
         }
 

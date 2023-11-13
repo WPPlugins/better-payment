@@ -21,21 +21,22 @@
                                 <div class="form-content-section-inner p-6">
                                     <div class="pt-3 pb-3">
                                         <div class="form-content-section-fields">
-                                            <div class="field-payment_method">
+                                            <?php 
+                                                $bp_paypal_button_enable = !empty( $settings[ 'better_payment_form_paypal_enable' ] ) && 'yes' === $settings[ 'better_payment_form_paypal_enable' ]; 
+                                                $bp_stripe_button_enable = !empty( $settings[ 'better_payment_form_stripe_enable' ] ) && 'yes' === $settings[ 'better_payment_form_stripe_enable' ];
+                                                $bp_paystack_button_enable = !empty( $settings[ 'better_payment_form_paystack_enable' ] ) && 'yes' === $settings[ 'better_payment_form_paystack_enable' ];
+                                                $bp_number_of_items_enable_class = $bp_paypal_button_enable && $bp_stripe_button_enable && $bp_paystack_button_enable ? 'bp-three-items-enabled' : '';
+                                            ?>
+                                            <div class="field-payment_method <?php echo esc_attr( $bp_number_of_items_enable_class . '-wrap' ); ?>">
                                                 <div class="control bp-radio-box">
-                                                    <?php 
-                                                        $bp_paypal_button_enable = !empty( $settings[ 'better_payment_form_paypal_enable' ] ) && 'yes' === $settings[ 'better_payment_form_paypal_enable' ]; 
-                                                        $bp_stripe_button_enable = !empty( $settings[ 'better_payment_form_stripe_enable' ] ) && 'yes' === $settings[ 'better_payment_form_stripe_enable' ];
-                                                    ?>
-
                                                     <?php if( true === $bp_paypal_button_enable ) : ?>
-                                                        <?php if(true == $bp_stripe_button_enable): ?>
-                                                            <label class="radio pr-6 payment-method-checkbox">
+                                                        <?php if(true == $bp_stripe_button_enable || true == $bp_paystack_button_enable): ?>
+                                                            <label class="radio pr-6 payment-method-checkbox payment-method-checkbox-paypal <?php echo esc_attr( $bp_number_of_items_enable_class ); ?>">
                                                                 <input type="radio" name="payment_method" class="layout-payment-method-paypal" checked>
                                                                 <?php esc_html_e('PayPal', 'better-payment'); ?>
                                                             </label>
                                                             <?php else: ?>
-                                                                <label class="radio pr-6 mb-5 payment-method-checkbox single-item active column has-text-centered">
+                                                                <label class="radio pr-6 mb-5 payment-method-checkbox payment-method-checkbox-paypal single-item active column has-text-centered <?php echo esc_attr( $bp_number_of_items_enable_class ); ?>">
                                                                     <input type="radio" name="payment_method" class="layout-payment-method-paypal" checked>
                                                                     <img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/paypal.png'); ?>" alt="">
                                                                 </label>
@@ -43,15 +44,29 @@
                                                     <?php endif; ?>
 
                                                     <?php if( true === $bp_stripe_button_enable ) : ?>
-                                                        <?php if( true === $bp_paypal_button_enable ) : ?>
-                                                            <label class="radio payment-method-checkbox">
-                                                                <input type="radio" name="payment_method" class="layout-payment-method-stripe" <?php echo empty( $settings[ 'better_payment_form_paypal_enable' ] ) ? 'checked' : '' ?>>
+                                                        <?php if( true === $bp_paypal_button_enable || true === $bp_paystack_button_enable ) : ?>
+                                                            <label class="radio pr-6 payment-method-checkbox payment-method-checkbox-stripe <?php echo esc_attr( $bp_number_of_items_enable_class ); ?>">
+                                                                <input type="radio" name="payment_method" class="layout-payment-method-stripe" <?php echo empty($settings['better_payment_form_paypal_enable']) ? 'checked' : '' ?>>
                                                                 <?php esc_html_e('Stripe', 'better-payment'); ?>
                                                             </label>
                                                         <?php else: ?>
-                                                            <label class="radio mb-5 payment-method-checkbox single-item <?php echo empty( $settings[ 'better_payment_form_paypal_enable' ] ) ? esc_attr('active') : '' ?> column has-text-centered">
-                                                                <input type="radio" name="payment_method" class="layout-payment-method-stripe" <?php echo empty( $settings[ 'better_payment_form_paypal_enable' ] ) ? 'checked' : '' ?>>
+                                                            <label class="radio pr-6 mb-5 payment-method-checkbox payment-method-checkbox-stripe single-item <?php echo esc_attr('active'); ?> column has-text-centered <?php echo esc_attr( $bp_number_of_items_enable_class ); ?>">
+                                                                <input type="radio" name="payment_method" class="layout-payment-method-stripe" <?php echo 'checked'; ?>>
                                                                 <img style="margin-left: -35px" src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/stripe.svg'); ?>" alt="">
+                                                            </label>
+                                                        <?php endif; ?>
+                                                    <?php endif; ?>
+
+                                                    <?php if( true === $bp_paystack_button_enable ) : ?>
+                                                        <?php if( true === $bp_paypal_button_enable || true === $bp_stripe_button_enable ) : ?>
+                                                            <label class="radio payment-method-checkbox payment-method-checkbox-paystack <?php echo esc_attr( $bp_number_of_items_enable_class ); ?>">
+                                                                <input type="radio" name="payment_method" class="layout-payment-method-paystack">
+                                                                <?php esc_html_e('Paystack', 'better-payment'); ?>
+                                                            </label>
+                                                        <?php else: ?>
+                                                            <label class="radio mb-5 payment-method-checkbox payment-method-checkbox-paystack single-item <?php echo esc_attr('active'); ?> column has-text-centered <?php echo esc_attr( $bp_number_of_items_enable_class ); ?>">
+                                                                <input type="radio" name="payment_method" class="layout-payment-method-paystack" <?php echo 'checked'; ?>>
+                                                                <img style="margin-left: -35px" src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/paystack.svg'); ?>" alt="">
                                                             </label>
                                                         <?php endif; ?>
                                                     <?php endif; ?>
@@ -149,6 +164,10 @@
                                                         if ( !empty($settings['better_payment_form_stripe_enable'] ) && 'yes' === $settings['better_payment_form_stripe_enable'] ) {
                                                             echo Better_Payment\Lite\Classes\Better_Payment_Handler::stripe_button(esc_attr($widgetObj->get_id()), $settings);
                                                         }
+
+                                                        if ( !empty($settings['better_payment_form_paystack_enable'] ) && 'yes' === $settings['better_payment_form_paystack_enable'] ) {
+                                                            echo Better_Payment\Lite\Classes\Better_Payment_Handler::paystack_button(esc_attr($widgetObj->get_id()), $settings);
+                                                        }
                                                         ?>
                                                     </div>
                                                 </div>
@@ -170,7 +189,7 @@
                                             <?php _e(sprintf("%s <a class='has-text-white %s ' href='%s'>%s</a>", $layout_form_transaction_details_product_title, $layout_dynamic_payment_hide_show, $product_permalink, $product_name), 'better-payment'); ?><br>
                                             <?php _e(sprintf("%s <span class='bp-transaction-details-amount-text'>%s</span>", $layout_form_transaction_details_amount_text, '' !== $product_price ? floatval($product_price) : ''), 'better-payment'); ?>
                                         </p>
-                                        <h4 class="is-size-2-fix pt-5 bp-dynamic-amount-section-amount-summary"><?php _e(sprintf('%s<span class="bp-transaction-details-amount-text">%s</span>%s', esc_html( $layout_form_currency_left ), '' !== $product_price ? floatval($product_price) : '', esc_html( $layout_form_currency_right ) ), 'better-payment'); ?></h4>
+                                        <h4 class="is-size-2-fix pt-5 bp-dynamic-amount-section-amount-summary"><?php _e(sprintf('%s<span class="bp-transaction-details-amount-text">%s</span>%s', wp_kses( $layout_form_currency_left, $valid_html_tags ), '' !== $product_price ? floatval($product_price) : '', wp_kses( $layout_form_currency_right, $valid_html_tags ) ), 'better-payment'); ?></h4>
                                     </div>
                                 </div>
                             </div>

@@ -26,6 +26,9 @@ class Better_Payment_Actions {
 
         add_action( 'wp_ajax_better_payment_stripe_get_token', [ $this, 'better_payment_stripe_get_token' ] );
         add_action( 'wp_ajax_nopriv_better_payment_stripe_get_token', [ $this, 'better_payment_stripe_get_token' ] );
+        
+        add_action( 'wp_ajax_better_payment_paystack_get_token', [ $this, 'better_payment_paystack_get_token' ] );
+        add_action( 'wp_ajax_nopriv_better_payment_paystack_get_token', [ $this, 'better_payment_paystack_get_token' ] );
     }
 
 
@@ -88,7 +91,7 @@ class Better_Payment_Actions {
             'return'        => esc_url_raw( $_POST[ 'return' ] ),
             'cancel_return' => esc_url_raw( $_POST[ 'cancel_return' ] ),
             'item_number'   => $order_id,
-            'item_name'     => esc_html__('Better Payment', 'better-payment'),
+            'item_name'     => ! empty( $el_settings['better_payment_form_title'] ) ? esc_html__( $el_settings['better_payment_form_title'], 'better-payment' ) : esc_html__('Better Payment', 'better-payment'),
             'amount'        => $primary_payment_amount,
             'cmd'           => $el_settings[ 'better_payment_paypal_button_type' ],
         ];
@@ -159,6 +162,11 @@ class Better_Payment_Actions {
         }
 
         $el_settings = $this->better_payment_widget_settings( $page_id, $widget_id );
+        $better_payment_keys = [
+            'public_key' => 'yes' === sanitize_text_field( $el_settings[ 'better_payment_stripe_live_mode' ] ) ? sanitize_text_field( $el_settings[ 'better_payment_stripe_public_key_live' ] ) : sanitize_text_field( $el_settings[ 'better_payment_stripe_public_key' ] ),
+            'secret_key' => 'yes' === sanitize_text_field( $el_settings[ 'better_payment_stripe_live_mode' ] ) ? sanitize_text_field( $el_settings[ 'better_payment_stripe_secret_key_live' ] ) : sanitize_text_field( $el_settings[ 'better_payment_stripe_secret_key' ] ),
+        ];
+
         if ( empty( $el_settings ) ) {
             wp_send_json_error( esc_html(__( 'Setting Data is missing', 'better-payment' )) );
         }
@@ -168,12 +176,12 @@ class Better_Payment_Actions {
             $amount = floatval($_POST[ 'fields' ][ 'primary_payment_amount_radio' ]);
         }
         
-        if ( empty( $el_settings[ 'better_payment_stripe_public_key' ] ) || empty( $el_settings[ 'better_payment_stripe_secret_key' ] ) ) {
+        if ( empty( $better_payment_keys['public_key'] ) || empty( $better_payment_keys['secret_key'] ) ) {
             wp_send_json_error( esc_html(__( 'Stripe Key missing', 'better-payment' )) );
         }
 
         $header_info = array(
-            'Authorization'  => 'Basic ' . base64_encode( sanitize_text_field( $el_settings[ 'better_payment_stripe_secret_key' ] ) . ':' ),
+            'Authorization'  => 'Basic ' . base64_encode( sanitize_text_field( $better_payment_keys['secret_key'] ) . ':' ),
             'Stripe-Version' => '2019-05-16'
         );
 
@@ -210,13 +218,13 @@ class Better_Payment_Actions {
                 [
                     'amount'   => ( $amount * 100 ),
                     'currency' => $el_settings_currency,
-                    'name'     => esc_html__('Better Payment', 'better-payment'),
+                    'name'     => ! empty( $el_settings['better_payment_form_title'] ) ? esc_html__( $el_settings['better_payment_form_title'], 'better-payment' ) : esc_html__('Better Payment', 'better-payment'),
                     'quantity' => 1
                 ]
             ],
             'payment_intent_data'        => [
                 'capture_method' => 'automatic',
-                'description'    => esc_html__('Better Payment', 'better-payment'),
+                'description'    => ! empty( $el_settings['better_payment_form_title'] ) ? esc_html__( $el_settings['better_payment_form_title'], 'better-payment' ) : esc_html__('Better Payment', 'better-payment'),
                 'metadata'       => [
                     'order_id' => $order_id
                 ]
@@ -286,7 +294,7 @@ class Better_Payment_Actions {
             wp_send_json_success(
                 [
                     'stripe_data'       => sanitize_text_field($response_ar->id),
-                    'stripe_public_key' => sanitize_text_field( $el_settings[ 'better_payment_stripe_public_key' ] )
+                    'stripe_public_key' => sanitize_text_field( $better_payment_keys['public_key'] )
                 ]
             );
         } else {
@@ -298,6 +306,150 @@ class Better_Payment_Actions {
 
             wp_send_json_error( $error_message );
         }
+    }
+
+    /**
+     * Get the paystack token
+     * 
+     * @since 0.0.1
+     */
+    public function better_payment_paystack_get_token() {
+        if ( !check_admin_referer( 'better-payment', 'security' ) ) {
+            wp_send_json_error();
+        }
+        
+        $error_message = '';
+
+        if( empty( $_POST[ 'setting_data' ]['page_id'] ) ){
+           $error_message = __( 'Page ID is missing', 'better-payment' );
+        }
+
+        if( empty( $_POST[ 'setting_data' ]['widget_id'] ) ){
+            $error_message = __( 'Widget ID is missing', 'better-payment' );
+        }
+
+        if( ! empty( $error_message ) ){
+            wp_send_json_error( esc_html( $error_message ) );
+        }
+
+        $page_id = intval( $_POST[ 'setting_data' ]['page_id'] );
+        $widget_id = sanitize_text_field( $_POST[ 'setting_data' ]['widget_id'] );
+        $el_settings = $this->better_payment_widget_settings( $page_id, $widget_id );
+        
+        if ( empty( $el_settings ) ) {
+            wp_send_json_error( esc_html(__( 'Setting Data is missing', 'better-payment' )) );
+        }
+
+        if ( empty( $el_settings[ 'better_payment_paystack_public_key' ] ) || empty( $el_settings[ 'better_payment_paystack_secret_key' ] ) ) {
+            wp_send_json_error( esc_html(__( 'Paystack Key missing', 'better-payment' )) );
+        }
+
+        $amount = isset($_POST[ 'fields' ][ 'primary_payment_amount' ]) ? floatval($_POST[ 'fields' ][ 'primary_payment_amount' ]) : 0;
+        
+        if ( empty( $_POST[ 'fields' ][ 'primary_payment_amount' ] ) && ! empty( $_POST[ 'fields' ][ 'primary_payment_amount_radio' ] ) ) {
+            $amount = floatval($_POST[ 'fields' ][ 'primary_payment_amount_radio' ]);
+        }
+
+        $header_info = array(
+            'Authorization'  => 'Bearer ' . sanitize_text_field( $el_settings[ 'better_payment_paystack_secret_key' ] ),
+            "Cache-Control: no-cache",
+        );
+
+        $order_id = 'paystack_' . uniqid();
+
+        $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
+        
+        if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
+        !empty($settings['better_payment_form_currency_woocommerce'])){
+            $el_settings_currency = $settings['better_payment_form_currency_woocommerce'];
+        }
+        
+        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+
+        $redirection_url_success    = ! empty( $el_settings['better_payment_form_success_page_url']['url'] )   ? esc_url( $el_settings['better_payment_form_success_page_url']['url'] )   : get_permalink( $page_id );
+        $redirection_url_error      = ! empty( $el_settings['better_payment_form_error_page_url']['url'] )     ? esc_url( $el_settings['better_payment_form_error_page_url']['url'] )     : get_permalink( $page_id );
+
+        $request  = [
+            'amount'   => ( $amount * 100 ),
+            'cart_id'  => $order_id,
+            'callback_url'  => add_query_arg( [
+                'better_payment_paystack_status' => 'success',
+                'better_payment_paystack_id'     => $order_id,
+                'better_payment_widget_id'     => $widget_id
+            ], $redirection_url_success ),
+        ];
+        
+        //Form fields data to send via email
+        $better_form_fields = [
+            'amount' => $el_settings_currency_symbol . $amount,
+            'referer_page_id' => $page_id,
+            'referer_widget_id' => $widget_id,
+            'source' => 'paystack'
+        ];
+
+        $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST['fields']) );
+
+        if ( !empty( $better_form_fields['primary_email'] ) ) {
+            $request[ 'email' ] = $better_form_fields['primary_email'];
+        }
+
+        if ( !empty( $better_form_fields['primary_first_name'] ) ) {
+            $request[ 'customer_name' ] = $better_form_fields['primary_first_name'];
+        }
+
+        if ( !empty( $better_form_fields['primary_last_name'] ) ) {
+            $request[ 'customer_name' ] = !empty( $request[ 'customer_name' ] ) ? $request[ 'customer_name' ] . ' ' . $better_form_fields['primary_last_name'] : $better_form_fields['primary_last_name'];
+        }
+
+        if ( !empty( $request[ 'customer_name' ] ) ) {
+            $request[ 'metadata' ][ 'customer_name' ]   = $request[ 'customer_name' ];
+            unset( $request[ 'customer_name' ] );
+        }
+
+        $response = wp_safe_remote_post(
+            'https://api.paystack.co/transaction/initialize',
+            array(
+                'method'  => 'POST',
+                'headers' => $header_info,
+                'body'    => $request,
+                'timeout' => 70,
+            )
+        );
+
+        $response_ar = json_decode( $response[ 'body' ] );
+        
+        if( empty( $response_ar->status ) || empty( $response_ar->data ) ){
+            $error_message = 'Something went wrong!';
+
+            if (isset($response_ar->error)){
+                $error_message = sanitize_text_field($response_ar->error->message);
+            }
+
+            wp_send_json_error( $error_message );
+        }
+
+        Better_Payment_Handler::payment_create(
+            [
+                'amount'         => $amount,
+                'order_id'       => $order_id,
+                'payment_date'   => date( 'Y-m-d H:i:s' ),
+                'source'         => 'paystack',
+                'transaction_id' => '',
+                'customer_info'  => maybe_serialize( $response_ar ),
+                'form_fields_info'  => maybe_serialize( $better_form_fields ),
+                'status'         => 'unpaid',
+                'currency'       => $el_settings_currency,
+                'referer'        => "widget",
+            ]
+        );
+
+        $authorization_url = ! empty( $response_ar->data->authorization_url ) ? esc_url_raw( $response_ar->data->authorization_url ) : '';
+        
+        wp_send_json_success(
+            [
+                'authorization_url' => $authorization_url,
+            ]
+        );
     }
 
     /**

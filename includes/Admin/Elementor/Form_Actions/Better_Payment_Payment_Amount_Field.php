@@ -51,10 +51,15 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 		if ( isset( $item['bp_field_max'] ) ) {
 			$form->add_render_attribute( 'input' . $item['custom_id'], 'max', esc_attr( $item['bp_field_max'] ) );
 		}
+		
+		if ( isset( $item['bp_field_default'] ) ) {
+			$form->add_render_attribute( 'input' . $item['custom_id'], 'value', esc_attr( $item['bp_field_default'] ) );
+		}
 
-		$better_payment_form_currency = $this->get_better_payment_form_currency($form);
-        $better_payment_form_currency_symbol = Better_Payment_Handler::get_currency_symbols( $better_payment_form_currency );
-            
+		$better_payment_amount_readonly 		= ! empty( $item['bp_field_default_fixed'] ) ? 'readonly' : '';
+		$better_payment_form_currency 			= $this->get_better_payment_form_currency($form);
+        $better_payment_form_currency_symbol 	= Better_Payment_Handler::get_currency_symbols( $better_payment_form_currency );
+        
 		$bp_payment_amount_input = '<input type="number" class="elementor-field elementor-size-sm elementor-field-textual bp-elementor-field-textual-amount" ' . $form->get_render_attribute_string( 'input' . $item['custom_id'] ) . '>';
 
 		$bp_payment_amount_html = "<div class='bp-input-group'>
@@ -67,7 +72,7 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 		$bp_payment_amount_html_v2 = "<div class='better-payment is-full-width'>
 										<div class='better-payment-field-advanced-layout field-primary_payment_amount elementor-repeater-item-".$this->get_attribute_id( $item )."'>
 											<div class='control has-icons-left'>
-												<input class='input is-medium required bp-custom-payment-amount bp-custom-payment-amount-el-integration' type='number' placeholder='" . esc_attr($item['bp_placeholder']) . "' name='" . esc_attr($this->get_attribute_name( $item )) . "' required='required' min='1' value='' >
+												<input class='input is-medium required bp-custom-payment-amount bp-custom-payment-amount-el-integration' type='number' placeholder='" . esc_attr($item['bp_placeholder']) . "' name='" . esc_attr($this->get_attribute_name( $item )) . "' required='required' min='" . esc_attr($item['bp_field_min']) . "' max='" . esc_attr($item['bp_field_max']) . "' value='" . esc_attr($item['bp_field_default']) . "' " . esc_attr( $better_payment_amount_readonly ) . " >
 												<span class='icon is-medium is-left'>
 													<span class='bp-currency-symbol'>" . esc_html($better_payment_form_currency_symbol) . "</span>
 												</span>
@@ -100,6 +105,8 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 				'required' => array(),
 				'min' => array(),
 				'max' => array(),
+				'value' => array(),
+				'readonly' => array(),
 			),
 			'span' => array(
 				'class'  => array(),
@@ -165,6 +172,28 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 				'name' => 'bp_field_max',
 				'label' => __( 'Max. Value', 'better-payment' ),
 				'type' => Controls_Manager::NUMBER,
+				'condition' => [
+					'field_type' => $this->get_type(),
+				],
+				'tab' => 'content',
+				'inner_tab' => 'form_fields_content_tab',
+				'tabs_wrapper' => 'form_fields_tabs',
+			],
+			'bp_field_default' => [
+				'name' => 'bp_field_default',
+				'label' => __( 'Default Value', 'better-payment' ),
+				'type' => Controls_Manager::NUMBER,
+				'condition' => [
+					'field_type' => $this->get_type(),
+				],
+				'tab' => 'content',
+				'inner_tab' => 'form_fields_content_tab',
+				'tabs_wrapper' => 'form_fields_tabs',
+			],
+			'bp_field_default_fixed' => [
+				'name' => 'bp_field_default_fixed',
+				'label' => __( 'Readonly', 'better-payment' ),
+				'type' => Controls_Manager::SWITCHER,
 				'condition' => [
 					'field_type' => $this->get_type(),
 				],

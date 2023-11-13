@@ -3,9 +3,9 @@ Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper
 Donate link: https://wpdeveloper.com
 Tags: better payment, elementor payment, paypal payment, stripe payment, donation, stripe donation, checkout
 Requires at least: 5.0
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 7.0
-Stable tag: 0.0.7
+Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -49,12 +49,12 @@ Consider checking out our other WordPress solutions & boost your WordPress websi
 
 ⏰ [SchedulePress](https://wordpress.org/plugins/wp-scheduled-posts/) – Complete solution for scheduling WordPress posts through an editorial calendar & social share.
 
-Visit [WPDeveloper](https://wpdeveloper.com/) to learn more about how to do better in WordPress with [Help Tutorial, Tips & Tricks](https://wpdeveloper.net/blog).
+Visit [WPDeveloper](https://wpdeveloper.com/) to learn more about how to do better in WordPress with [Help Tutorial, Tips & Tricks](https://wpdeveloper.com/blog).
 
 
 ## 💙 Loved Better Payment? ##
 
-- Join our [Facebook Group](https://www.facebook.com/groups/wpdeveloper.net/)
+- Join our [Facebook Group](https://www.facebook.com/groups/wpdevelopercommunity/)
 
 == Installation ==
 
@@ -91,6 +91,18 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.0 - 13/11/2023 =
+- Added: Paystack payment gateway integrated
+- Added: Transaction delete feature
+- Added: Forms Integration | Default value option
+- Added: Forms Integration | Actions after submit related info
+- Added: Dashboard settings page doc links
+- Fixed: Typography related errors
+- Fixed: Global Stripe settings are now properly fetched to local (widget) settings
+- Fixed: Forms Integration | Payment status is incomplete
+- Fixed: Forms Integration | min and max value not working
+- Few minor bug fixes & improvements
 
 = 0.0.7 - 17/10/2023 =
 - Fixed: Settings page link missing in plugins list page
