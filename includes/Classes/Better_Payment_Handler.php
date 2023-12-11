@@ -3,6 +3,7 @@
 namespace Better_Payment\Lite\Classes;
 
 use Better_Payment\Lite\Admin\Better_Payment_DB;
+use Better_Payment\Lite\Controller;
 
 /**
  * Exit if accessed directly
@@ -16,7 +17,7 @@ if (!defined('ABSPATH')) {
  * 
  * @since 0.0.1
  */
-class Better_Payment_Handler {
+class Better_Payment_Handler extends Controller{
 
     /**
      * PayPal button
@@ -37,9 +38,9 @@ class Better_Payment_Handler {
         ?>
         <input type="hidden" name="return" value="<?php echo esc_url( $return_url ); ?>">
         <input type="hidden" name="action" value="paypal_form_handle">
-        <input type="hidden" name="security" value="<?php echo wp_create_nonce( 'better-payment-paypal' ); ?>">
+        <input type="hidden" name="security" value="<?php echo esc_attr( wp_create_nonce('better-payment-paypal') ); ?>">
         <input type="hidden" name="cancel_return" value="<?php echo esc_url( $cancel_url ); ?>">
-        <button data-paypal-info = <?php echo esc_attr(json_encode( $error_info) ) ; ?> class="button is-medium is-fullwidth better-payment-paypal-bt <?php echo esc_attr( self::hide_show_payment_button_class($settings, 'paypal') ); ?>"><?php echo esc_html( $paypal_button_text ); ?></button>
+        <button data-paypal-info = <?php echo esc_attr(wp_json_encode( $error_info) ) ; ?> class="button is-medium is-fullwidth better-payment-paypal-bt <?php echo esc_attr( self::hide_show_payment_button_class($settings, 'paypal') ); ?>"><?php echo esc_html( $paypal_button_text ); ?></button>
         
         <?php
         $paypal_button_html = ob_get_clean();
@@ -63,7 +64,7 @@ class Better_Payment_Handler {
         $stripe_button_html = ob_get_clean();
         $stripe_button_html = apply_filters( 'better_payment/elementor/editor/stripe_button_html', $stripe_button_html, $widget_id, $settings );
 
-        echo $stripe_button_html;
+        echo wp_kses( $stripe_button_html,  (new Better_Payment_Handler())->bp_allowed_tags() );
     }
 
     /**
@@ -81,7 +82,7 @@ class Better_Payment_Handler {
         $paystack_button_html = ob_get_clean();
         $paystack_button_html = apply_filters( 'better_payment/elementor/editor/paystack_button_html', $paystack_button_html, $widget_id, $settings );
 
-        echo $paystack_button_html;
+        echo wp_kses( $paystack_button_html,  (new Better_Payment_Handler())->bp_allowed_tags() );
     }
 
     public static function hide_show_payment_button_class( $settings, $type = 'paypal' ){
@@ -448,16 +449,16 @@ class Better_Payment_Handler {
                     <?php if($show_icon) : ?>
                         <i class="<?php echo esc_attr($image_url); ?>"></i>
                     <?php else : ?>    
-                        <img src="<?php echo esc_url($image_url); ?>" alt="">
+                        <img src="<?php echo esc_url($image_url); ?>" alt="Success image">
                     <?php endif; ?>
                 </div>
                 <div class="report__content">
-                    <h3 class="transaction__success"><?php echo ( isset( $settings[ 'better_payment_form_success_message_heading' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_heading' ] ) : __( 'Payment Successful', 'better-payment' ); ?> </h3>
+                    <h3 class="transaction__success"><?php echo ( isset( $settings[ 'better_payment_form_success_message_heading' ] ) ) ? esc_html__( $settings['better_payment_form_success_message_heading'], 'better-payment' ) : esc_html__('Payment Successful', 'better-payment'); ?> </h3>
                     <p class="transaction__number">
-                        <?php printf( "%s : <span id='bp_copy_clipboard_input_1' class='better-payment-success-transaction-number'>%s</span>", ( isset( $settings[ 'better_payment_form_success_message_transaction' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_transaction' ] ) : __( 'Transaction Number', 'better-payment' ), $tr_id );; ?>
+                        <?php printf( "%s : <span id='bp_copy_clipboard_input_1' class='better-payment-success-transaction-number'>%s</span>", ( isset( $settings['better_payment_form_success_message_transaction'] ) ) ? esc_html__( $settings['better_payment_form_success_message_transaction'], 'better-payment' ) : esc_html__('Transaction Number', 'better-payment'), esc_html( $tr_id ) );; ?>
                         <span id="bp_copy_clipboard_1" class="bp-icon bp-copy-square bp-copy-clipboard" title="Copy" data-bp_txn_counter="1" style="color: rgb(42, 50, 86);"></span>
                     </p>
-                    <p class="payment__greeting"><?php echo ( isset( $settings[ 'better_payment_form_success_message_thanks' ] ) ) ? esc_html( $settings[ 'better_payment_form_success_message_thanks' ] ) : __( 'Thank you for your payment', 'better-payment' ); ?></p>
+                    <p class="payment__greeting"><?php echo ( isset( $settings['better_payment_form_success_message_thanks'] ) ) ? esc_html__( $settings['better_payment_form_success_message_thanks'], 'better-payment' ) : esc_html__('Thank you for your payment', 'better-payment'); ?></p>
                 </div>
             </div>
         </div>
@@ -490,11 +491,11 @@ class Better_Payment_Handler {
                     <?php if($show_icon) : ?>
                         <i class="<?php echo esc_attr($image_url); ?>"></i>
                     <?php else : ?>    
-                        <img src="<?php echo esc_url($image_url); ?>" alt="">
+                        <img src="<?php echo esc_url($image_url); ?>" alt="Error image">
                     <?php endif; ?>
                 </div>
                 <div class="report__content">
-                    <h3 class="transaction__failed"><?php echo ( isset( $settings[ 'better_payment_form_error_message_heading' ] ) ) ? esc_html( $settings[ 'better_payment_form_error_message_heading' ] ) : __( 'Payment Failed', 'better-payment' ); ?></h3>
+                    <h3 class="transaction__failed"><?php echo ( isset( $settings['better_payment_form_error_message_heading'] ) ) ? esc_html__( $settings['better_payment_form_error_message_heading'], 'better-payment' ) : esc_html__('Payment Failed', 'better-payment'); ?></h3>
                 </div>
             </div>
         </div>

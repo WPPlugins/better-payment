@@ -70,15 +70,15 @@ class Better_Payment_Setup_Wizard
                 'nonce'  => wp_create_nonce('better_payment_admin_nonce'),
                 'success_image' => BETTER_PAYMENT_ASSETS . '/img/success.gif',
                 'alerts' => [
-                    'confirm' => __('Are you sure?', 'better-payment'),
-                    'confirm_description' => __("You won't be able to revert this!", 'better-payment'),
-                    'yes' => __('Yes, delete it!', 'better-payment'),
-                    'no' => __('No, cancel!', 'better-payment'),
+                    'confirm' => esc_html__('Are you sure?', 'better-payment'),
+                    'confirm_description' => esc_html__("You won't be able to revert this!", 'better-payment'),
+                    'yes' => esc_html__('Yes, delete it!', 'better-payment'),
+                    'no' => esc_html__('No, cancel!', 'better-payment'),
                 ],
                 'messages' => [
-                    'success' => __('Changes saved successfully!', 'better-payment'),
-                    'error' => __('Opps! something went wrong!', 'better-payment'),
-                    'no_action_taken' => __('No action taken!', 'better-payment'),
+                    'success' => esc_html__('Changes saved successfully!', 'better-payment'),
+                    'error' => esc_html__('Opps! something went wrong!', 'better-payment'),
+                    'no_action_taken' => esc_html__('No action taken!', 'better-payment'),
                 ]
             ));
 
@@ -99,8 +99,8 @@ class Better_Payment_Setup_Wizard
 
         add_submenu_page(
             null,
-            __('Better Payment ', 'better-payment'),
-            __('Better Payment ', 'better-payment'),
+            esc_html__('Better Payment ', 'better-payment'),
+            esc_html__('Better Payment ', 'better-payment'),
             'manage_options',
             'better-payment-setup-wizard',
             [$this, 'render_wizard']
@@ -116,7 +116,7 @@ class Better_Payment_Setup_Wizard
     {
         $wizard_column = 'four';
     ?>
-        <ul class="better-payment-setup-wizard <?php echo $wizard_column; ?>" data-step="0">
+        <ul class="better-payment-setup-wizard <?php echo esc_attr( $wizard_column ); ?>" data-step="0">
             <li class="step">
                 <div class="icon">
                     <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 50 50" style="enable-background:new 0 0 50 50;" xml:space="preserve">
@@ -132,7 +132,7 @@ class Better_Payment_Setup_Wizard
                         </g>
                     </svg>
                 </div>
-                <div class="name"><?php _e('Getting Started', 'better-payment'); ?></div>
+                <div class="name"><?php esc_html_e('Getting Started', 'better-payment'); ?></div>
             </li>
             <li class="step">
                 <div class="icon">
@@ -144,7 +144,7 @@ c0.3,0,0.7-0.1,0.9-0.4l8.1-8.1c3.9,1,8.8,1.6,13.2,1.6c5.2,0,12.3-0.8,16.7-4.8c0.
 l-5.2-5.2l8.8-8.8C50.4,20.4,50.4,18,48.9,16.6z" />
                     </svg>
                 </div>
-                <div class="name"><?php _e('PayPal Configuration', 'better-payment'); ?></div>
+                <div class="name"><?php esc_html_e('PayPal Configuration', 'better-payment'); ?></div>
             </li>
             <li class="step">
                 <div class="icon">
@@ -156,7 +156,7 @@ c0.3,0,0.7-0.1,0.9-0.4l8.1-8.1c3.9,1,8.8,1.6,13.2,1.6c5.2,0,12.3-0.8,16.7-4.8c0.
 l-5.2-5.2l8.8-8.8C50.4,20.4,50.4,18,48.9,16.6z" />
                     </svg>
                 </div>
-                <div class="name"><?php _e('Stripe Configuration', 'better-payment'); ?></div>
+                <div class="name"><?php esc_html_e('Stripe Configuration', 'better-payment'); ?></div>
             </li>
             <li class="step">
                 <div class="icon">
@@ -166,7 +166,7 @@ c-0.9-1.1-2.2-1.7-3.6-1.8c-1.4-0.1-2.8,0.5-3.8,1.5c-1.6,1.6-1.8,4.1-0.5,5.9l13.1
 c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                     </svg>
                 </div>
-                <div class="name"><?php _e('Finalize', 'better-payment'); ?></div>
+                <div class="name"><?php esc_html_e('Finalize', 'better-payment'); ?></div>
             </li>
         </ul>
     <?php
@@ -223,8 +223,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                     <div id="general" class="sidebar__tab__content show payment__options better-payment-box">
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('PayPal', 'better-payment'); ?></h4>
-                                <p><?php _e('Enable PayPal if you want to make transaction using PayPal.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('PayPal', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Enable PayPal if you want to make transaction using PayPal.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status">
                                 <label class="bp-switch">
@@ -236,8 +236,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                         </div>
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('Stripe', 'better-payment'); ?></h4>
-                                <p><?php _e('Enable Stripe if you want to accept payment via Stripe.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('Stripe', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Enable Stripe if you want to accept payment via Stripe.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status">
                                 <label class="bp-switch">
@@ -249,8 +249,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                         </div>
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('Email Notification', 'better-payment'); ?></h4>
-                                <p><?php _e('Enable email notification for each transaction. It sends notification to the website admin and customer (who makes the payment). You can modify email settings as per your need.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('Email Notification', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Enable email notification for each transaction. It sends notification to the website admin and customer (who makes the payment). You can modify email settings as per your need.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status">
                                 <label class="bp-switch">
@@ -262,16 +262,16 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                         </div>
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('Currency', 'better-payment'); ?></h4>
-                                <p><?php _e('Select default currency for each transaction. You can also overwrite this setting from each widget control on elementor page builder.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('Currency', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Select default currency for each transaction. You can also overwrite this setting from each widget control on elementor page builder.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status">
                                 <div class="bp-select">
                                     <select name="better_payment_settings_general_general_currency">
-                                        <option value="" disabled> <?php _e('Select Currency', 'better-payment'); ?> </option>
+                                        <option value="" disabled> <?php esc_html_e('Select Currency', 'better-payment'); ?> </option>
                                         <?php foreach ($currency_list as $key => $value){
                                             $selected = isset($bp_admin_saved_settings['better_payment_settings_general_general_currency']) && $bp_admin_saved_settings['better_payment_settings_general_general_currency'] == $key?'selected':'';
-                                            printf( '<option value="%s" %s >%s</option>', $key, $selected, __( $key, 'better-payment' ) );
+                                            printf( '<option value="%s" %s >%s</option>', esc_attr( $key ), esc_attr( $selected ), esc_html__( $key, 'better-payment' ) );
                                         } ?>
                                     </select>
                                 </div>
@@ -284,8 +284,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                     <div class="payment__options ">
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('Live Mode', 'better-payment'); ?></h4>
-                                <p><?php _e('Live mode allows you to process real transactions. It just requires PayPal business email to accept real payments.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('Live Mode', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Live mode allows you to process real transactions. It just requires PayPal business email to accept real payments.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status">
                                 <label class="bp-switch">
@@ -297,11 +297,11 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                         </div>
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('Business Email', 'better-payment'); ?></h4>
-                                <p><?php _e('Your PayPal account email address to accept payment via PayPal.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('Business Email', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Your PayPal account email address to accept payment via PayPal.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status input__wrap">
-                                <input type="email" class="form__control" name="better_payment_settings_payment_paypal_email" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_email']) ? $bp_admin_saved_settings['better_payment_settings_payment_paypal_email'] : '' ?>">
+                                <input type="email" class="form__control" name="better_payment_settings_payment_paypal_email" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_email']) ? esc_html( $bp_admin_saved_settings['better_payment_settings_payment_paypal_email'] ) : '' ?>">
                             </div>
                         </div>
                     </div>
@@ -311,8 +311,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                     <div class="payment__options">
                         <div class="payment__option">
                             <div class="payment__option__content">
-                                <h4><?php _e('Live Mode', 'better-payment'); ?></h4>
-                                <p><?php _e('Live mode allows you to process real transactions. It just requires live Stripe keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
+                                <h4><?php esc_html_e('Live Mode', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Live mode allows you to process real transactions. It just requires live Stripe keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
                             </div>
                             <div class="active__status">
                                 <label class="bp-switch">
@@ -327,38 +327,38 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
 
                         <div class="payment__option bp-stripe-key bp-stripe-live-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-block' : 'bp-d-none' ?>">
                             <div class="payment__option__content">
-                                <h4><?php _e('Live Public Key', 'better-payment'); ?></h4>
-                                <p><?php _e('Stripe live public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                <h4><?php esc_html_e('Live Public Key', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Stripe live public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                             </div>
                             <div class="active__status input__wrap">
-                                <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public']) ? $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public'] : '' ?>" type="text" placeholder="<?php //_e('Live public key', 'better-payment'); ?>">
+                                <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public'] ) : '' ?>" type="text" placeholder="<?php //esc_html_e('Live public key', 'better-payment'); ?>">
                             </div>
                         </div>
                         <div class="payment__option bp-stripe-key bp-stripe-live-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-block' : 'bp-d-none' ?>">
                             <div class="payment__option__content">
-                                <h4><?php _e('Live Secret Key', 'better-payment'); ?></h4>
-                                <p><?php _e('Stripe live secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                <h4><?php esc_html_e('Live Secret Key', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Stripe live secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                             </div>
                             <div class="active__status input__wrap">
-                                <input type="password" class="form__control mt15" name="better_payment_settings_payment_stripe_live_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_secret']) ? $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_secret'] : '' ?>">
+                                <input type="password" class="form__control mt15" name="better_payment_settings_payment_stripe_live_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_secret'] ) : '' ?>">
                             </div>
                         </div>
                         <div class="payment__option bp-stripe-key bp-stripe-test-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                             <div class="payment__option__content">
-                                <h4><?php _e('Test Public Key', 'better-payment'); ?></h4>
-                                <p><?php _e('Stripe test public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                <h4><?php esc_html_e('Test Public Key', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Stripe test public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                             </div>
                             <div class="active__status input__wrap">
-                                <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_test_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_test_public']) ? $bp_admin_saved_settings['better_payment_settings_payment_stripe_test_public'] : '' ?>">
+                                <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_test_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_test_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_test_public'] ) : '' ?>">
                             </div>
                         </div>
                         <div class="payment__option bp-stripe-key bp-stripe-test-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                             <div class="payment__option__content">
-                                <h4><?php _e('Test Secret Key', 'better-payment'); ?></h4>
-                                <p><?php _e('Stripe test secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                <h4><?php esc_html_e('Test Secret Key', 'better-payment'); ?></h4>
+                                <p><?php esc_html_e('Stripe test secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                             </div>
                             <div class="active__status input__wrap">
-                                <input type="password" class="form__control mt15" name="better_payment_settings_payment_stripe_test_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_test_secret']) ? $bp_admin_saved_settings['better_payment_settings_payment_stripe_test_secret'] : '' ?>">
+                                <input type="password" class="form__control mt15" name="better_payment_settings_payment_stripe_test_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_test_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_test_secret'] ) : '' ?>">
                             </div>
                         </div>
                     </div>
@@ -370,17 +370,17 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
                             <div class="bp-row">
                                 <div class="bp-col">
                                     <div class="logo">
-                                        <a href="javascript:void(0)"><img src="<?php echo BETTER_PAYMENT_ASSETS . '/img/logo.svg'; ?>" alt=""></a>
+                                        <a href="javascript:void(0)"><img src="<?php echo esc_url( BETTER_PAYMENT_ASSETS . '/img/logo.svg' ); ?>" alt="Better Payment logo"></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </header>
-                    <h2 class="text-center"><?php _e('Great Job! Your Configuration is Complete ', 'better-payment'); ?>🎉</h2>
+                    <h2 class="text-center"><?php esc_html_e('Great Job! Your Configuration is Complete ', 'better-payment'); ?>🎉</h2>
                     <p> <input class="better_payment_settings_opt_in" type="checkbox" name="better_payment_settings_opt_in" value="yes" <?php echo isset($bp_admin_saved_settings['better_payment_settings_opt_in']) && $bp_admin_saved_settings['better_payment_settings_opt_in'] == 'yes' ? ' checked' : '' ?>>
-                        <label for="better_payment_settings_opt_in"><?php _e('Share non-sensitive diagnostic data and plugin usage information.', 'better-payment'); ?></label>
+                        <label for="better_payment_settings_opt_in"><?php esc_html_e('Share non-sensitive diagnostic data and plugin usage information.', 'better-payment'); ?></label>
                     </p>
-                    <p><?php _e('What do we collect? We collect non-sensitive diagnostic data and plugin usage information. Your site URL, WordPress & PHP version, plugins & themes and email address to send you the discount coupon. This data lets us make sure this plugin always stays compatible with the most popular plugins and themes. No spam, we promise.', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('What do we collect? We collect non-sensitive diagnostic data and plugin usage information. Your site URL, WordPress & PHP version, plugins & themes and email address to send you the discount coupon. This data lets us make sure this plugin always stays compatible with the most popular plugins and themes. No spam, we promise.', 'better-payment'); ?></p>
                 </div>
             </form>
         </div>
@@ -396,9 +396,9 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
     {
     ?>
         <div class="better-payment better-payment-setup-footer">
-            <button id="better-payment-prev" class="button button__active better-payment-admin-settings-button"><?php _e('< Previous', 'better-payment') ?></button>
-            <button id="better-payment-next" class="button button__active better-payment-admin-settings-button"><?php _e('Next >', 'better-payment') ?></button>
-            <button id="better-payment-save" style="display: none" class="button button__active better-payment-admin-settings-button better-payment-setup-wizard-save"><?php _e('Finish', 'better-payment') ?></button>
+            <button id="better-payment-prev" class="button button__active better-payment-admin-settings-button"><?php esc_html_e('< Previous', 'better-payment') ?></button>
+            <button id="better-payment-next" class="button button__active better-payment-admin-settings-button"><?php esc_html_e('Next >', 'better-payment') ?></button>
+            <button id="better-payment-save" style="display: none" class="button button__active better-payment-admin-settings-button better-payment-setup-wizard-save"><?php esc_html_e('Finish', 'better-payment') ?></button>
         </div>
     <?php
     }
@@ -512,7 +512,7 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
     {
     ?>
         <script>
-            document.title = "<?php _e('Quick Setup Wizard - Better Payment', 'better-payment'); ?>"
+            document.title = "<?php esc_html_e('Quick Setup Wizard - Better Payment', 'better-payment'); ?>"
         </script>
     <?php
     }

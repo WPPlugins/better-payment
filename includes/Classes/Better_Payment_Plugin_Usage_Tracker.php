@@ -2,6 +2,8 @@
 
 namespace Better_Payment\Lite\Classes;
 
+use Better_Payment\Lite\Traits\Helper;
+
 /**
  * Exit if accessed directly
  */
@@ -20,6 +22,8 @@ if (!defined('ABSPATH')) {
  */
 class Better_Payment_Plugin_Usage_Tracker
 {
+    use Helper;
+    
     /**
      * WP Insights Version
      */
@@ -674,9 +678,9 @@ class Better_Payment_Plugin_Usage_Tracker
     public function set_notice_options($options = [])
     {
         $default_options = [
-            'consent_button_text' => __('What we collect.', 'disable-comments'),
-            'yes'                 => __('Sure, I\'d like to help', 'disable-comments'),
-            'no'                  => __('No Thanks.', 'disable-comments'),
+            'consent_button_text' => esc_html__('What we collect.', 'disable-comments'),
+            'yes'                 => esc_html__('Sure, I\'d like to help', 'disable-comments'),
+            'no'                  => esc_html__('No Thanks.', 'disable-comments'),
         ];
         $options = wp_parse_args($options, $default_options);
         $this->notice_options = $options;
@@ -774,20 +778,20 @@ class Better_Payment_Plugin_Usage_Tracker
     public function deactivation_reasons()
     {
         $form = array();
-        $form['heading'] = __('Sorry to see you go', 'disable-comments');
-        $form['body'] = __('Before you deactivate the plugin, would you quickly give us your reason for doing so?', 'disable-comments');
+        $form['heading'] = esc_html__('Sorry to see you go', 'disable-comments');
+        $form['body'] = esc_html__('Before you deactivate the plugin, would you quickly give us your reason for doing so?', 'disable-comments');
 
         $form['options'] = array(
-            __('I no longer need the plugin', 'disable-comments'),
+            esc_html__('I no longer need the plugin', 'disable-comments'),
             [
-                'label' => __('I found a better plugin', 'disable-comments'),
-                'extra_field' => __('Please share which plugin', 'disable-comments')
+                'label' => esc_html__('I found a better plugin', 'disable-comments'),
+                'extra_field' => esc_html__('Please share which plugin', 'disable-comments')
             ],
-            __("I couldn't get the plugin to work", 'disable-comments'),
-            __('It\'s a temporary deactivation', 'disable-comments'),
+            esc_html__("I couldn't get the plugin to work", 'disable-comments'),
+            esc_html__('It\'s a temporary deactivation', 'disable-comments'),
             [
-                'label' => __('Other', 'disable-comments'),
-                'extra_field' => __('Please share the reason', 'disable-comments'),
+                'label' => esc_html__('Other', 'disable-comments'),
+                'extra_field' => esc_html__('Please share the reason', 'disable-comments'),
                 'type' => 'textarea'
             ]
         );
@@ -802,7 +806,7 @@ class Better_Payment_Plugin_Usage_Tracker
     public function deactivate_reasons_form()
     {
         $form = $this->deactivation_reasons();
-        $class_plugin_name = esc_attr($this->plugin_name);
+        $class_plugin_name = esc_attr( $this->plugin_name );
         $html = '<div class="wpinsights-goodbye-form-head"><strong>' . esc_html($form['heading']) . '</strong></div>';
         $html .= '<div class="wpinsights-goodbye-form-body"><p class="wpinsights-goodbye-form-caption">' . esc_html($form['body']) . '</p>';
         if (is_array($form['options'])) {
@@ -810,9 +814,9 @@ class Better_Payment_Plugin_Usage_Tracker
             foreach ($form['options'] as $option) {
                 if (is_array($option)) {
                     $id = strtolower(str_replace(" ", "_", esc_attr($option['label'])));
-                    $id = $id . '_' . $class_plugin_name;
+                    $id = $id . '_' . esc_attr( $class_plugin_name );
                     $html .= '<li class="has-goodbye-extra">';
-                    $html .= '<input type="radio" name="wpinsights-' . $class_plugin_name . '-goodbye-options" id="' . $id . '" value="' . esc_attr($option['label']) . '">';
+                    $html .= '<input type="radio" name="wpinsights-' . esc_attr( $class_plugin_name ) . '-goodbye-options" id="' . $id . '" value="' . esc_attr($option['label']) . '">';
                     $html .= '<div><label for="' . $id . '">' . esc_attr($option['label']) . '</label>';
                     if (isset($option['extra_field']) && !isset($option['type'])) {
                         $html .= '<input type="text" style="display: none" name="' . $id . '" id="' . str_replace(" ", "", esc_attr($option['extra_field'])) . '" placeholder="' . esc_attr($option['extra_field']) . '">';
@@ -823,30 +827,30 @@ class Better_Payment_Plugin_Usage_Tracker
                     $html .= '</div></li>';
                 } else {
                     $id = strtolower(str_replace(" ", "_", esc_attr($option)));
-                    $id = $id . '_' . $class_plugin_name;
-                    $html .= '<li><input type="radio" name="wpinsights-' . $class_plugin_name . '-goodbye-options" id="' . $id . '" value="' . esc_attr($option) . '"> <label for="' . $id . '">' . esc_attr($option) . '</label></li>';
+                    $id = $id . '_' . esc_attr( $class_plugin_name );
+                    $html .= '<li><input type="radio" name="wpinsights-' . esc_attr( $class_plugin_name ) . '-goodbye-options" id="' . $id . '" value="' . esc_attr($option) . '"> <label for="' . $id . '">' . esc_attr($option) . '</label></li>';
                 }
             }
-            $html .= '</ul></div><!-- .wpinsights-' . $class_plugin_name . '-goodbye-options -->';
+            $html .= '</ul></div><!-- .wpinsights-' . esc_attr( $class_plugin_name ) . '-goodbye-options -->';
         }
         $html .= '</div><!-- .wpinsights-goodbye-form-body -->';
-        $html .= '<p class="deactivating-spinner"><span class="spinner"></span> ' . __('Submitting form', 'disable-comments') . '</p>';
+        $html .= '<p class="deactivating-spinner"><span class="spinner"></span> ' . esc_html__('Submitting form', 'disable-comments') . '</p>';
 
-        $wrapper_class = '.wpinsights-goodbye-form-wrapper-' . $class_plugin_name;
+        $wrapper_class = '.wpinsights-goodbye-form-wrapper-' . esc_attr( $class_plugin_name );
 
         $styles = '';
         $styles .= '<style type="text/css">';
-        $styles .= '.wpinsights-form-active-' . $class_plugin_name . ' .wpinsights-goodbye-form-bg {';
+        $styles .= '.wpinsights-form-active-' . esc_attr( $class_plugin_name ) . ' .wpinsights-goodbye-form-bg {';
         $styles .= 'background: rgba( 0, 0, 0, .8 );position: fixed;top: 0;left: 0;width: 100%;height: 100%;z-index: 9;';
         $styles .= '}';
         $styles .= $wrapper_class . '{';
         $styles .= 'position: relative; display: none;';
         $styles .= '}';
-        $styles .= '.wpinsights-form-active-' . $class_plugin_name . ' ' . $wrapper_class . '{';
+        $styles .= '.wpinsights-form-active-' . esc_attr( $class_plugin_name ) . ' ' . $wrapper_class . '{';
         $styles .= 'display: flex !important; position: fixed;top: 0;left: 0;width: 100%;height: 100%; justify-content: center; align-items: center;';
         $styles .= '}';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form { display: none; }';
-        $styles .= '.wpinsights-form-active-' . $class_plugin_name . ' .wpinsights-goodbye-form {';
+        $styles .= '.wpinsights-form-active-' . esc_attr( $class_plugin_name ) . ' .wpinsights-goodbye-form {';
         $styles .= 'position: relative !important; width: 550px; max-width: 80%; background: #fff; box-shadow: 2px 8px 23px 3px rgba(0,0,0,.2); border-radius: 3px; white-space: normal; overflow: hidden; display: block; z-index: 999999;';
         $styles .= '}';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-head {';
@@ -883,20 +887,20 @@ class Better_Payment_Plugin_Usage_Tracker
 ?>
         <script type="text/javascript">
             jQuery(document).ready(function($) {
-                $("#wpinsights-goodbye-link-<?php echo $class_plugin_name; ?>").on("click", function() {
+                $("#wpinsights-goodbye-link-<?php echo esc_attr( $class_plugin_name ); ?>").on("click", function() {
                     // We'll send the user to this deactivation link when they've completed or dismissed the form
-                    var url = document.getElementById("wpinsights-goodbye-link-<?php echo $class_plugin_name; ?>");
-                    $('body').toggleClass('wpinsights-form-active-<?php echo $class_plugin_name; ?>');
-                    $(".wpinsights-goodbye-form-wrapper-<?php echo $class_plugin_name; ?> #wpinsights-goodbye-form").fadeIn();
-                    $(".wpinsights-goodbye-form-wrapper-<?php echo $class_plugin_name; ?> #wpinsights-goodbye-form").html('<?php echo $html; ?>' + '<div class="wpinsights-goodbye-form-footer"><div class="wpinsights-goodbye-form-buttons"><a id="wpinsights-submit-form-<?php echo $class_plugin_name; ?>" class="wpinsights-submit-btn" href="#"><?php _e('Submit and Deactivate', 'disable-comments'); ?></a>&nbsp;<a class="wpsp-put-deactivate-btn" href="' + url + '"><?php _e('Just Deactivate', 'disable-comments'); ?></a></div></div>');
-                    $('#wpinsights-submit-form-<?php echo $class_plugin_name; ?>').on('click', function(e) {
+                    var url = document.getElementById("wpinsights-goodbye-link-<?php echo esc_attr( $class_plugin_name ); ?>");
+                    $('body').toggleClass('wpinsights-form-active-<?php echo esc_attr( $class_plugin_name ); ?>');
+                    $(".wpinsights-goodbye-form-wrapper-<?php echo esc_attr( $class_plugin_name ); ?> #wpinsights-goodbye-form").fadeIn();
+                    $(".wpinsights-goodbye-form-wrapper-<?php echo esc_attr( $class_plugin_name ); ?> #wpinsights-goodbye-form").html('<?php echo $html; ?>' + '<div class="wpinsights-goodbye-form-footer"><div class="wpinsights-goodbye-form-buttons"><a id="wpinsights-submit-form-<?php echo esc_attr( $class_plugin_name ); ?>" class="wpinsights-submit-btn" href="#"><?php esc_html_e('Submit and Deactivate', 'disable-comments'); ?></a>&nbsp;<a class="wpsp-put-deactivate-btn" href="' + url + '"><?php esc_html_e('Just Deactivate', 'disable-comments'); ?></a></div></div>');
+                    $('#wpinsights-submit-form-<?php echo esc_attr( $class_plugin_name ); ?>').on('click', function(e) {
                         // As soon as we click, the body of the form should disappear
-                        $("#wpinsights-goodbye-form-<?php echo $class_plugin_name; ?> .wpinsights-goodbye-form-body").fadeOut();
-                        $("#wpinsights-goodbye-form-<?php echo $class_plugin_name; ?> .wpinsights-goodbye-form-footer").fadeOut();
+                        $("#wpinsights-goodbye-form-<?php echo esc_attr( $class_plugin_name ); ?> .wpinsights-goodbye-form-body").fadeOut();
+                        $("#wpinsights-goodbye-form-<?php echo esc_attr( $class_plugin_name ); ?> .wpinsights-goodbye-form-footer").fadeOut();
                         // Fade in spinner
-                        $("#wpinsights-goodbye-form-<?php echo $class_plugin_name; ?> .deactivating-spinner").fadeIn();
+                        $("#wpinsights-goodbye-form-<?php echo esc_attr( $class_plugin_name ); ?> .deactivating-spinner").fadeIn();
                         e.preventDefault();
-                        var checkedInput = $("input[name='wpinsights-<?php echo $class_plugin_name; ?>-goodbye-options']:checked"),
+                        var checkedInput = $("input[name='wpinsights-<?php echo esc_attr( $class_plugin_name ); ?>-goodbye-options']:checked"),
                             checkedInputVal, details;
                         if (checkedInput.length > 0) {
                             checkedInputVal = checkedInput.val();
@@ -911,10 +915,10 @@ class Better_Payment_Plugin_Usage_Tracker
                         }
 
                         var data = {
-                            'action': 'deactivation_form_<?php echo $class_plugin_name; ?>',
+                            'action': 'deactivation_form_<?php echo esc_attr( $class_plugin_name ); ?>',
                             'values': checkedInputVal,
                             'details': details,
-                            'security': "<?php echo wp_create_nonce('wpins_deactivation_nonce'); ?>",
+                            'security': "<?php echo esc_attr( wp_create_nonce('wpins_deactivation_nonce') ); ?>",
                             'dataType': "json"
                         }
 
@@ -935,7 +939,7 @@ class Better_Payment_Plugin_Usage_Tracker
                     // If we click outside the form, the form will close
                     $('.wpinsights-goodbye-form-bg').on('click', function() {
                         $("#wpinsights-goodbye-form").fadeOut();
-                        $('body').removeClass('wpinsights-form-active-<?php echo $class_plugin_name; ?>');
+                        $('body').removeClass('wpinsights-form-active-<?php echo esc_attr( $class_plugin_name ); ?>');
                     });
                 });
             });

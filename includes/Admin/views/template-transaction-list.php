@@ -29,28 +29,28 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
         <div class="transaction__table mb30">
             <div class="table__row row__head">
                 <div class="table__col col__head col__name">
-                    <p><?php _e('Name', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Name', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__email">
-                    <p><?php _e('Email Address', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Email Address', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__amount">
-                    <p><?php _e('Amount', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Amount', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__trans">
-                    <p><?php _e('Transaction ID', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Transaction ID', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__source">
-                    <p><?php _e('Source', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Source', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__status">
-                    <p><?php _e('Status', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Status', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__amount">
-                    <p><?php _e('Date', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Date', 'better-payment'); ?></p>
                 </div>
                 <div class="table__col col__head col__action">
-                    <p><?php _e('Action', 'better-payment'); ?></p>
+                    <p><?php esc_html_e('Action', 'better-payment'); ?></p>
                 </div>
             </div>
 
@@ -96,7 +96,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <?php $bp_transaction_id = sanitize_text_field($bp_transaction->transaction_id);  ?>
                         
                         <?php if( !empty($bp_transaction_id) ) : ?>
-                            <p> <span id="bp_copy_clipboard_input_<?php echo esc_html($bp_txn_counter); ?>"><?php echo esc_html($bp_transaction_id); ?></span> <span id="bp_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-copy-clipboard" title="<?php _e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span> </p>
+                            <p> <span id="bp_copy_clipboard_input_<?php echo esc_html($bp_txn_counter); ?>"><?php echo esc_html($bp_transaction_id); ?></span> <span id="bp_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-copy-clipboard" title="<?php esc_html_e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span> </p>
                         <?php endif; ?>
                     </div>
                     <div class="table__col col__source">
@@ -109,7 +109,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         $bp_transaction_status_color = $bp_helper_obj->get_color_by_transaction_status($bp_transaction_status_for_color, 'v2');
                         $td_status_btn_text_v2 = $bp_helper_obj->get_type_by_transaction_status($bp_transaction_status_for_color, 'v2');
 
-                        $bp_transaction_status = $bp_transaction->status ? sanitize_text_field($bp_transaction->status) : __('N/A', 'better-payment');
+                        $bp_transaction_status = $bp_transaction->status ? sanitize_text_field($bp_transaction->status) : esc_html__('N/A', 'better-payment');
                         ?>
                         <p class="" data-id="<?php echo esc_attr($bp_transaction->id) ?>"> <span style="color:#fff; padding:7px 15px; border-radius: 20px;background: <?php echo esc_attr($bp_transaction_status_color); ?>"><?php echo esc_html(ucfirst($td_status_btn_text_v2)); //$bp_transaction_status ?></span> </p>
                     </div>
@@ -119,8 +119,8 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <p> <?php echo esc_html($bp_payment_date); ?> </p>
                     </div>
                     <div class="table__col col__action action-buttons">
-                        <a href='<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><?php echo __('View', 'better-payment'); ?></a>
-                        <button class="button button--sm delete-button" data-id="<?php echo esc_attr( $bp_transaction->id ); ?>"><?php echo __('Delete', 'better-payment'); ?></button>
+                        <a href='<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><?php echo esc_html__('View', 'better-payment'); ?></a>
+                        <button class="button button--sm delete-button" data-id="<?php echo esc_attr( $bp_transaction->id ); ?>"><?php echo esc_html__('Delete', 'better-payment'); ?></button>
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -128,7 +128,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
             <?php if (count($bp_admin_all_transactions) == 0) : ?>
                 <div class="table__row">
                     <div class="table__col col__name">
-                        <p class="text-center"> <?php echo __('No records found!', 'better-payment'); ?> </p>
+                        <p class="text-center"> <?php echo esc_html__('No records found!', 'better-payment'); ?> </p>
                     </div>
                 </div>
             <?php endif; ?>

@@ -1292,6 +1292,16 @@
   .better-payment .payment-form-layout-2 .bp-three-items-enabled-wrap.field-payment_method .bp-radio-box {
     display: unset;
   }
+  .better-payment .payment-form-layout .button,
+  .better-payment .form-content-section input,
+  .better-payment .is-medium.input,
+  .better-payment .is-medium.textarea,
+  .better-payment .control.has-icons-left .input.is-medium ~ .icon,
+  .better-payment .control.has-icons-left .select.is-medium ~ .icon,
+  .better-payment .control.has-icons-right .input.is-medium ~ .icon,
+  .better-payment .control.has-icons-right .select.is-medium ~ .icon {
+    font-size: 16px;
+  }
 }
 /* Tablet */
 @media screen and (min-width: 769px) {

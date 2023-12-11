@@ -6,6 +6,7 @@ use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Payment_Amou
 use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Payment_Amount_Integration;
 use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Paypal_Integration;
 use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Stripe_Integration;
+use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Paystack_Integration;
 use Better_Payment\Lite\Classes\Better_Payment_Handler;
 
 /**
@@ -59,6 +60,7 @@ class Better_Payment_EL_Integration {
         \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'better-payment', new Better_Payment_Payment_Amount_Integration() ); 
         \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'PayPal', new Better_Payment_Paypal_Integration() );
         \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Stripe', new Better_Payment_Stripe_Integration() );
+        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Paystack', new Better_Payment_Paystack_Integration() );
         \ElementorPro\Modules\Forms\Module::instance()->add_form_field_type( 'payment_amount', new Better_Payment_Payment_Amount_Field() );
     }
 

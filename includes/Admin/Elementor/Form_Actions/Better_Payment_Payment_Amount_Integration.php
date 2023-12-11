@@ -6,7 +6,10 @@ use Better_Payment\Lite\Admin\Better_Payment_DB;
 use Elementor\Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
+use Elementor\Repeater;
 use ElementorPro\Modules\Forms\Classes\Action_Base;
 use ElementorPro\Modules\Forms\Classes\Ajax_Handler;
 use ElementorPro\Modules\Forms\Classes\Form_Record;
@@ -45,6 +48,28 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
                 ],
             ]
         );
+
+        $widget->add_control(
+			'better_payment_payment_amount_enable_notice',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw' => __( 'Don\'t forget to add PayPal or Stripe on <strong>Actions After Submit</strong>', 'better-payment' ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+                'conditions' => [
+                    'relation' => 'or',
+                    'terms' => [
+                        [
+                            'name' => 'better_payment_payment_amount_enable',
+                            'value' => 'yes',
+                        ],
+                        [
+                            'name' => 'better_payment_show_amount_list_enable',
+                            'value' => 'yes',
+                        ],
+                    ],
+                ],
+			]
+		);
         
         $widget->add_control(
             'better_payment_payment_amount_enable',
@@ -59,14 +84,74 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
             ]
         );
 
+        $repeater = new Repeater();
+
+
+        $repeater->add_control(
+            'better_payment_amount_val',
+            [
+                'label' => esc_html__( 'Payment Amount', 'better-payment' ),
+                'type'  => Controls_Manager::NUMBER,
+                'min'   => 1,
+            ]
+        );
+
         $widget->add_control(
-			'better_payment_payment_amount_enable_notice',
+            'better_payment_show_amount_list_enable',
+            [
+                'label'        => __( 'Show Amount List', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'no',
+                'condition'   => [
+                    'better_payment_payment_amount_enable' => 'yes',
+                ],
+                'separator' => 'before',
+            ]
+        );
+
+        $widget->add_control(
+			'better_payment_show_amount_list_notice',
 			[
 				'type' => Controls_Manager::RAW_HTML,
-				'raw' => __( 'Don\'t forget to add PayPal or Stripe on <strong>Actions After Submit</strong>', 'better-payment' ),
+				'raw' => __( 'Form Fields => Payment Amount => <b>Field Type</b> helps to show Amount List with or without Input field.', 'better-payment' ),
 				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+                'condition'   => [
+                    'better_payment_payment_amount_enable'      => 'yes',
+                    'better_payment_show_amount_list_enable'    => 'yes',
+                ],
 			]
 		);
+
+        $widget->add_control(
+            'better_payment_show_amount_list_items',
+            [
+                'label'       => esc_html__( 'Amount List', 'better-payment' ),
+                'type'        => Controls_Manager::REPEATER,
+                'default'     => [
+                    [
+                        'better_payment_amount_val' => 5
+                    ],
+                    [
+                        'better_payment_amount_val' => 10
+                    ],
+                    [
+                        'better_payment_amount_val' => 15
+                    ],
+                    [
+                        'better_payment_amount_val' => 20
+                    ],
+                ],
+                'fields'      => $repeater->get_controls(),
+                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
+                'condition'   => [
+                    'better_payment_payment_amount_enable' => 'yes',
+                    'better_payment_show_amount_list_enable' => 'yes',
+                ],
+            ]
+        );
 
         $widget->add_control(
             'better_payment_payment_amount_style',
@@ -80,6 +165,7 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
                 'condition' => [
                     'better_payment_payment_amount_enable' => 'yes',
                 ],
+                'separator' => 'before',
             ]
         );
 
@@ -123,7 +209,6 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
 				'selectors' => [
 					'{{WRAPPER}} .elementor-field-group .elementor-field.bp-elementor-field-textual-amount' => 'background-color: {{VALUE}};',
 				],
-				'separator' => 'before',
                 'condition' => [
                     'better_payment_payment_amount_style' => 'yes',
                 ],
@@ -138,7 +223,6 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
 				'selectors' => [
 					'{{WRAPPER}} .elementor-field-group.elementor-field-type-payment_amount .bp-input-group' => 'border-color: {{VALUE}};border-style:solid;',
 				],
-				'separator' => 'before',
                 'condition' => [
                     'better_payment_payment_amount_style' => 'yes',
                 ],
@@ -175,7 +259,236 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
                 ],
 			]
 		);
-        
+
+        $widget->add_control(
+            'better_payment_amount_list_style',
+            [
+                'label'        => __( 'Amount List Style', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'no',
+                'condition' => [
+                    'better_payment_payment_amount_enable' => 'yes',
+                    'better_payment_show_amount_list_enable' => 'yes',
+                ],
+                'separator' => 'before',
+            ]
+        );
+
+        $widget->add_responsive_control(
+            'better_payment_form_fields_amount_width',
+            [
+                'label'      => __( 'Input Width', 'better-payment' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 1200,
+                        'step' => 1,
+                    ],
+                ],
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'width: {{SIZE}}{{UNIT}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_responsive_control(
+            'better_payment_form_fields_amount_height',
+            [
+                'label'      => __( 'Input Height', 'better-payment' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 1200,
+                        'step' => 1,
+                    ],
+                ],
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'height: {{SIZE}}{{UNIT}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_responsive_control(
+            'better_payment_form_fields_amount_spacing',
+            [
+                'label'      => __( 'Spacing', 'better-payment' ),
+                'type'       => Controls_Manager::SLIDER,
+                'default'    => [
+                    'size' => '0',
+                    'unit' => 'px',
+                ],
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->start_controls_tabs( 'better_payment_form_amount_tabs_button_style' );
+
+        $widget->start_controls_tab(
+            'better_payment_form_fields_amount_normal',
+            [
+                'label' => __( 'Normal', 'better-payment' ),
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_control(
+            'better_payment_form_fields_amount_normal_bg',
+            [
+                'label'     => __( 'Background Color', 'better-payment' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '',
+                'selectors' => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'background-color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_control(
+            'better_payment_form_fields_amount_normal_text_color',
+            [
+                'label'     => __( 'Text Color', 'better-payment' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '',
+                'selectors' => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->end_controls_tab();
+
+        $widget->start_controls_tab(
+            'better_payment_form_fields_amount_selected',
+            [
+                'label' => __( 'Selected', 'better-payment' ),
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_control(
+            'better_payment_form_fields_amount_selected_bg',
+            [
+                'label'     => __( 'Background Color', 'better-payment' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '',
+                'selectors' => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label' => 'background-color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_control(
+            'better_payment_form_fields_amount_selected_text_color',
+            [
+                'label'     => __( 'Text Color', 'better-payment' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '',
+                'selectors' => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->end_controls_tab();
+
+        $widget->end_controls_tabs();
+
+        $widget->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'        => 'better_payment_form_fields_amount_border',
+                'label'       => __( 'Border', 'better-payment' ),
+                'placeholder' => '1px',
+                'default'     => '1px',
+                'selector'    => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
+                'separator'   => 'before',
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_control(
+            'better_payment_form_fields_amount_border_radius',
+            [
+                'label'      => __( 'Border Radius', 'better-payment' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'      => 'better_payment_form_fields_amount_typography',
+                'label'     => __( 'Typography', 'better-payment' ),
+                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
+                'separator' => 'before',
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
+        $widget->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'      => 'better_payment_form_fields_amount_box_shadow',
+                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
+                'condition' => [
+                    'better_payment_amount_list_style' => 'yes',
+                ],
+            ]
+        );
+
         $widget->end_controls_section();
     }
 

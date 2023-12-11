@@ -38,6 +38,22 @@ trait ElementorHelper {
     
                 $post_list = wp_list_pluck( get_terms( $args ), 'name', 'term_id' );
                 break;
+            case 'user':
+                if ( ! current_user_can( 'list_users' ) ) {
+                    $post_list = [];
+                    break;
+                }
+
+                $users = [];
+
+                foreach ( get_users( [ 'search' => "*{$search}*" ] ) as $user ) {
+                    $user_id           = $user->ID;
+                    $user_name         = $user->display_name;
+                    $users[ $user_id ] = $user_name;
+                }
+
+                $post_list = $users;
+                break;
             default:
                 $post_list = $this->get_query_post_list( $post_type, 10, $search );
         }
@@ -50,17 +66,25 @@ trait ElementorHelper {
         wp_send_json( [ 'results' => $results ] );
     }
     
+    /**
+	 * Select2 Ajax Get Posts Value Titles
+	 * get selected value to show elementor editor panel in select2 ajax search box
+	 *
+	 * @access public
+	 * @return void
+	 * @since 1.0.0
+	 */
     public function select2_ajax_get_posts_value_titles() {
     
-        if ( empty( $_POST[ 'id' ] ) ) {
+        if ( empty( $_POST['id'] ) ) {
             wp_send_json_error( [] );
         }
     
-        if ( empty( array_filter($_POST[ 'id' ]) ) ) {
+        if ( empty( array_filter($_POST['id']) ) ) {
             wp_send_json_error( [] );
         }
-        $ids          = array_map('intval',$_POST[ 'id' ]);
-        $source_name = !empty( $_POST[ 'source_name' ] ) ? sanitize_text_field( $_POST[ 'source_name' ] ) : '';
+        $ids            = array_map('intval', $_POST['id']);
+        $source_name    = ! empty( $_POST['source_name'] ) ? sanitize_text_field( $_POST['source_name'] ) : '';
     
         switch ( $source_name ) {
             case 'taxonomy':
@@ -71,18 +95,29 @@ trait ElementorHelper {
                     'include'    => implode( ',', $ids ),
                 ];
     
-                if ( $_POST[ 'post_type' ] !== 'all' ) {
+                if ( $_POST['post_type'] !== 'all' ) {
                     $args['taxonomy'] = sanitize_text_field( $_POST[ 'post_type' ] );
                 }
     
                 $response = wp_list_pluck( get_terms( $args ), 'name', 'term_id' );
                 break;
+            case 'user':
+                $users = [];
+
+                foreach ( get_users( [ 'include' => $ids ] ) as $user ) {
+                    $user_id           = $user->ID;
+                    $user_name         = $user->display_name;
+                    $users[ $user_id ] = $user_name;
+                }
+
+                $response = $users;
+                break;
             default:
-                $post_info = get_posts( [ 'post_type' => sanitize_text_field( $_POST[ 'post_type' ] ), 'include' => implode( ',', $ids ) ] );
+                $post_info = get_posts( [ 'post_type' => sanitize_text_field( $_POST['post_type'] ), 'include' => implode( ',', $ids ) ] );
                 $response  = wp_list_pluck( $post_info, 'post_title', 'ID' );
         }
     
-        if ( !empty( $response ) ) {
+        if ( ! empty( $response ) ) {
             wp_send_json_success( [ 'results' => $response ] );
         } else {
             wp_send_json_error( [] );

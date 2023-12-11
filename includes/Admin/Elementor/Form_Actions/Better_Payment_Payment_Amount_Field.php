@@ -30,6 +30,11 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 	}
 
 	public function render( $item, $item_index, $form ) {
+		$settings = $form->get_settings_for_display();
+		
+		$show_input_field = $this->is_bp_input_field_enable( $settings, $item );
+		$show_amount_list = $this->is_bp_show_amount_list_enable( $settings, $item );
+
 		$item['custom_id'] = $this->get_type();
 
 		$form->add_render_attribute( 'input' . $item['custom_id'], [
@@ -68,17 +73,28 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 									</div>
 									$bp_payment_amount_input
 								</div>";
+		
+		$bp_payment_amount_html_v2 = "<div class='better-payment is-full-width'>";
 
-		$bp_payment_amount_html_v2 = "<div class='better-payment is-full-width'>
-										<div class='better-payment-field-advanced-layout field-primary_payment_amount elementor-repeater-item-".$this->get_attribute_id( $item )."'>
-											<div class='control has-icons-left'>
-												<input class='input is-medium required bp-custom-payment-amount bp-custom-payment-amount-el-integration' type='number' placeholder='" . esc_attr($item['bp_placeholder']) . "' name='" . esc_attr($this->get_attribute_name( $item )) . "' required='required' min='" . esc_attr($item['bp_field_min']) . "' max='" . esc_attr($item['bp_field_max']) . "' value='" . esc_attr($item['bp_field_default']) . "' " . esc_attr( $better_payment_amount_readonly ) . " >
-												<span class='icon is-medium is-left'>
-													<span class='bp-currency-symbol'>" . esc_html($better_payment_form_currency_symbol) . "</span>
-												</span>
-											</div>
-										</div>
-									</div>";
+		if( $show_amount_list ){
+			$bp_payment_amount_html_v2 .= $this->render_amount_element( $settings );
+		}
+
+		if( $show_input_field ){
+			$bp_payment_amount_html_v2 .= "
+				<div class='better-payment-field-advanced-layout field-primary_payment_amount elementor-repeater-item-".$this->get_attribute_id( $item )."'>
+					<div class='control has-icons-left'>
+						<input class='input is-medium required bp-custom-payment-amount bp-custom-payment-amount-el-integration' type='number' placeholder='" . esc_attr( $item['bp_placeholder'] ) . "' name='" . esc_attr( $this->get_attribute_name( $item ) ) . "' required='required' min='" . esc_attr( $item['bp_field_min'] ) . "' max='" . esc_attr( $item['bp_field_max'] ) . "' value='" . esc_attr( $item['bp_field_default'] ) . "' " . esc_attr( $better_payment_amount_readonly ) . " >
+						<span class='icon is-medium is-left'>
+							<span class='bp-currency-symbol'>" . esc_html( $better_payment_form_currency_symbol ) . "</span>
+						</span>
+					</div>
+				</div>
+			";
+		}
+
+		$bp_payment_amount_html_v2 .= "</div>";
+		
 
 		$allowed_html = array(
 			'a'      => array(
@@ -113,11 +129,101 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 				'id'  => array(),
 				'title' => array(),
 			),
+			'label' => array(
+				'for' => array(),
+			),
 
 		);
 
 		echo wp_kses($bp_payment_amount_html_v2, $allowed_html) ;
 	}
+
+	/**
+	 * Check if payment amount field is enabled
+	 *
+	 * @since 1.0.0
+	 */
+	public function is_bp_fields_enable( $settings ){
+		return ! empty( $settings['better_payment_payment_amount_enable'] ) && 'yes' === $settings['better_payment_payment_amount_enable'];
+	}
+
+	/**
+	 * Check item field type (input field / amount list / both)
+	 *
+	 * @since 1.0.0
+	 */
+	public function is_bp_input_field_enable( $settings, $item ){
+		if( ! $this->is_bp_fields_enable( $settings ) ){
+			return false;
+		}
+
+		return ! empty( $item['bp_field_type'] ) && ( 'input-field' === $item['bp_field_type'] || 'both' === $item['bp_field_type'] );
+	}
+	
+	/**
+	 * Check item field type (input field / amount list / both)
+	 *
+	 * @since 1.0.0
+	 */
+	public function is_bp_show_amount_list_enable( $settings, $item ){
+		if( ! $this->is_bp_fields_enable( $settings ) ){
+			return false;
+		}
+
+		$is_show_amount_list_enable = ! empty( $settings['better_payment_show_amount_list_enable'] ) && 'yes' === $settings['better_payment_show_amount_list_enable'];
+		
+		return $is_show_amount_list_enable && ( ! empty( $item['bp_field_type'] ) ) && ( 'amount-list' === $item['bp_field_type'] || 'both' === $item['bp_field_type'] );
+	}
+
+	/**
+     * Render amount element
+     *
+     * @since 1.0.0
+     */
+    public function render_amount_element( $settings ) {
+		if( empty($settings[ 'better_payment_show_amount_list_items' ] ) ){
+			return;
+		}
+
+        $global_settings	= Better_Payment_DB::get_settings();
+        $currency			= $global_settings['better_payment_settings_general_general_currency'];
+		$currency_alignment = 'left';
+
+		if ( in_array( 'paypal', $settings['submit_actions'] ) ) {
+			$currency = ! empty( $settings['better_payment_form_paypal_currency'] ) ? $settings['better_payment_form_paypal_currency'] : $currency;
+			$currency_alignment = ! empty( $settings['better_payment_form_currency_alignment_paypal'] ) ? $settings['better_payment_form_currency_alignment_paypal'] : $currency_alignment;
+		} elseif ( in_array( 'stripe', $settings['submit_actions'] ) ) {
+			$currency = ! empty( $settings['better_payment_form_stripe_currency'] ) ? $settings['better_payment_form_stripe_currency'] : $currency;
+			$currency_alignment = ! empty( $settings['better_payment_form_currency_alignment_stripe'] ) ? $settings['better_payment_form_currency_alignment_stripe'] : $currency_alignment;
+		}
+
+		$currency_symbol 		= Better_Payment_Handler::get_currency_symbols( esc_html( $currency ) );
+		$currency_symbol_left	= 'left'    === $currency_alignment ? $currency_symbol : '';
+        $currency_symbol_right	= 'right'   === $currency_alignment ? $currency_symbol : '' ;
+
+		ob_start();
+		?>
+		<div class="payment-form-layout">
+			<div class="bp-payment-amount-wrap">
+				<?php 
+				foreach ( $settings[ 'better_payment_show_amount_list_items' ] as $item ) {
+					$uid = uniqid();
+
+					?>
+					<div class="bp-form__group pb-3">
+						<input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
+							id="bp_payment_amount-<?php echo esc_attr($uid); ?>" class="bp-form__control bp-form_pay-radio "
+							name="form_fields[primary_payment_amount_radio]">
+						<label for="bp_payment_amount-<?php echo esc_attr($uid); ?>"><?php printf( "%s%s%s", esc_html( $currency_symbol_left ), floatval( $item['better_payment_amount_val'] ), esc_html( $currency_symbol_right ) ); ?></label>
+					</div>
+					<?php
+				}
+				?>
+			</div>
+		 </div>
+		<?php 
+		return ob_get_clean();
+    }
 
 	/**
 	 * @param Widget_Base $widget
@@ -132,12 +238,28 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 		}
 		
 		$field_controls = [
+			'bp_field_type' => [
+				'name' => 'bp_field_type',
+				'label' => __( 'Field Type', 'better-payment' ),
+				'type' => Controls_Manager::SELECT,
+				'options' => [
+					'both' => esc_html__( 'Both', 'better-payment' ),
+					'input-field' => esc_html__( 'Input Field', 'better-payment' ),
+					'amount-list' => esc_html__( 'Amount List', 'better-payment' ),
+				],
+				'default' => 'both',
+				'condition' => [
+					'field_type' => $this->get_type(),
+				],
+				'tab' => 'content',
+				'inner_tab' => 'form_fields_content_tab',
+				'tabs_wrapper' => 'form_fields_tabs',
+				'separator' => 'before',
+			],
 			'bp_payment_field_usage_notice' => [
 				'name' => 'bp_payment_field_usage_notice',
-				'raw' => sprintf(
-					esc_html__( 'To display this field, make sure to enable the **Payment Amount** field from Better Payment Settings below', 'better-payment' ),
-				),
-				'content_classes' => 'elementor-descriptor',
+				'raw' => __( 'Don\'t forget to enable the <strong>Payment Amount</strong> (& Show Amount List) field from Better Payment Section below', 'better-payment' ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 				'type' => Controls_Manager::RAW_HTML,
 				'condition' => [
 					'field_type' => $this->get_type(),

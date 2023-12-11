@@ -193,7 +193,7 @@ class Better_Payment_Settings extends Controller
 		if($viewMode){
 			$transaction_id = isset($_REQUEST['id']) ? (int) sanitize_text_field($_REQUEST['id']) : 0;
 			if($transaction_id == 0){
-				_e('Record not found!', 'better-payment');
+				esc_html_e('Record not found!', 'better-payment');
 				exit;
 			}
 			$bp_admin_transaction = Better_Payment_DB::get_transaction($transaction_id);

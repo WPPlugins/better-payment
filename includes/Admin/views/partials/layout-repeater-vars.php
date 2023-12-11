@@ -34,6 +34,10 @@ if ($is_payment_amount_field) {
     $render_attribute_class .= ' bp-custom-payment-amount ';
     $render_attribute_type = 'number';
     $render_attribute_required = 'required';
+    $render_attribute_min           = ! empty( $item["better_payment_field_name_min"] ) ? intval( $item["better_payment_field_name_min"] ) : 1;
+    $render_attribute_max           = ! empty( $item["better_payment_field_name_max"] ) ? intval( $item["better_payment_field_name_max"] ) : '';
+    $render_attribute_default       = ! empty( $item["better_payment_field_name_default"] ) ? intval( $item["better_payment_field_name_default"] ) : '';
+    $render_attribute_default_fixed = ! empty( $item["better_payment_field_name_default_fixed"] ) ? esc_html( 'readonly' ) : '';
     $required_placeholder = ' *';
 }
 

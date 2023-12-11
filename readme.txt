@@ -4,12 +4,12 @@ Donate link: https://wpdeveloper.com
 Tags: better payment, elementor payment, paypal payment, stripe payment, donation, stripe donation, checkout
 Requires at least: 5.0
 Tested up to: 6.4
-Requires PHP: 7.0
-Stable tag: 1.0.0
+Requires PHP: 7.3
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Make instant payment with one click through Better Payment. It offers seamless integrations with Elementor and allows you to get payment through PayPal and Stripe.
+Make instant payment with one click through Better Payment. It offers seamless integrations with Elementor and allows you to get payment through PayPal and Stripe and other popular gateways.
 
 == Description ==
 
@@ -91,6 +91,23 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.1 - 11/12/2023 =
+- Added: Min, max and default value support for amount field.
+- Added: Fixed amount feature using readonly field.
+- Added: Forms Integration | Amount list option
+- Added: Forms Integration | Paystack payment gateway support
+- Improved: Code structure
+- Improved: Upgraded minimum required PHP version to 7.3
+- Fixed: Amount text not showing for all presets
+- Fixed: Layout responsiveness issues
+- Fixed: Image alt tag missing issues
+- Fixed: Undefined variable and dynamic property related errors
+- Fixed: Several console errors
+- Fixed: Accessibility improvements on label without for attribute
+- Fixed: Forms Integration | Names missing in Dashboard => Transactions page
+- Fixed: Forms Integration | PayPal redirection url issue
+- Few minor bug fixes & improvements
 
 = 1.0.0 - 13/11/2023 =
 - Added: Paystack payment gateway integrated

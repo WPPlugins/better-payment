@@ -4,6 +4,7 @@ namespace Better_Payment\Lite\Admin\Elementor;
 
 use Better_Payment\Lite\Admin\Better_Payment_DB;
 use Better_Payment\Lite\Classes\Better_Payment_Handler;
+use Better_Payment\Lite\Traits\Helper;
 use \Elementor\Controls_Manager as Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Background;
@@ -27,6 +28,8 @@ if (!defined('ABSPATH')) {
  * @since 0.0.1
  */
 class Better_Payment_Widget extends Widget_Base {
+
+    use Helper;
 
     private $better_payment_global_settings = [];
 
@@ -210,7 +213,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label_on'     => __( 'Yes', 'better-payment' ),
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
-                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_general_general_paystack']), //yes or no
+                'default'      => ! empty( $this->better_payment_global_settings['better_payment_settings_general_general_paystack'] ) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_general_paystack']) : 'no', //yes or no
             ]
         );
 
@@ -613,6 +616,53 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'      => 'no',
                 'condition'    => [
                     'better_payment_field_name_show' => 'yes'
+                ],
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_min',
+            [
+                'label'        => __( 'Min. Value', 'better-payment' ),
+				'type' => Controls_Manager::NUMBER,
+				'condition'    => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount'
+                ],
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_max',
+            [
+                'label'        => __( 'Max. Value', 'better-payment' ),
+				'type' => Controls_Manager::NUMBER,
+				'condition'    => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount'
+                ],
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_default',
+            [
+                'label'        => __( 'Default Value', 'better-payment' ),
+				'type' => Controls_Manager::NUMBER,
+				'condition'    => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount'
+                ],
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_default_fixed',
+            [
+                'label'        => __( 'Readonly', 'better-payment' ),
+				'type' => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+				'condition'    => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount'
                 ],
             ]
         );
@@ -1042,7 +1092,9 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
         
-        $better_payment_is_paystack_live = $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] == 'yes' ? 1 : 0;
+        $better_payment_is_paystack_live = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] ) && $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] == 'yes' ? 1 : 0;
+        $bp_settings_paystack_live_public = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public'] : '';
+        $bp_settings_paystack_test_public = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public'] : '';
         
         $this->add_control(
             'better_payment_paystack_public_key',
@@ -1053,13 +1105,16 @@ class Better_Payment_Widget extends Widget_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_paystack_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public']),
+                'default'     => $better_payment_is_paystack_live ? esc_html( $bp_settings_paystack_live_public ) : esc_html( $bp_settings_paystack_test_public ),
                 'ai' => [
                     'active' => false,
                 ],
             ]
         );
 
+        $bp_settings_paystack_live_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] : '';
+        $bp_settings_paystack_test_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] : '';
+        
         $this->add_control(
             'better_payment_paystack_secret_key',
             [
@@ -1070,7 +1125,7 @@ class Better_Payment_Widget extends Widget_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_paystack_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret']),
+                'default'     => $better_payment_is_paystack_live ? esc_html( $bp_settings_paystack_live_secret ) : esc_html( $bp_settings_paystack_test_secret ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -1085,7 +1140,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label_on'     => __( 'Yes', 'better-payment' ),
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
-                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode']), //yes or no
+                'default'      => ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] ) ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode']) : 'no', //yes or no
             ]
         );
 
@@ -1145,7 +1200,7 @@ class Better_Payment_Widget extends Widget_Base {
             'render_type' => 'none',
         ]);
         
-        $site_url_parsed = parse_url(get_site_url());
+        $site_url_parsed = wp_parse_url(get_site_url());
         $better_domain = $site_url_parsed['host'] ? esc_html($site_url_parsed['host']) : 'example.com';
          
         $this->add_control('better_payment_email_from', [
@@ -1240,7 +1295,7 @@ class Better_Payment_Widget extends Widget_Base {
             'render_type' => 'none'
         ]);
         
-        $site_url_parsed = parse_url(get_site_url());
+        $site_url_parsed = wp_parse_url(get_site_url());
         $better_domain = $site_url_parsed['host'] ? esc_html($site_url_parsed['host']) : 'example.com';
          
         $this->add_control('better_payment_email_from_customer', [
@@ -2512,7 +2567,7 @@ class Better_Payment_Widget extends Widget_Base {
         wp_enqueue_script( 'better-payment' );
 
         $action       = esc_url( admin_url( 'admin-post.php' ) );
-        $setting_meta = json_encode( [
+        $setting_meta = wp_json_encode( [
             'page_id'   => get_the_ID(),
             'widget_id' => esc_attr( $this->get_id() ),
         ] );

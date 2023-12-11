@@ -43,12 +43,12 @@ $currency_list = [
                 <div class="bp-row">
                     <div class="bp-col-9">
                         <div class="logo">
-                            <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt=""></a>
+                            <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt="Better Payment logo"></a>
                         </div>
                     </div>
                     <div class="bp-col-3">
                         <div class="control text-right">
-                            <button type="submit" class="button button__active better-payment-admin-settings-button" data-nonce="<?php echo wp_create_nonce('better_payment_admin_settings_nonce'); ?>"><?php _e('Save Changes', 'better-payment'); ?></button>
+                            <button type="submit" class="button button__active better-payment-admin-settings-button" data-nonce="<?php echo esc_attr( wp_create_nonce('better_payment_admin_settings_nonce') ); ?>"><?php esc_html_e('Save Changes', 'better-payment'); ?></button>
                         </div>
                     </div>
                 </div>
@@ -61,18 +61,18 @@ $currency_list = [
                     <div class="bp-tabs">
                         <ul class="tab__menu">
                             <li class="tab__list">
-                                <a href="#" class="tab__link active" data-id="settings"><i class="bp-icon bp-gear-alt"></i> <?php _e('Settings', 'better-payment'); ?></a>
+                                <a href="#" class="tab__link active" data-id="settings"><i class="bp-icon bp-gear-alt"></i> <?php esc_html_e('Settings', 'better-payment'); ?></a>
                             </li>
 
                             <?php if ( ! $this->pro_enabled ) : ?>
                             <li class="tab__list">
-                                <a href="#go-premium" class="tab__link" data-id="premium"><i class="bp-icon bp-crown"></i><?php _e('Go Premium', 'better-payment'); ?></a>
+                                <a href="#go-premium" class="tab__link" data-id="premium"><i class="bp-icon bp-crown"></i><?php esc_html_e('Go Premium', 'better-payment'); ?></a>
                             </li>
                             <?php endif; ?>
 
                             <?php if ( $this->pro_enabled ) : ?>
                             <li class="tab__list">
-                                <a href="#license" class="tab__link" data-id="license"><i class="bp-icon bp-license"></i><?php _e('License', 'better-payment'); ?></a>
+                                <a href="#license" class="tab__link" data-id="license"><i class="bp-icon bp-license"></i><?php esc_html_e('License', 'better-payment'); ?></a>
                             </li>
                             <?php endif; ?>
                         </ul>
@@ -83,21 +83,21 @@ $currency_list = [
                                         <div class="sidebar">
                                             <ul class="sidebar__menu">
                                                 <li class="sidebar__item">
-                                                    <a href="#" class="sidebar__link active" data-id="general"><i class="bp-icon bp-gear"></i> <?php _e('General', 'better-payment'); ?></a>
+                                                    <a href="#" class="sidebar__link active" data-id="general"><i class="bp-icon bp-gear"></i> <?php esc_html_e('General', 'better-payment'); ?></a>
                                                 </li>
                                                 <li class="sidebar__item">
-                                                    <a href="#" class="sidebar__link" data-id="admin-email"><i class="bp-icon bp-mail"></i> <?php _e('Email', 'better-payment'); ?></a>
+                                                    <a href="#" class="sidebar__link" data-id="admin-email"><i class="bp-icon bp-mail"></i> <?php esc_html_e('Email', 'better-payment'); ?></a>
                                                     <ul class="sub__menu">
-                                                        <li><a href="#" class="sidebar__link_submenu" data-id="admin-email"><?php _e('Admin Email', 'better-payment'); ?></a></li>
-                                                        <li><a href="#" class="sidebar__link_submenu" data-id="customer-email"><?php _e('Customer Email', 'better-payment'); ?></a></li>
+                                                        <li><a href="#" class="sidebar__link_submenu" data-id="admin-email"><?php esc_html_e('Admin Email', 'better-payment'); ?></a></li>
+                                                        <li><a href="#" class="sidebar__link_submenu" data-id="customer-email"><?php esc_html_e('Customer Email', 'better-payment'); ?></a></li>
                                                     </ul>
                                                 </li>
                                                 <li class="sidebar__item">
-                                                    <a href="#" class="sidebar__link" data-id="paypal"><i class="bp-icon bp-card"></i> <?php _e('Payment', 'better-payment'); ?></a>
+                                                    <a href="#" class="sidebar__link" data-id="paypal"><i class="bp-icon bp-card"></i> <?php esc_html_e('Payment', 'better-payment'); ?></a>
                                                     <ul class="sub__menu">
-                                                        <li><a href="#" class="sidebar__link_submenu" data-id="paypal"><?php _e('PayPal', 'better-payment'); ?></a></li>
-                                                        <li><a href="#" class="sidebar__link_submenu" data-id="stripe"><?php _e('Stripe', 'better-payment'); ?></a></li>
-                                                        <li><a href="#" class="sidebar__link_submenu" data-id="paystack"><?php _e('Paystack', 'better-payment'); ?></a></li>
+                                                        <li><a href="#" class="sidebar__link_submenu" data-id="paypal"><?php esc_html_e('PayPal', 'better-payment'); ?></a></li>
+                                                        <li><a href="#" class="sidebar__link_submenu" data-id="stripe"><?php esc_html_e('Stripe', 'better-payment'); ?></a></li>
+                                                        <li><a href="#" class="sidebar__link_submenu" data-id="paystack"><?php esc_html_e('Paystack', 'better-payment'); ?></a></li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -106,8 +106,8 @@ $currency_list = [
                                             <div id="general" class="sidebar__tab__content show payment__options">
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
-                                                        <h4><?php _e('PayPal', 'better-payment'); ?></h4>
-                                                        <p><?php _e('Enable PayPal if you want to make transaction using PayPal.', 'better-payment'); ?></p>
+                                                        <h4><?php esc_html_e('PayPal', 'better-payment'); ?></h4>
+                                                        <p><?php esc_html_e('Enable PayPal if you want to make transaction using PayPal.', 'better-payment'); ?></p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">
@@ -119,8 +119,8 @@ $currency_list = [
                                                 </div>
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
-                                                        <h4><?php _e('Stripe', 'better-payment'); ?></h4>
-                                                        <p><?php _e('Enable Stripe if you want to accept payment via Stripe.', 'better-payment'); ?></p>
+                                                        <h4><?php esc_html_e('Stripe', 'better-payment'); ?></h4>
+                                                        <p><?php esc_html_e('Enable Stripe if you want to accept payment via Stripe.', 'better-payment'); ?></p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">
@@ -132,8 +132,8 @@ $currency_list = [
                                                 </div>
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
-                                                        <h4><?php _e('Paystack', 'better-payment'); ?></h4>
-                                                        <p><?php _e('Enable Paystack if you want to accept payment via Paystack.', 'better-payment'); ?></p>
+                                                        <h4><?php esc_html_e('Paystack', 'better-payment'); ?></h4>
+                                                        <p><?php esc_html_e('Enable Paystack if you want to accept payment via Paystack.', 'better-payment'); ?></p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">
@@ -145,8 +145,8 @@ $currency_list = [
                                                 </div>
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
-                                                        <h4><?php _e('Email Notification', 'better-payment'); ?></h4>
-                                                        <p><?php _e('Enable email notification for each transaction. It sends notification to the website admin and customer (who makes the payment). You can modify email settings as per your need.', 'better-payment'); ?></p>
+                                                        <h4><?php esc_html_e('Email Notification', 'better-payment'); ?></h4>
+                                                        <p><?php esc_html_e('Enable email notification for each transaction. It sends notification to the website admin and customer (who makes the payment). You can modify email settings as per your need.', 'better-payment'); ?></p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">
@@ -158,16 +158,16 @@ $currency_list = [
                                                 </div>
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
-                                                        <h4><?php _e('Currency', 'better-payment'); ?></h4>
-                                                        <p><?php _e('Select default currency for each transaction. You can also overwrite this setting from each widget control on elementor page builder.', 'better-payment'); ?></p>
+                                                        <h4><?php esc_html_e('Currency', 'better-payment'); ?></h4>
+                                                        <p><?php esc_html_e('Select default currency for each transaction. You can also overwrite this setting from each widget control on elementor page builder.', 'better-payment'); ?></p>
                                                     </div>
                                                     <div class="active__status">
                                                         <div class="bp-select">
                                                             <select name="better_payment_settings_general_general_currency">
-                                                                <option value="" disabled> <?php _e('Select Currency', 'better-payment'); ?> </option>
+                                                                <option value="" disabled> <?php esc_html_e('Select Currency', 'better-payment'); ?> </option>
                                                                 <?php foreach ($currency_list as $key => $value){
                                                                     $selected = isset($bp_admin_saved_settings['better_payment_settings_general_general_currency']) && $bp_admin_saved_settings['better_payment_settings_general_general_currency'] == $key?'selected':'';
-                                                                    printf( '<option value="%s" %s >%s</option>', $key, $selected, __( $key, 'better-payment' ) );
+                                                                    printf( '<option value="%s" %s >%s</option>', esc_attr( $key ), esc_attr( $selected ), esc_html__( $key, 'better-payment' ) );
                                                                 } ?>
                                                             </select>
                                                         </div>
@@ -178,75 +178,75 @@ $currency_list = [
                                             <div id="admin-email" class="sidebar__tab__content p50">
                                                 <div class="mailing__option mb30">
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('To', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('To', 'better-payment'); ?></p>
                                                         <div class="input__area">
-                                                            <input type="email" class="form__control" placeholder="<?php _e('Email address', 'better-payment'); ?>" name="better_payment_settings_general_email_to" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_to']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_to'] ) : '' ?>">
-                                                            <p><?php _e('Enter website admin email address here. This email will be used to send email notification for each transaction.', 'better-payment'); ?></p>
+                                                            <input type="email" class="form__control" placeholder="<?php esc_html_e('Email address', 'better-payment'); ?>" name="better_payment_settings_general_email_to" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_to']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_to'] ) : '' ?>">
+                                                            <p><?php esc_html_e('Enter website admin email address here. This email will be used to send email notification for each transaction.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Subject', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Subject', 'better-payment'); ?></p>
                                                         <div class="input__area">
-                                                            <input type="text" class="form__control" placeholder="<?php _e('Email subject', 'better-payment'); ?>" name="better_payment_settings_general_email_subject" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_subject']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_subject'] ) : '' ?>">
-                                                            <p><?php _e('Email subject for the admin email notification.', 'better-payment'); ?></p>
+                                                            <input type="text" class="form__control" placeholder="<?php esc_html_e('Email subject', 'better-payment'); ?>" name="better_payment_settings_general_email_subject" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_subject']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_subject'] ) : '' ?>">
+                                                            <p><?php esc_html_e('Email subject for the admin email notification.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Message', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Message', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <textarea class="form__control" name="better_payment_settings_general_email_message_admin"><?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_message_admin']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_message_admin'] ) : '' ?> </textarea>
-                                                            <p><?php _e('Email body for the admin email notification. ', 'better-payment'); ?> <code>[bp-all-fields]</code> <?php _e(' shortcode can be used to display all the form fields (which was used to make payments).', 'better-payment') ?></p>
+                                                            <p><?php esc_html_e('Email body for the admin email notification. ', 'better-payment'); ?> <code>[bp-all-fields]</code> <?php esc_html_e(' shortcode can be used to display all the form fields (which was used to make payments).', 'better-payment') ?></p>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <a href="#" class="button add__button email-additional-headers"><span><i class="bp-icon bp-plus"></i></span> <?php _e('Additional Headers', 'better-payment'); ?></a>
+                                                <a href="#" class="button add__button email-additional-headers"><span><i class="bp-icon bp-plus"></i></span> <?php esc_html_e('Additional Headers', 'better-payment'); ?></a>
                                                 <div class="mailing__option mt30 email-additional-headers-content bp-d-none">
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('From Name', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('From Name', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="text" class="form__control" name="better_payment_settings_general_email_from_name" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_from_name']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_from_name'] ) : '' ?>">
-                                                            <p><?php _e('From name that will be used in the email headers.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('From name that will be used in the email headers.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('From Email', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('From Email', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_from_email" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_from_email']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_from_email'] ) : '' ?>">
-                                                            <p><?php _e('Email address that will be displayed in the email header as From Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as From Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Reply-To', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Reply-To', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_reply_to" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_reply_to']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_reply_to'] ) : '' ?>">
-                                                            <p><?php _e('Email address that will be displayed in the email header as Reply-To Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as Reply-To Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Cc', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Cc', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_cc" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_cc']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_cc'] ) : '' ?>">
-                                                            <p><?php _e('Email address that will be displayed in the email header as Cc Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as Cc Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Bcc', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Bcc', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_bcc" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_bcc']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_bcc'] ) : '' ?>" type="email">
-                                                            <p><?php _e('Email address that will be displayed in the email header as Bcc Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as Bcc Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Send As', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Send As', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <div class="bp-select">
                                                                 <select name="better_payment_settings_general_email_send_as">
-                                                                    <option value="" disabled> <?php _e('Select One', 'better-payment'); ?> </option>
-                                                                    <option value="plain" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as'] == 'plain' ? ' selected' : '' ?>> <?php _e('Plain', 'better-payment'); ?> </option>
-                                                                    <option value="html" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as'] == 'html' ? ' selected' : '' ?>> <?php _e('Html', 'better-payment'); ?> </option>
+                                                                    <option value="" disabled> <?php esc_html_e('Select One', 'better-payment'); ?> </option>
+                                                                    <option value="plain" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as'] == 'plain' ? ' selected' : '' ?>> <?php esc_html_e('Plain', 'better-payment'); ?> </option>
+                                                                    <option value="html" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as'] == 'html' ? ' selected' : '' ?>> <?php esc_html_e('Html', 'better-payment'); ?> </option>
                                                                 </select>
                                                             </div>
-                                                            <p><?php _e('Html helps to send html markup in the email body. Select plain if you just want plain text in the email body.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Html helps to send html markup in the email body. Select plain if you just want plain text in the email body.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -255,74 +255,74 @@ $currency_list = [
                                             <div id="customer-email" class="sidebar__tab__content p50">
                                                 <div class="mailing__option mb30">
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('To', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('To', 'better-payment'); ?></p>
                                                         <div class="input__area">
-                                                            <p class="mt0"><?php _e('Customer email address will be auto populated from payment form. This email will be used to send email notification for each transaction.', 'better-payment'); ?></p>
+                                                            <p class="mt0"><?php esc_html_e('Customer email address will be auto populated from payment form. This email will be used to send email notification for each transaction.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Subject', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Subject', 'better-payment'); ?></p>
                                                         <div class="input__area">
-                                                            <input type="text" class="form__control" placeholder="<?php _e('Email subject', 'better-payment'); ?>" name="better_payment_settings_general_email_subject_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_subject_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_subject_customer'] ) : '' ?>">
-                                                            <p><?php _e('Email subject for the customer (who make payments) email notification.', 'better-payment'); ?></p>
+                                                            <input type="text" class="form__control" placeholder="<?php esc_html_e('Email subject', 'better-payment'); ?>" name="better_payment_settings_general_email_subject_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_subject_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_subject_customer'] ) : '' ?>">
+                                                            <p><?php esc_html_e('Email subject for the customer (who make payments) email notification.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Message', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Message', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <textarea class="form__control" name="better_payment_settings_general_email_message_customer"><?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_message_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_message_customer'] ) : '' ?> </textarea>
-                                                            <p><?php _e('Email body for the customer email notification. ', 'better-payment'); ?> <code>[bp-all-fields]</code> <?php _e(' shortcode can be used to display all the form fields (which was used to make payments).', 'better-payment') ?></p>
+                                                            <p><?php esc_html_e('Email body for the customer email notification. ', 'better-payment'); ?> <code>[bp-all-fields]</code> <?php esc_html_e(' shortcode can be used to display all the form fields (which was used to make payments).', 'better-payment') ?></p>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <a href="#" class="button add__button email-additional-headers"><span><i class="bp-icon bp-plus"></i></span> <?php _e('Additional Headers', 'better-payment'); ?></a>
+                                                <a href="#" class="button add__button email-additional-headers"><span><i class="bp-icon bp-plus"></i></span> <?php esc_html_e('Additional Headers', 'better-payment'); ?></a>
                                                 <div class="mailing__option mt30 email-additional-headers-content">
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('From Name', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('From Name', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="text" class="form__control" name="better_payment_settings_general_email_from_name_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_from_name_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_from_name_customer'] ) : '' ?>">
-                                                            <p><?php _e('From name that will be used in the email headers.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('From name that will be used in the email headers.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('From Email', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('From Email', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_from_email_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_from_email_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_from_email_customer'] ) : '' ?>">
-                                                            <p><?php _e('Email address that will be displayed in the email header as From Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as From Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Reply-To', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Reply-To', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_reply_to_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_reply_to_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_reply_to_customer'] ) : '' ?>">
-                                                            <p><?php _e('Email address that will be displayed in the email header as Reply-To Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as Reply-To Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Cc', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Cc', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_cc_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_cc_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_cc_customer'] ) : '' ?>">
-                                                            <p><?php _e('Email address that will be displayed in the email header as Cc Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as Cc Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Bcc', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Bcc', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <input type="email" class="form__control" name="better_payment_settings_general_email_bcc_customer" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_bcc_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_bcc_customer'] ) : '' ?>" type="email">
-                                                            <p><?php _e('Email address that will be displayed in the email header as Bcc Email.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Email address that will be displayed in the email header as Bcc Email.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                     <div class="input__wrap">
-                                                        <p class="title"><?php _e('Send As', 'better-payment'); ?></p>
+                                                        <p class="title"><?php esc_html_e('Send As', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <div class="bp-select">
                                                                 <select name="better_payment_settings_general_email_send_as_customer">
-                                                                    <option value="" disabled> <?php _e('Select One', 'better-payment'); ?> </option>
-                                                                    <option value="plain" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer'] == 'plain' ? ' selected' : '' ?>> <?php _e('Plain', 'better-payment'); ?> </option>
-                                                                    <option value="html" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer'] == 'html' ? ' selected' : '' ?>> <?php _e('Html', 'better-payment'); ?> </option>
+                                                                    <option value="" disabled> <?php esc_html_e('Select One', 'better-payment'); ?> </option>
+                                                                    <option value="plain" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer'] == 'plain' ? ' selected' : '' ?>> <?php esc_html_e('Plain', 'better-payment'); ?> </option>
+                                                                    <option value="html" <?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer']) && $bp_admin_saved_settings['better_payment_settings_general_email_send_as_customer'] == 'html' ? ' selected' : '' ?>> <?php esc_html_e('Html', 'better-payment'); ?> </option>
                                                                 </select>
                                                             </div>
-                                                            <p><?php _e('Html helps to send html markup in the email body. Select plain if you just want plain text in the email body.', 'better-payment'); ?></p>
+                                                            <p><?php esc_html_e('Html helps to send html markup in the email body. Select plain if you just want plain text in the email body.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -332,8 +332,8 @@ $currency_list = [
                                                 <div class="payment__options">
                                                     <div class="payment__option">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Mode', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Live mode allows you to process real transactions. It just requires PayPal business email to accept real payments.', 'better-payment'); ?></p>
+                                                            <h4><?php esc_html_e('Live Mode', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Live mode allows you to process real transactions. It just requires PayPal business email to accept real payments.', 'better-payment'); ?></p>
                                                         </div>
                                                         <div class="active__status">
                                                             <label class="bp-switch">
@@ -345,8 +345,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Business Email', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Your PayPal account email address to accept payment via PayPal.', 'better-payment'); ?></p>
+                                                            <h4><?php esc_html_e('Business Email', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Your PayPal account email address to accept payment via PayPal.', 'better-payment'); ?></p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="email" class="form__control" name="better_payment_settings_payment_paypal_email" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_email']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paypal_email'] ) : '' ?>">
@@ -357,8 +357,8 @@ $currency_list = [
 
                                                     <div class="payment__option bp-paypal-key bp-paypal-live-key <?php echo $better_payment_settings_payment_paypal_live ? 'bp-d-block' : 'bp-d-none' ?>">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Client ID', 'better-payment'); ?></h4>
-                                                            <p><?php _e('PayPal live client ID is required to do Refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
+                                                            <h4><?php esc_html_e('Live Client ID', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('PayPal live client ID is required to do Refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="text" class="form__control mt15" name="better_payment_settings_payment_paypal_live_client_id" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_live_client_id']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paypal_live_client_id'] ) : '' ?>" type="text" placeholder="">
@@ -366,8 +366,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-paypal-key bp-paypal-live-key <?php echo $better_payment_settings_payment_paypal_live ? 'bp-d-block' : 'bp-d-none' ?>">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Secret', 'better-payment'); ?></h4>
-                                                            <p><?php _e('PayPal live secret is required to do refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
+                                                            <h4><?php esc_html_e('Live Secret', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('PayPal live secret is required to do refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="password" class="form__control mt15" name="better_payment_settings_payment_paypal_live_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_live_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paypal_live_secret'] ) : '' ?>">
@@ -375,8 +375,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-paypal-key bp-paypal-test-key <?php echo $better_payment_settings_payment_paypal_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Test/Sandbox Client ID', 'better-payment'); ?></h4>
-                                                            <p><?php _e('PayPal test/sandbox client id is required to do refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
+                                                            <h4><?php esc_html_e('Test/Sandbox Client ID', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('PayPal test/sandbox client id is required to do refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="text" class="form__control mt15" name="better_payment_settings_payment_paypal_test_client_id" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_test_client_id']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paypal_test_client_id'] ) : '' ?>">
@@ -384,8 +384,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-paypal-key bp-paypal-test-key <?php echo $better_payment_settings_payment_paypal_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Test/Sandbox Secret', 'better-payment'); ?></h4>
-                                                            <p><?php _e('PayPal test/sandbox secret is required to do refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
+                                                            <h4><?php esc_html_e('Test/Sandbox Secret', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('PayPal test/sandbox secret is required to do refund via PayPal. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://developer.paypal.com/developer/applications">https://developer.paypal.com/developer/applications</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="password" class="form__control mt15" name="better_payment_settings_payment_paypal_test_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paypal_test_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paypal_test_secret'] ) : '' ?>">
@@ -399,8 +399,8 @@ $currency_list = [
                                                 <div class="payment__options">
                                                     <div class="payment__option">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Mode', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Live mode allows you to process real transactions. It just requires live Stripe keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
+                                                            <h4><?php esc_html_e('Live Mode', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Live mode allows you to process real transactions. It just requires live Stripe keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
                                                         </div>
                                                         <div class="active__status">
                                                             <label class="bp-switch">
@@ -415,17 +415,17 @@ $currency_list = [
 
                                                     <div class="payment__option bp-stripe-key bp-stripe-live-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-block' : 'bp-d-none' ?>">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Public Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Stripe live public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                                            <h4><?php esc_html_e('Live Public Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Stripe live public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
-                                                            <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public'] ) : '' ?>" type="text" placeholder="<?php //_e('Live public key', 'better-payment'); ?>">
+                                                            <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_public'] ) : '' ?>" type="text" placeholder="<?php //esc_html_e('Live public key', 'better-payment'); ?>">
                                                         </div>
                                                     </div>
                                                     <div class="payment__option bp-stripe-key bp-stripe-live-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-block' : 'bp-d-none' ?>">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Secret Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Stripe live secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                                            <h4><?php esc_html_e('Live Secret Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Stripe live secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="password" class="form__control mt15" name="better_payment_settings_payment_stripe_live_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_live_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_live_secret'] ) : '' ?>">
@@ -433,8 +433,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-stripe-key bp-stripe-test-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Test Public Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Stripe test public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                                            <h4><?php esc_html_e('Test Public Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Stripe test public key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="text" class="form__control mt15" name="better_payment_settings_payment_stripe_test_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_test_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_test_public'] ) : '' ?>">
@@ -442,8 +442,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-stripe-key bp-stripe-test-key <?php echo $better_payment_settings_payment_stripe_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Test Secret Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Stripe test secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
+                                                            <h4><?php esc_html_e('Test Secret Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Stripe test secret key is required to make payments via Stripe. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://stripe.com/docs/keys">https://stripe.com/docs/keys</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="password" class="form__control mt15" name="better_payment_settings_payment_stripe_test_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_stripe_test_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_stripe_test_secret'] ) : '' ?>">
@@ -456,8 +456,8 @@ $currency_list = [
                                                 <div class="payment__options">
                                                     <div class="payment__option">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Mode', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Live mode allows you to process real transactions. It just requires live Paystack keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
+                                                            <h4><?php esc_html_e('Live Mode', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Live mode allows you to process real transactions. It just requires live Paystack keys (public and secret keys) to accept real payments.', 'better-payment'); ?></p>
                                                         </div>
                                                         <div class="active__status">
                                                             <label class="bp-switch">
@@ -472,17 +472,17 @@ $currency_list = [
 
                                                     <div class="payment__option bp-paystack-key bp-paystack-live-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-block' : 'bp-d-none' ?>">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Public Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Paystack live public key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                            <h4><?php esc_html_e('Live Public Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Paystack live public key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
-                                                            <input type="text" class="form__control mt15" name="better_payment_settings_payment_paystack_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_public'] ) : '' ?>" type="text" placeholder="<?php //_e('Live public key', 'better-payment'); ?>">
+                                                            <input type="text" class="form__control mt15" name="better_payment_settings_payment_paystack_live_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_public'] ) : '' ?>" type="text" placeholder="<?php //esc_html_e('Live public key', 'better-payment'); ?>">
                                                         </div>
                                                     </div>
                                                     <div class="payment__option bp-paystack-key bp-paystack-live-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-block' : 'bp-d-none' ?>">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Live Secret Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Paystack live secret key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                            <h4><?php esc_html_e('Live Secret Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Paystack live secret key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="password" class="form__control mt15" name="better_payment_settings_payment_paystack_live_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_live_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_live_secret'] ) : '' ?>">
@@ -490,8 +490,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-paystack-key bp-paystack-test-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Test Public Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Paystack test public key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                            <h4><?php esc_html_e('Test Public Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Paystack test public key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="text" class="form__control mt15" name="better_payment_settings_payment_paystack_test_public" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_test_public']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_test_public'] ) : '' ?>">
@@ -499,8 +499,8 @@ $currency_list = [
                                                     </div>
                                                     <div class="payment__option bp-paystack-key bp-paystack-test-key <?php echo $better_payment_settings_payment_paystack_live ? 'bp-d-none' : 'bp-d-block' ?> ">
                                                         <div class="payment__option__content">
-                                                            <h4><?php _e('Test Secret Key', 'better-payment'); ?></h4>
-                                                            <p><?php _e('Paystack test secret key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
+                                                            <h4><?php esc_html_e('Test Secret Key', 'better-payment'); ?></h4>
+                                                            <p><?php esc_html_e('Paystack test secret key is required to make payments via Paystack. For more help visit', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://dashboard.paystack.com/#/settings/developers">https://dashboard.paystack.com/#/settings/developers</a>.</p>
                                                         </div>
                                                         <div class="active__status input__wrap">
                                                             <input type="password" class="form__control mt15" name="better_payment_settings_payment_paystack_test_secret" value="<?php echo isset($bp_admin_saved_settings['better_payment_settings_payment_paystack_test_secret']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_payment_paystack_test_secret'] ) : '' ?>">
@@ -525,7 +525,7 @@ $currency_list = [
                                 
                                 $go_premium_tab_content = apply_filters('better_payment/admin/go_premium_tab_content', $go_premium_tab_content);
                                 
-                                echo $go_premium_tab_content;
+                                echo wp_kses( $go_premium_tab_content, $this->bp_allowed_tags() );
                                 ?>
                             </div>
                             <?php endif; ?>
@@ -546,7 +546,7 @@ $currency_list = [
                         </div>
                         <div class="statistic__body">
                             <h3><?php esc_html_e($bp_admin_settings_total_transactions_count, 'better-payment'); ?></h3>
-                            <p><?php _e('Total Transactions', 'better-payment'); ?></p>
+                            <p><?php esc_html_e('Total Transactions', 'better-payment'); ?></p>
                         </div>
                     </div>
                     <div class="statistic">
@@ -555,7 +555,7 @@ $currency_list = [
                         </div>
                         <div class="statistic__body">
                             <h3><?php esc_html_e($bp_admin_settings_completed_transactions_count, 'better-payment'); ?></h3>
-                            <p><?php _e('Completed Transactions', 'better-payment'); ?></p>
+                            <p><?php esc_html_e('Completed Transactions', 'better-payment'); ?></p>
                         </div>
                     </div>
                     <div class="statistic">
@@ -564,7 +564,7 @@ $currency_list = [
                         </div>
                         <div class="statistic__body">
                             <h3><?php esc_html_e($bp_admin_settings_incomplete_transactions_count, 'better-payment'); ?></h3>
-                            <p><?php _e('Incomplete Transactions', 'better-payment'); ?></p>
+                            <p><?php esc_html_e('Incomplete Transactions', 'better-payment'); ?></p>
                         </div>
                     </div>
                 </div>
@@ -576,9 +576,9 @@ $currency_list = [
                             <div class="icon">
                                 <i class="bp-icon bp-doc"></i>
                             </div>
-                            <h3><?php _e('Documentation', 'better-payment'); ?></h3>
-                            <p><?php _e('Get started by spending some time with the documentation to get familiar with Better Payment.', 'better-payment'); ?></p>
-                            <a href="//wpdeveloper.com/docs-category/better-payment/" class="button" target="_blank"><?php _e('Documentation', 'better-payment'); ?></a>
+                            <h3><?php esc_html_e('Documentation', 'better-payment'); ?></h3>
+                            <p><?php esc_html_e('Get started by spending some time with the documentation to get familiar with Better Payment.', 'better-payment'); ?></p>
+                            <a href="//wpdeveloper.com/docs-category/better-payment/" class="button" target="_blank"><?php esc_html_e('Documentation', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>
@@ -588,9 +588,9 @@ $currency_list = [
                             <div class="icon">
                                 <i class="bp-icon bp-contribute"></i>
                             </div>
-                            <h3><?php _e('Contribute to Better Payment', 'better-payment'); ?></h3>
-                            <p><?php _e('You can contribute to make Better Payment better reporting bugs, creating issues, pull requests at ', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://github.com/WPDevelopers">Github</a>.</p>
-                            <a href="//wordpress.org/support/plugin/better-payment/" class="button" target="_blank"><?php _e('Report a Bug', 'better-payment'); ?></a>
+                            <h3><?php esc_html_e('Contribute to Better Payment', 'better-payment'); ?></h3>
+                            <p><?php esc_html_e('You can contribute to make Better Payment better reporting bugs, creating issues, pull requests at ', 'better-payment'); ?> <a class="color__themeColor" target="_blank" rel="nofollow" href="https://github.com/WPDevelopers">Github</a>.</p>
+                            <a href="//wordpress.org/support/plugin/better-payment/" class="button" target="_blank"><?php esc_html_e('Report a Bug', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>
@@ -600,9 +600,9 @@ $currency_list = [
                             <div class="icon">
                                 <i class="bp-icon bp-help-center"></i>
                             </div>
-                            <h3><?php _e('Need Help?', 'better-payment'); ?></h3>
-                            <p><?php _e('Stuck with something? Get help from live chat or support ticket.', 'better-payment'); ?></p>
-                            <a href="//wpdeveloper.com/support" class="button" target="_blank"><?php _e('Initiate a Chat', 'better-payment'); ?></a>
+                            <h3><?php esc_html_e('Need Help?', 'better-payment'); ?></h3>
+                            <p><?php esc_html_e('Stuck with something? Get help from live chat or support ticket.', 'better-payment'); ?></p>
+                            <a href="//wpdeveloper.com/support" class="button" target="_blank"><?php esc_html_e('Initiate a Chat', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>
@@ -611,11 +611,11 @@ $currency_list = [
                         <div class="feature__card">
                             <div class="icon">
                                 <i class="bp-icon bp-heart"></i>
-                                <h3><?php _e('Show Your Love', 'better-payment'); ?></h3>
+                                <h3><?php esc_html_e('Show Your Love', 'better-payment'); ?></h3>
                             </div>
 
-                            <p><?php _e('We love to have you in Better Payment family. We are making it more awesome everyday. Take your 2 minutes to review the plugin and spread the love to encourage us to keep it going.', 'better-payment'); ?></p>
-                            <a href="//wordpress.org/support/plugin/better-payment/reviews/#new-post" class="button" target="_blank"><?php _e('Leave a Review', 'better-payment'); ?></a>
+                            <p><?php esc_html_e('We love to have you in Better Payment family. We are making it more awesome everyday. Take your 2 minutes to review the plugin and spread the love to encourage us to keep it going.', 'better-payment'); ?></p>
+                            <a href="//wordpress.org/support/plugin/better-payment/reviews/#new-post" class="button" target="_blank"><?php esc_html_e('Leave a Review', 'better-payment'); ?></a>
                         </div>
                     </div>
                 </div>

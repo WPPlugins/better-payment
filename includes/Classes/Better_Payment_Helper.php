@@ -55,7 +55,7 @@ class Better_Payment_Helper extends Controller
         $button = '<p><a href="' . esc_url_raw($activation_url) . '" class="button-primary">' . $button_text . '</a></p>';
 
         ob_start();
-        printf('<div class="error"><p>%1$s</p>%2$s</div>', __($message), $button);
+        printf('<div class="error"><p>%1$s</p>%2$s</div>', wp_kses( __( $message, 'better-payment' ), $this->bp_allowed_tags() ), wp_kses( $button, $this->bp_allowed_tags() ) );
         ob_end_flush();
     }
 
@@ -424,13 +424,13 @@ if( !function_exists('better_payment_dd') ){
 
         if(1 === $show_query){
             // Print last SQL query string
-            echo $wpdb->last_query;
+            echo wp_kses_post( $wpdb->last_query );
 
             //Print last SQL query result
-            echo $wpdb->last_result;
+            echo wp_kses_post( $wpdb->last_result );
 
             //Print last SQL query Error
-            echo $wpdb->last_error;
+            echo wp_kses_post( $wpdb->last_error );
         }
         
         echo "<pre>";

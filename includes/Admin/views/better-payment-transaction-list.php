@@ -29,13 +29,13 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                 <div class="bp-row">
                     <div class="bp-col-9">
                         <div class="logo">
-                            <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt=""></a>
+                            <a href="javascript:void(0)"><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt="Better Payment logo"></a>
                         </div>
                     </div>
 
                     <div class="bp-col-3">
                         <p class="has-text-right">
-                            <button class="button better-payment-transaction-export button__active"> <?php _e('Export All', 'better-payment'); ?> </button>
+                            <button class="button better-payment-transaction-export button__active"> <?php esc_html_e('Export All', 'better-payment'); ?> </button>
                         </p>
                     </div>
                 </div>
@@ -50,8 +50,8 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                             <i class="bp-icon bp-swap"></i>
                         </div>
                         <div class="statistic__body">
-                            <h3 class="bp-stat-all-transactions-count"><?php _e($bp_admin_all_transactions_count, 'better-payment'); ?></h3>
-                            <p><?php _e('Total Transactions', 'better-payment'); ?></p>
+                            <h3 class="bp-stat-all-transactions-count"><?php esc_html_e($bp_admin_all_transactions_count, 'better-payment'); ?></h3>
+                            <p><?php esc_html_e('Total Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('all', 'v2'), ', ', ', NULL' )), 'better-payment');  ?>"></p>
                         </div>
                     </div>
@@ -62,8 +62,8 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                             <i class="bp-icon bp-list-check"></i>
                         </div>
                         <div class="statistic__body">
-                            <h3 class="bp-stat-completed-transactions-count"><?php _e($bp_admin_completed_transactions_count, 'better-payment'); ?></h3>
-                            <p><?php _e('Completed Transactions', 'better-payment'); ?></p>
+                            <h3 class="bp-stat-completed-transactions-count"><?php esc_html_e($bp_admin_completed_transactions_count, 'better-payment'); ?></h3>
+                            <p><?php esc_html_e('Completed Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('completed', 'v2') )), 'better-payment');  ?>" ></p>
                         </div>
                     </div>
@@ -74,8 +74,8 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                             <i class="bp-icon bp-server"></i>
                         </div>
                         <div class="statistic__body">
-                            <h3 class="bp-stat-incomplete-transactions-count"><?php _e($bp_admin_incomplete_transactions_count, 'better-payment'); ?></h3>
-                            <p ><?php _e('Incomplete Transactions', 'better-payment'); ?></p>
+                            <h3 class="bp-stat-incomplete-transactions-count"><?php esc_html_e($bp_admin_incomplete_transactions_count, 'better-payment'); ?></h3>
+                            <p ><?php esc_html_e('Incomplete Transactions', 'better-payment'); ?></p>
                             <p class="is-hidden" title="<?php esc_attr_e(sprintf('Transaction statuses: %s', $better_payment_helper_obj->arrayToString( $better_payment_db_obj->allowed_statuses('incomplete', 'v2'), ', ', ', NULL' )), 'better-payment');  ?>" ></p>
                         </div>
                     </div>
@@ -87,30 +87,30 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                         <div class="transaction__filter">
                             <form action="#" id="better-payment-admin-settings-form">
                                 <div class="mb20">
-                                    <label class="is-hidden" for="#"><?php _e('Search', 'better-payment'); ?></label>
+                                    <label class="is-hidden"><?php esc_html_e('Search', 'better-payment'); ?></label>
                                     <div class="form__group">
-                                        <input name="search_text" type="text" class="form__control serch-text" placeholder="<?php _e('Search', 'better-payment'); ?>" value="<?php echo isset($search_text) ? esc_attr($search_text) : '' ?>" title="<?php _e('Search by email, amount, transaction id, source', 'better-payment'); ?>" >
+                                        <input name="search_text" type="text" class="form__control serch-text" placeholder="<?php esc_html_e('Search', 'better-payment'); ?>" value="<?php echo isset($search_text) ? esc_attr($search_text) : '' ?>" title="<?php esc_html_e('Search by email, amount, transaction id, source', 'better-payment'); ?>" >
                                     </div>
                                 </div>
                                 <div class="mb20">
-                                    <label class="is-hidden" for="#"> <?php _e('From Date', 'better-payment'); ?> </label>
+                                    <label class="is-hidden"> <?php esc_html_e('From Date', 'better-payment'); ?> </label>
                                     <div class="form__group">
-                                        <input name="payment_date_from1" type="text" class="form__control payment_date_from bp-datepicker1 bp_time_period-custom-range" placeholder="<?php _e('Date Range', 'better-payment'); ?>">
+                                        <input name="payment_date_from1" type="text" class="form__control payment_date_from bp-datepicker1 bp_time_period-custom-range" placeholder="<?php esc_html_e('Date Range', 'better-payment'); ?>">
                                     </div>
                                 </div>
                                 
                                 <div class="mb20 is-hidden">
-                                    <label class="is-hidden" for="#"> <?php _e('To Date', 'better-payment'); ?> </label>
+                                    <label class="is-hidden"> <?php esc_html_e('To Date', 'better-payment'); ?> </label>
                                     <div class="form__group is-hidden">
-                                        <input name="payment_date_to1" type="text" class="form__control payment_date_to bp-datepicker1" placeholder="<?php _e('To Date', 'better-payment'); ?>">
+                                        <input name="payment_date_to1" type="text" class="form__control payment_date_to bp-datepicker1" placeholder="<?php esc_html_e('To Date', 'better-payment'); ?>">
                                     </div>
                                 </div>
 
                                 <div class="mb20">
-                                    <label class="is-hidden" for="#"> <?php _e('Status', 'better-payment'); ?> </label>
+                                    <label class="is-hidden"> <?php esc_html_e('Status', 'better-payment'); ?> </label>
                                     <div class="bp-select fix-style">
                                         <select name="status1" class="status1 is-hidden">
-                                            <option value="all" <?php echo $transaction_pagination_status === 'all' ? 'selected' : ''; ?> > <?php _e('All', 'better-payment'); ?> </option>
+                                            <option value="all" <?php echo $transaction_pagination_status === 'all' ? 'selected' : ''; ?> > <?php esc_html_e('All', 'better-payment'); ?> </option>
                                             <?php foreach($better_payment_allowed_statuses as $better_payment_allowed_status): ?>
                                                 <?php 
                                                 $better_payment_allowed_status = NULL === $better_payment_allowed_status ? 'null' : $better_payment_allowed_status;
@@ -121,16 +121,16 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                                     continue;
                                                 }
                                                 ?>
-                                                <option value="<?php esc_attr_e($better_payment_allowed_status); ?>" <?php echo $transaction_pagination_status === $better_payment_allowed_status ? 'selected' : ''; ?> > <?php _e( ('null' === $better_payment_allowed_status) ? 'N/A' : strtoupper($better_payment_allowed_status), 'better-payment'); ?> </option>
+                                                <option value="<?php esc_attr_e($better_payment_allowed_status); ?>" <?php echo $transaction_pagination_status === $better_payment_allowed_status ? 'selected' : ''; ?> > <?php esc_html_e( ('null' === $better_payment_allowed_status) ? 'N/A' : strtoupper($better_payment_allowed_status), 'better-payment'); ?> </option>
                                             <?php endforeach; ?>
                                         </select>
 
                                         <select name="status1" class="status1 is-hidden">
-                                            <option value="" selected disabled> <?php _e('Status', 'better-payment'); ?> </option>
-                                            <option value="all" <?php echo $transaction_pagination_status === 'all' ? 'selected' : ''; ?> > <?php _e('All', 'better-payment'); ?> </option>
-                                            <option value="completed" <?php echo $transaction_pagination_status === 'completed' ? 'selected' : ''; ?> > <?php _e('Completed', 'better-payment'); ?> </option>
-                                            <option value="incomplete" <?php echo $transaction_pagination_status === 'incomplete' ? 'selected' : ''; ?> > <?php _e('Incomplete', 'better-payment'); ?> </option>
-                                            <option value="refunded" <?php echo $transaction_pagination_status === 'refunded' ? 'selected' : ''; ?> > <?php _e('Refunded', 'better-payment'); ?> </option>
+                                            <option value="" selected disabled> <?php esc_html_e('Status', 'better-payment'); ?> </option>
+                                            <option value="all" <?php echo $transaction_pagination_status === 'all' ? 'selected' : ''; ?> > <?php esc_html_e('All', 'better-payment'); ?> </option>
+                                            <option value="completed" <?php echo $transaction_pagination_status === 'completed' ? 'selected' : ''; ?> > <?php esc_html_e('Completed', 'better-payment'); ?> </option>
+                                            <option value="incomplete" <?php echo $transaction_pagination_status === 'incomplete' ? 'selected' : ''; ?> > <?php esc_html_e('Incomplete', 'better-payment'); ?> </option>
+                                            <option value="refunded" <?php echo $transaction_pagination_status === 'refunded' ? 'selected' : ''; ?> > <?php esc_html_e('Refunded', 'better-payment'); ?> </option>
                                             
                                         </select>
                                         <?php 
@@ -151,14 +151,14 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                 </div>
                                 
                                 <div class="mb20">
-                                    <label class="is-hidden" for="#"><?php _e('Sort By', 'better-payment'); ?></label>
+                                    <label class="is-hidden"><?php esc_html_e('Sort By', 'better-payment'); ?></label>
                                     <div class="bp-select">
                                         <select name="order_by1" class="order-by1 is-hidden">
-                                            <option value="" selected disabled> <?php _e('Sort By', 'better-payment'); ?> </option>
-                                            <option value="payment_date" <?php ( $transaction_pagination_orderby === 'payment_date' || $transaction_pagination_orderby === 'id' ) ? 'selected' : ''; ?> > <?php _e('Payment Date', 'better-payment'); ?> </option>
-                                            <option value="email" <?php $transaction_pagination_orderby === 'email' ? 'selected' : ''; ?> > <?php _e('Email Address', 'better-payment'); ?> </option>
-                                            <option value="amount" <?php $transaction_pagination_orderby === 'amount' ? 'selected' : ''; ?> > <?php _e('Amount', 'better-payment'); ?> </option>
-                                            <!-- <option value="status" <?php //$transaction_pagination_orderby === 'status' ? 'selected' : ''; ?> > <?php //_e('Status', 'better-payment'); ?> </option> -->
+                                            <option value="" selected disabled> <?php esc_html_e('Sort By', 'better-payment'); ?> </option>
+                                            <option value="payment_date" <?php ( $transaction_pagination_orderby === 'payment_date' || $transaction_pagination_orderby === 'id' ) ? 'selected' : ''; ?> > <?php esc_html_e('Payment Date', 'better-payment'); ?> </option>
+                                            <option value="email" <?php $transaction_pagination_orderby === 'email' ? 'selected' : ''; ?> > <?php esc_html_e('Email Address', 'better-payment'); ?> </option>
+                                            <option value="amount" <?php $transaction_pagination_orderby === 'amount' ? 'selected' : ''; ?> > <?php esc_html_e('Amount', 'better-payment'); ?> </option>
+                                            <!-- <option value="status" <?php //$transaction_pagination_orderby === 'status' ? 'selected' : ''; ?> > <?php //esc_html_e('Status', 'better-payment'); ?> </option> -->
                                         </select>
 
                                         <?php 
@@ -176,12 +176,12 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                     </div>
                                 </div>
                                 <div class="mb20">
-                                    <label class="is-hidden" for="#"> <?php _e('Sort Order', 'better-payment'); ?> </label>
+                                    <label class="is-hidden"> <?php esc_html_e('Sort Order', 'better-payment'); ?> </label>
                                     <div class="bp-select">
                                         <select name="order1" class="order1 is-hidden">
-                                            <option value="" selected disabled> <?php _e('Sort Order', 'better-payment'); ?> </option>
-                                            <option value="DESC" <?php echo $transaction_pagination_order === 'DESC' ? 'selected' : ''; ?> > <?php _e('Descending', 'better-payment'); ?> </option>
-                                            <option value="ASC" <?php echo $transaction_pagination_order === 'ASC' ? 'selected' : ''; ?> > <?php _e('Ascending', 'better-payment'); ?> </option>
+                                            <option value="" selected disabled> <?php esc_html_e('Sort Order', 'better-payment'); ?> </option>
+                                            <option value="DESC" <?php echo $transaction_pagination_order === 'DESC' ? 'selected' : ''; ?> > <?php esc_html_e('Descending', 'better-payment'); ?> </option>
+                                            <option value="ASC" <?php echo $transaction_pagination_order === 'ASC' ? 'selected' : ''; ?> > <?php esc_html_e('Ascending', 'better-payment'); ?> </option>
                                         </select>
 
                                         <?php 
@@ -198,13 +198,13 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                     </div>
                                 </div>
                                 <div class="mb20">
-                                    <label class="is-hidden" for="#"> <?php _e('Source', 'better-payment'); ?> </label>
+                                    <label class="is-hidden"> <?php esc_html_e('Source', 'better-payment'); ?> </label>
                                     <div class="bp-select">
                                         <select name="source1" class="source1 is-hidden">
-                                            <option value="" selected disabled> <?php _e('Source', 'better-payment'); ?> </option>
-                                            <option value="paypal" <?php echo $transaction_pagination_source === 'paypal' ? 'selected' : ''; ?> > <?php _e('PayPal', 'better-payment'); ?> </option>
-                                            <option value="stripe" <?php echo $transaction_pagination_source === 'stripe' ? 'selected' : ''; ?> > <?php _e('Stripe', 'better-payment'); ?> </option>
-                                            <option value="paystack" <?php echo $transaction_pagination_source === 'paystack' ? 'selected' : ''; ?> > <?php _e('Paystack', 'better-payment'); ?> </option>
+                                            <option value="" selected disabled> <?php esc_html_e('Source', 'better-payment'); ?> </option>
+                                            <option value="paypal" <?php echo $transaction_pagination_source === 'paypal' ? 'selected' : ''; ?> > <?php esc_html_e('PayPal', 'better-payment'); ?> </option>
+                                            <option value="stripe" <?php echo $transaction_pagination_source === 'stripe' ? 'selected' : ''; ?> > <?php esc_html_e('Stripe', 'better-payment'); ?> </option>
+                                            <option value="paystack" <?php echo $transaction_pagination_source === 'paystack' ? 'selected' : ''; ?> > <?php esc_html_e('Paystack', 'better-payment'); ?> </option>
                                         </select>
 
                                         <?php 
@@ -221,8 +221,8 @@ $search_text = $args['search_text'] ? $args['search_text'] : '';
                                         <?php $better_payment_helper_obj->bp_template_render(BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/partials/custom-dropdown.php", $data); ?>
                                     </div>
                                 </div>
-                                <button class="button button__active better-payment-transaction-filter"> <?php _e('Filter', 'better-payment'); ?> </button>
-                                <button class="button better-payment-transaction-reset"> <?php _e('Reset', 'better-payment'); ?> </button>
+                                <button class="button button__active better-payment-transaction-filter"> <?php esc_html_e('Filter', 'better-payment'); ?> </button>
+                                <button class="button better-payment-transaction-reset"> <?php esc_html_e('Reset', 'better-payment'); ?> </button>
 
                                 <div class="bp-modal">
                                     <div class="modal bp-custom-time-period">

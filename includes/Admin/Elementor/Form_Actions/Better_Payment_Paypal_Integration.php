@@ -54,12 +54,30 @@ class Better_Payment_Paypal_Integration extends Action_Base {
         $widget->add_control(
             'better_payment_form_paypal_currency',
             [
-                'label'   => esc_html__( 'Currency Symbols', 'better-payment' ),
+                'label'   => esc_html__( 'Currency', 'better-payment' ),
                 'type'    => Controls_Manager::SELECT,
                 'default' => esc_html($this->better_payment_global_settings['better_payment_settings_general_general_currency']),
                 'options' => $better_payment_helper->get_currency_list(),
             ]
         );
+
+        $widget->add_control(
+			'better_payment_form_currency_alignment_paypal',
+			[
+				'label' => esc_html__( 'Currency Alignment', 'better-payment' ),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'left' => [
+						'title' => esc_html__( 'Left', 'better-payment' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'right' => [
+						'title' => esc_html__( 'Right', 'better-payment' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+			]
+		);
 
         $widget->add_control(
             'better_payment_paypal_business_email',
@@ -148,12 +166,16 @@ class Better_Payment_Paypal_Integration extends Action_Base {
         $page_id = $el_form_form_settings['form_post_id'] ? $el_form_form_settings['form_post_id'] : ''; 
         $widget_id = $el_form_form_settings['id'] ? $el_form_form_settings['id'] : ''; 
 
-        if ( empty( $sent_data[ 'payment_amount' ] ) ) {
+        if ( empty( $sent_data['payment_amount'] ) && empty( $sent_data['primary_payment_amount_radio'] ) ) {
             $ajax_handler->add_error_message( 'Amount field is required!' );
             return false;
         }
 
-        $amount   = floatval($sent_data[ 'payment_amount' ]);
+        $amount   = floatval( $sent_data['payment_amount'] );
+        if ( empty( $amount ) && ! empty( $sent_data['primary_payment_amount_radio'] ) ) {
+            $amount = floatval( $sent_data['primary_payment_amount_radio'] );
+        }
+
         $quantity = 1;
         if ( !empty( $sent_data[ 'pay_quantity' ] ) ) {
             $quantity = intval( $sent_data[ 'pay_quantity' ] );
@@ -167,8 +189,8 @@ class Better_Payment_Paypal_Integration extends Action_Base {
             'business'      => $email,
             'currency_code' => $record->get_form_settings( 'better_payment_form_paypal_currency' ),
             'rm'            => '2',
-            'return'        => esc_url( $return_url ),
-            'cancel_return' => esc_url( $cancel_url ),
+            'return'        => esc_url_raw( $return_url ),
+            'cancel_return' => esc_url_raw( $cancel_url ),
             'item_number'   => $order_id,
             'quantity'      => $quantity,
             'item_name'     => 'Test Product',
@@ -176,13 +198,18 @@ class Better_Payment_Paypal_Integration extends Action_Base {
             'cmd'           => $button_type,
         ];
 
+        $customer_name = ! empty( $sent_data['name'] ) ? $sent_data['name'] : '';
+        $customer_name = ! empty( $sent_data['first_name'] ) ? $customer_name . ' ' .$sent_data['first_name'] : $customer_name;
+        $customer_name = ! empty( $sent_data['last_name'] ) ? $customer_name . ' ' .$sent_data['last_name'] : $customer_name;
+
         $better_form_fields = [
-            'email' => $email,
-            'el_form_fields' => maybe_serialize($sent_data),
-            'amount' => $record->get_form_settings( 'better_payment_form_paypal_currency' ) . $amount,
-            'referer_page_id' => $page_id,
-            'referer_widget_id' => $widget_id,
-            'source' => 'paypal'
+            'primary_first_name'    => $customer_name,
+            'email'                 => $email,
+            'el_form_fields'        => maybe_serialize( $sent_data ),
+            'amount'                => $record->get_form_settings('better_payment_form_paypal_currency') . $amount,
+            'referer_page_id'       => $page_id,
+            'referer_widget_id'     => $widget_id,
+            'source'                => 'paypal'
         ];
 
         Better_Payment_Handler::payment_create(
