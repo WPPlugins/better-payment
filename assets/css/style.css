@@ -57,7 +57,6 @@
   font-family: "DM Sans", sans-serif;
   line-height: 1.7;
   font-weight: 400;
-  min-height: 100vh;
   background: #fff;
   color: #000;
   -webkit-font-smoothing: antialiased;
@@ -76,6 +75,9 @@
   -o-scroll-behavior: smooth;
   scroll-behavior: smooth;
   font-size: 16px;
+}
+.better-payment:not(.notice) {
+  min-height: 100vh;
 }
 
 @media (max-width: 1199.98px) {
@@ -2519,7 +2521,7 @@
   padding-bottom: 0;
 }
 
-#wpbody-content > .better-payment {
+#wpbody-content > .better-payment:not(.notice) {
   /* margin-left: -20px; */
   margin-left: -5px;
 }

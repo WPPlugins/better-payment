@@ -5,7 +5,7 @@ Tags: better payment, elementor payment, paypal payment, stripe payment, donatio
 Requires at least: 5.0
 Tested up to: 6.4
 Requires PHP: 7.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.2 - 27/12/2023 =
+- Revamped: Admin notice mechanism for better performance
+- Few minor bug fixes & improvements
 
 = 1.0.1 - 11/12/2023 =
 - Added: Min, max and default value support for amount field.

@@ -11,6 +11,10 @@ class ComposerStaticInit2ee63c42571df996aa8fe4baf5c16be6
     );
 
     public static $prefixLengthsPsr4 = array (
+        'P' => 
+        array (
+            'PriyoMukul\\WPNotice\\' => 20,
+        ),
         'B' => 
         array (
             'Better_Payment\\Lite\\' => 20,
@@ -18,6 +22,10 @@ class ComposerStaticInit2ee63c42571df996aa8fe4baf5c16be6
     );
 
     public static $prefixDirsPsr4 = array (
+        'PriyoMukul\\WPNotice\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/priyomukul/wp-notice/src',
+        ),
         'Better_Payment\\Lite\\' => 
         array (
             0 => __DIR__ . '/../..' . '/includes',
@@ -25,7 +33,47 @@ class ComposerStaticInit2ee63c42571df996aa8fe4baf5c16be6
     );
 
     public static $classMap = array (
+        'Better_Payment\\Lite\\API' => __DIR__ . '/../..' . '/includes/API.php',
+        'Better_Payment\\Lite\\Admin' => __DIR__ . '/../..' . '/includes/Admin.php',
+        'Better_Payment\\Lite\\Admin\\Better_Payment_DB' => __DIR__ . '/../..' . '/includes/Admin/Better_Payment_DB.php',
+        'Better_Payment\\Lite\\Admin\\Better_Payment_Settings' => __DIR__ . '/../..' . '/includes/Admin/Better_Payment_Settings.php',
+        'Better_Payment\\Lite\\Admin\\Better_Payment_Setup_Wizard' => __DIR__ . '/../..' . '/includes/Admin/Better_Payment_Setup_Wizard.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Better_Payment_EL_Integration' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Better_Payment_EL_Integration.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Better_Payment_Widget' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Better_Payment_Widget.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Controls\\Select2' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Controls/Select2.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Form_Actions\\Better_Payment_Payment_Amount_Field' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Form_Actions/Better_Payment_Payment_Amount_Field.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Form_Actions\\Better_Payment_Payment_Amount_Integration' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Form_Actions/Better_Payment_Payment_Amount_Integration.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Form_Actions\\Better_Payment_Paypal_Integration' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Form_Actions/Better_Payment_Paypal_Integration.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Form_Actions\\Better_Payment_Paystack_Integration' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Form_Actions/Better_Payment_Paystack_Integration.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Form_Actions\\Better_Payment_Stripe_Integration' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Form_Actions/Better_Payment_Stripe_Integration.php',
+        'Better_Payment\\Lite\\Admin\\Elementor\\Widget' => __DIR__ . '/../..' . '/includes/Admin/Elementor/Widget.php',
+        'Better_Payment\\Lite\\Admin\\Menu' => __DIR__ . '/../..' . '/includes/Admin/Menu.php',
+        'Better_Payment\\Lite\\Ajax' => __DIR__ . '/../..' . '/includes/Ajax.php',
+        'Better_Payment\\Lite\\Assets' => __DIR__ . '/../..' . '/includes/Assets.php',
+        'Better_Payment\\Lite\\Classes\\Better_Payment_Actions' => __DIR__ . '/../..' . '/includes/Classes/Better_Payment_Actions.php',
+        'Better_Payment\\Lite\\Classes\\Better_Payment_Handler' => __DIR__ . '/../..' . '/includes/Classes/Better_Payment_Handler.php',
+        'Better_Payment\\Lite\\Classes\\Better_Payment_Helper' => __DIR__ . '/../..' . '/includes/Classes/Better_Payment_Helper.php',
+        'Better_Payment\\Lite\\Classes\\Better_Payment_Migrator' => __DIR__ . '/../..' . '/includes/Classes/Better_Payment_Migrator.php',
+        'Better_Payment\\Lite\\Classes\\Better_Payment_Plugin_Usage_Tracker' => __DIR__ . '/../..' . '/includes/Classes/Better_Payment_Plugin_Usage_Tracker.php',
+        'Better_Payment\\Lite\\Classes\\Export' => __DIR__ . '/../..' . '/includes/Classes/Export.php',
+        'Better_Payment\\Lite\\Controller' => __DIR__ . '/../..' . '/includes/Controller.php',
+        'Better_Payment\\Lite\\Frontend' => __DIR__ . '/../..' . '/includes/Frontend.php',
+        'Better_Payment\\Lite\\Installer' => __DIR__ . '/../..' . '/includes/Installer.php',
+        'Better_Payment\\Lite\\Model' => __DIR__ . '/../..' . '/includes/Model.php',
+        'Better_Payment\\Lite\\Models\\TransactionModel' => __DIR__ . '/../..' . '/includes/Models/TransactionModel.php',
+        'Better_Payment\\Lite\\Traits\\ElementorHelper' => __DIR__ . '/../..' . '/includes/Traits/ElementorHelper.php',
+        'Better_Payment\\Lite\\Traits\\Elements' => __DIR__ . '/../..' . '/includes/Traits/Elements.php',
+        'Better_Payment\\Lite\\Traits\\Helper' => __DIR__ . '/../..' . '/includes/Traits/Helper.php',
+        'Better_Payment\\Lite\\Traits\\WordPressHelper' => __DIR__ . '/../..' . '/includes/Traits/WordPressHelper.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'PriyoMukul\\WPNotice\\Dismiss' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Dismiss.php',
+        'PriyoMukul\\WPNotice\\Notice' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Notice.php',
+        'PriyoMukul\\WPNotice\\Notices' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Notices.php',
+        'PriyoMukul\\WPNotice\\Utils\\Base' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Utils/Base.php',
+        'PriyoMukul\\WPNotice\\Utils\\CacheBank' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Utils/CacheBank.php',
+        'PriyoMukul\\WPNotice\\Utils\\Helper' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Utils/Helper.php',
+        'PriyoMukul\\WPNotice\\Utils\\NoticeRemover' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Utils/NoticeRemover.php',
+        'PriyoMukul\\WPNotice\\Utils\\Storage' => __DIR__ . '/..' . '/priyomukul/wp-notice/src/Utils/Storage.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
