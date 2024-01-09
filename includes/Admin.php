@@ -2,12 +2,12 @@
 
 namespace Better_Payment\Lite;
 
-use Better_Payment\Lite\Admin\Better_Payment_Settings;
-use Better_Payment\Lite\Admin\Elementor\Better_Payment_Widget;
+use Better_Payment\Lite\Admin\Settings;
 use Better_Payment\Lite\Admin\Elementor\Widget;
 use Better_Payment\Lite\Admin\Menu;
-use Better_Payment\Lite\Classes\Better_Payment_Helper;
+use Better_Payment\Lite\Classes\Helper;
 use Better_Payment\Lite\Classes\Export;
+use Better_Payment\Lite\Classes\Import;
 use PriyoMukul\WPNotice\Notices;
 use PriyoMukul\WPNotice\Utils\CacheBank;
 use PriyoMukul\WPNotice\Utils\NoticeRemover;
@@ -44,11 +44,11 @@ class Admin extends Controller{
         $this->pro_enabled = apply_filters('better_payment/pro_enabled', false);
 
         if ( defined( 'ELEMENTOR_VERSION' ) ) {
-            new Better_Payment_Settings();
+            new Settings();
         }
 
         if (!did_action('elementor/loaded')) {
-            $notice = new Better_Payment_Helper();
+            $notice = new Helper();
             $notice->elementor_not_loaded();
         }
 
@@ -174,6 +174,8 @@ class Admin extends Controller{
 
         $bpElementorWidgetObj = new Widget();
 
+        $bpImportObj = new Import();
+        
         $bpExportObj = new Export();
 
         // Handle select2 ajax search
@@ -185,6 +187,7 @@ class Admin extends Controller{
         add_action('elementor/controls/controls_registered',[$bpElementorWidgetObj, 'register_controls']);
 
         //Page: Transactions
+        add_action('admin_post_better-payment-transactions-import',[$bpImportObj, 'import_transactions']);
         add_action('wp_ajax_better-payment-transactions-export',[$bpExportObj, 'export_transactions']);
     }
 }

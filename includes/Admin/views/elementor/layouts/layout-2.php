@@ -2,9 +2,9 @@
     <div class="better-payment--wrapper">
         <div class="better-payment--container">
             <?php
-            use Better_Payment\Lite\Classes\Better_Payment_Helper;
+            use Better_Payment\Lite\Classes\Helper;
 
-            $better_payment_helper_obj = new Better_Payment_Helper();
+            $better_payment_helper_obj = new Helper();
             
             include BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/partials/layout-vars.php";
             ?>
@@ -158,15 +158,15 @@
                                                     <div class="payment__option">
                                                         <?php
                                                         if ( !empty( $settings['better_payment_form_paypal_enable'] ) && 'yes' === $settings['better_payment_form_paypal_enable'] ) {
-                                                            echo Better_Payment\Lite\Classes\Better_Payment_Handler::paypal_button(esc_attr($widgetObj->get_id()), $settings);
+                                                            echo Better_Payment\Lite\Classes\Handler::paypal_button(esc_attr($widgetObj->get_id()), $settings);
                                                         }
 
                                                         if ( !empty($settings['better_payment_form_stripe_enable'] ) && 'yes' === $settings['better_payment_form_stripe_enable'] ) {
-                                                            echo Better_Payment\Lite\Classes\Better_Payment_Handler::stripe_button(esc_attr($widgetObj->get_id()), $settings);
+                                                            echo Better_Payment\Lite\Classes\Handler::stripe_button(esc_attr($widgetObj->get_id()), $settings);
                                                         }
 
                                                         if ( !empty($settings['better_payment_form_paystack_enable'] ) && 'yes' === $settings['better_payment_form_paystack_enable'] ) {
-                                                            echo Better_Payment\Lite\Classes\Better_Payment_Handler::paystack_button(esc_attr($widgetObj->get_id()), $settings);
+                                                            echo Better_Payment\Lite\Classes\Handler::paystack_button(esc_attr($widgetObj->get_id()), $settings);
                                                         }
                                                         ?>
                                                     </div>

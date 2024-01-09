@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite\Admin;
 
-use Better_Payment\Lite\Classes\Better_Payment_Helper;
+use Better_Payment\Lite\Classes\Helper;
 
 /**
  * Exit if accessed directly
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
  * 
  * @since 0.0.1
  */
-class Better_Payment_DB {
+class DB {
 
     public static function get_table_name() {
         global $wpdb;
@@ -155,8 +155,8 @@ class Better_Payment_DB {
             'ASC'
         );
 
-        $better_payment_db_obj = new Better_Payment_DB();
-        $better_payment_helper_obj = new Better_Payment_Helper();
+        $better_payment_db_obj = new DB();
+        $better_payment_helper_obj = new Helper();
 
         $allowed_statuses = $better_payment_db_obj->allowed_statuses('all', 'v2');
         $allowed_statuses_types = $better_payment_db_obj->allowed_statuses_types('v2');
@@ -310,7 +310,7 @@ class Better_Payment_DB {
         $transaction_analytics = [];
 
         $table = self::get_table_name();
-        $better_payment_db_obj = new Better_Payment_DB();
+        $better_payment_db_obj = new DB();
 
         $total_transactions = $better_payment_db_obj->get_transactions_amount_by_statuses(array(), '', '', 'count', 1, $filtered_transactions );
 
@@ -377,7 +377,7 @@ class Better_Payment_DB {
      * @since 0.0.1
      */
     public function allowed_statuses($type = 'all', $version = 'v1'){
-        $helperObj = new Better_Payment_Helper();
+        $helperObj = new Helper();
         $statuses = $helperObj->get_statuses_by_transaction_type($type, $version);
         
         return $statuses;
@@ -389,7 +389,7 @@ class Better_Payment_DB {
      * @since 0.0.1
      */
     public function allowed_statuses_types($version = 'v1'){
-        $helperObj = new Better_Payment_Helper();
+        $helperObj = new Helper();
         $statuses = $helperObj->get_transaction_types($version);
         
         return $statuses;
@@ -404,7 +404,7 @@ class Better_Payment_DB {
     public function get_transactions_by_statuses($statuses = array(), $payment_date_from = '', $payment_date_to = '', $fetchNull=0) {
         global $wpdb;
 
-        $table = Better_Payment_DB::get_table_name();
+        $table = DB::get_table_name();
         $allowed_statuses = $this->allowed_statuses('all', 'v2');
         
         $nullDataQuery = $fetchNull ? " OR status IS NULL " : '';
@@ -448,7 +448,7 @@ class Better_Payment_DB {
     public function get_transactions_amount_by_statuses($statuses = array(), $payment_date_from = '', $payment_date_to = '', $count_or_amount = 'amount', $fetchNull=0, $filtered_transactions = array() ) {
         global $wpdb;
 
-        $table = Better_Payment_DB::get_table_name();
+        $table = DB::get_table_name();
         $allowed_statuses = $this->allowed_statuses('all', 'v2');
         
         $nullDataQuery = $fetchNull ? " OR status IS NULL " : '';

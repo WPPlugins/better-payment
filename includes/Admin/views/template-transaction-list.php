@@ -5,7 +5,7 @@
  *  $bp_admin_all_transactions : contains all values
  */
 
-use Better_Payment\Lite\Classes\Better_Payment_Helper;
+use Better_Payment\Lite\Classes\Helper;
 
 ?>
 
@@ -105,7 +105,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                     <div class="table__col col__status">
                         <?php
                         $bp_transaction_status_for_color = $bp_transaction->status ? sanitize_text_field($bp_transaction->status) : '';
-                        $bp_helper_obj = new Better_Payment_Helper();
+                        $bp_helper_obj = new Helper();
                         $bp_transaction_status_color = $bp_helper_obj->get_color_by_transaction_status($bp_transaction_status_for_color, 'v2');
                         $td_status_btn_text_v2 = $bp_helper_obj->get_type_by_transaction_status($bp_transaction_status_for_color, 'v2');
 

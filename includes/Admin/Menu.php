@@ -18,6 +18,8 @@ if (!defined('ABSPATH')) {
  */
 class Menu extends Controller{
 
+    protected $pro_enabled;
+
     /**
      * Initialize the class
      * 
@@ -28,6 +30,8 @@ class Menu extends Controller{
     }
 
     public function init($end = 'backend'){
+        $this->pro_enabled = apply_filters('better_payment/pro_enabled', false);
+
 		if('backend' === $end) {
 			add_action('admin_enqueue_scripts', array($this, 'handle_scripts_and_styles'));
 		}else if('frontend' === $end){
@@ -100,7 +104,16 @@ class Menu extends Controller{
 	 * @since 0.0.1
 	 */
 	public function better_payment_menu_slugs() {
-		return apply_filters( 'better_payment/admin/get_page_menu_slug_list', array( 'better-payment-settings', 'better-payment-transactions' ) );
+		$menu_slugs = array(
+			'better-payment-settings', 
+			'better-payment-transactions',
+		);
+
+		if( ! $this->pro_enabled ){
+			$menu_slugs[] = 'better-payment-analytics';
+		}
+
+		return apply_filters( 'better_payment/admin/get_page_menu_slug_list', $menu_slugs );
 	}
 
 }

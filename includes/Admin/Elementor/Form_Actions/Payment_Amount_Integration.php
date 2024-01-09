@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite\Admin\Elementor\Form_Actions;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
+use Better_Payment\Lite\Admin\DB;
 use Elementor\Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 0.0.1
  */
-class Better_Payment_Payment_Amount_Integration extends Action_Base {
+class Payment_Amount_Integration extends Action_Base {
     private $better_payment_global_settings = [];
 
     public function get_name() {
@@ -38,7 +38,7 @@ class Better_Payment_Payment_Amount_Integration extends Action_Base {
      * @param \Elementor\Widget_Base $widget
      */
     public function register_settings_section( $widget ) {
-        $this->better_payment_global_settings = Better_Payment_DB::get_settings();
+        $this->better_payment_global_settings = DB::get_settings();
 
         $widget->start_controls_section(
             'section_better_payment_payment_amount',

@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite\Classes;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
+use Better_Payment\Lite\Admin\DB;
 use Better_Payment\Lite\Controller;
 
 /**
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
  * 
  * @since 0.0.1
  */
-class Better_Payment_Handler extends Controller{
+class Handler extends Controller{
 
     /**
      * PayPal button
@@ -64,7 +64,7 @@ class Better_Payment_Handler extends Controller{
         $stripe_button_html = ob_get_clean();
         $stripe_button_html = apply_filters( 'better_payment/elementor/editor/stripe_button_html', $stripe_button_html, $widget_id, $settings );
 
-        echo wp_kses( $stripe_button_html,  (new Better_Payment_Handler())->bp_allowed_tags() );
+        echo wp_kses( $stripe_button_html,  (new Handler())->bp_allowed_tags() );
     }
 
     /**
@@ -82,7 +82,7 @@ class Better_Payment_Handler extends Controller{
         $paystack_button_html = ob_get_clean();
         $paystack_button_html = apply_filters( 'better_payment/elementor/editor/paystack_button_html', $paystack_button_html, $widget_id, $settings );
 
-        echo wp_kses( $paystack_button_html,  (new Better_Payment_Handler())->bp_allowed_tags() );
+        echo wp_kses( $paystack_button_html,  (new Handler())->bp_allowed_tags() );
     }
 
     public static function hide_show_payment_button_class( $settings, $type = 'paypal' ){
@@ -539,7 +539,7 @@ class Better_Payment_Handler extends Controller{
         //Send Email: customer and admin
         $better_txn_id = sanitize_text_field( $transaction_id );
         $better_cus_email = sanitize_email( $customer_email );
-        $better_payment_global_settings = Better_Payment_DB::get_settings();
+        $better_payment_global_settings = DB::get_settings();
 
         $better_payment_email_to = !empty($better_payment_global_settings['better_payment_settings_general_email_to']) ? $better_payment_global_settings['better_payment_settings_general_email_to'] : get_option( 'admin_email' );
         $better_payment_email_subject = !empty($better_payment_global_settings['better_payment_settings_general_email_subject']) ? $better_payment_global_settings['better_payment_settings_general_email_subject'] :  __('Better Payment Transaction', 'better-payment');

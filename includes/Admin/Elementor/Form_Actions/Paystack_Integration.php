@@ -2,8 +2,8 @@
 
 namespace Better_Payment\Lite\Admin\Elementor\Form_Actions;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
-use Better_Payment\Lite\Classes\Better_Payment_Handler;
+use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\Handler;
 use Elementor\Controls_Manager;
 use ElementorPro\Modules\Forms\Classes\Action_Base;
 use ElementorPro\Modules\Forms\Classes\Ajax_Handler;
@@ -14,7 +14,7 @@ use ElementorPro\Modules\Forms\Classes\Form_Record;
  *
  * @since 0.0.1
  */
-class Better_Payment_Paystack_Integration extends Action_Base {
+class Paystack_Integration extends Action_Base {
     private $better_payment_global_settings = [];
 
     public function __construct() {
@@ -38,7 +38,7 @@ class Better_Payment_Paystack_Integration extends Action_Base {
      */
     public function register_settings_section( $widget ) {
 
-        $this->better_payment_global_settings = Better_Payment_DB::get_settings();
+        $this->better_payment_global_settings = DB::get_settings();
 
         $widget->start_controls_section(
             'section_paystack_payment',
@@ -51,7 +51,7 @@ class Better_Payment_Paystack_Integration extends Action_Base {
             ]
         );
 
-        $better_payment_helper = new \Better_Payment\Lite\Classes\Better_Payment_Helper();
+        $better_payment_helper = new \Better_Payment\Lite\Classes\Helper();
 
         $widget->add_control(
             'better_payment_form_paystack_currency',
@@ -66,6 +66,8 @@ class Better_Payment_Paystack_Integration extends Action_Base {
         $better_payment_is_paystack_live = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] ) && 'yes' === $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] ? 1 : 0;
         $paystack_live_key = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public'] : '';
         $paystack_test_key = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public'] : '';
+        $paystack_live_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] : '';
+        $paystack_test_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] : '';
 
         $widget->add_control(
             'better_payment_paystack_public_key',
@@ -93,7 +95,7 @@ class Better_Payment_Paystack_Integration extends Action_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_paystack_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret']),
+                'default'     => $better_payment_is_paystack_live ? esc_html( $paystack_live_secret ) : esc_html( $paystack_test_secret ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -223,7 +225,7 @@ class Better_Payment_Paystack_Integration extends Action_Base {
                 'source' => 'paystack'
             ];
             
-            Better_Payment_Handler::payment_create(
+            Handler::payment_create(
                 [
                     'amount'         => $amount,
                     'order_id'       => $order_id,

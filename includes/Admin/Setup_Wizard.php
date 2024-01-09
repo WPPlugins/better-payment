@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite\Admin;
 
-use Better_Payment\Lite\Classes\Better_Payment_Plugin_Usage_Tracker;
+use Better_Payment\Lite\Classes\Plugin_Usage_Tracker;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
  *
  * @since 0.0.2
  */
-class Better_Payment_Setup_Wizard
+class Setup_Wizard
 {
     protected $file_version;
 
@@ -213,7 +213,7 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
      */
     public function tab_content($bp_admin_saved_settings)
     {
-        $bp_admin_saved_settings = Better_Payment_DB::get_settings();
+        $bp_admin_saved_settings = DB::get_settings();
         $currency_list = $this->get_currency_list();
     ?>
         <div class="better-payment-setup-body better-payment">
@@ -413,7 +413,7 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
     ?>
         <div class="better-payment-setup-wizard-wrap">
             <?php
-    		$bp_admin_saved_settings = Better_Payment_DB::get_settings();
+    		$bp_admin_saved_settings = DB::get_settings();
             
             $this->change_site_title();
             $this->tab_step();
@@ -439,8 +439,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
 		}
 
         try{
-            Better_Payment_Settings::save_default_settings(1);
-            Better_Payment_Settings::save_settings($_POST['form_data']);
+            Settings::save_default_settings(1);
+            Settings::save_settings($_POST['form_data']);
             
             $posted_field_opt_in_val = '';
             foreach ($_POST['form_data'] as $posted_field) {
@@ -481,8 +481,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
         
         require_once BETTER_PAYMENT_PATH . 'includes/class-better-payment-plugin-usage-tracker.php';
 
-        if ( class_exists( 'Better_Payment_Plugin_Usage_Tracker' ) ){
-            $tracker = Better_Payment_Plugin_Usage_Tracker::get_instance( BETTER_PAYMENT_FILE, [
+        if ( class_exists( 'Plugin_Usage_Tracker' ) ){
+            $tracker = Plugin_Usage_Tracker::get_instance( BETTER_PAYMENT_FILE, [
                 'opt_in'       => true,
                 'goodbye_form' => true,
                 'item_id'      => '64e1f724b5e14edb343e'

@@ -2,12 +2,12 @@
 
 namespace Better_Payment\Lite\Admin\Elementor;
 
-use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Payment_Amount_Field;
-use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Payment_Amount_Integration;
-use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Paypal_Integration;
-use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Stripe_Integration;
-use Better_Payment\Lite\Admin\Elementor\Form_Actions\Better_Payment_Paystack_Integration;
-use Better_Payment\Lite\Classes\Better_Payment_Handler;
+use Better_Payment\Lite\Admin\Elementor\Form_Actions\Payment_Amount_Field;
+use Better_Payment\Lite\Admin\Elementor\Form_Actions\Payment_Amount_Integration;
+use Better_Payment\Lite\Admin\Elementor\Form_Actions\Paypal_Integration;
+use Better_Payment\Lite\Admin\Elementor\Form_Actions\Stripe_Integration;
+use Better_Payment\Lite\Admin\Elementor\Form_Actions\Paystack_Integration;
+use Better_Payment\Lite\Classes\Handler;
 
 /**
  * Exit if accessed directly
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
  *
  * @since 0.0.1
  */
-class Better_Payment_EL_Integration {
+class EL_Integration {
 
     private $payment_amount = 'payment_amount';
 
@@ -57,11 +57,11 @@ class Better_Payment_EL_Integration {
 
         wp_enqueue_style( 'better-payment-common-style' );
 
-        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'better-payment', new Better_Payment_Payment_Amount_Integration() ); 
-        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'PayPal', new Better_Payment_Paypal_Integration() );
-        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Stripe', new Better_Payment_Stripe_Integration() );
-        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Paystack', new Better_Payment_Paystack_Integration() );
-        \ElementorPro\Modules\Forms\Module::instance()->add_form_field_type( 'payment_amount', new Better_Payment_Payment_Amount_Field() );
+        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'better-payment', new Payment_Amount_Integration() ); 
+        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'PayPal', new Paypal_Integration() );
+        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Stripe', new Stripe_Integration() );
+        \ElementorPro\Modules\Forms\Module::instance()->add_form_action( 'Paystack', new Paystack_Integration() );
+        \ElementorPro\Modules\Forms\Module::instance()->add_form_field_type( 'payment_amount', new Payment_Amount_Field() );
     }
 
     /**
@@ -71,7 +71,7 @@ class Better_Payment_EL_Integration {
      */
     public function elementor_pro_form_response( $settings, $obj ) {
         wp_enqueue_style( 'better-payment-el' );
-        $response = Better_Payment_Handler::manage_response( $settings, $obj->get_id() );
+        $response = Handler::manage_response( $settings, $obj->get_id() );
         if ( $response ) {
 			$obj->add_render_attribute( 'form', 'style', 'display:none' );
             return false;

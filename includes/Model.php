@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
+use Better_Payment\Lite\Admin\DB;
 
 /**
  * Exit if accessed directly
@@ -34,6 +34,6 @@ class Model {
      */
     public function __construct()
     {
-        $this->table_name = Better_Payment_DB::get_table_name();
+        $this->table_name = DB::get_table_name();
     }
 }

@@ -2,8 +2,8 @@
 
 namespace Better_Payment\Lite\Admin\Elementor\Form_Actions;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
-use Better_Payment\Lite\Classes\Better_Payment_Handler;
+use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\Handler;
 use Elementor\Widget_Base;
 use ElementorPro\Modules\Forms\Classes;
 use Elementor\Controls_Manager;
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 0.0.1
  */
-class Better_Payment_Payment_Amount_Field extends Field_Base {
+class Payment_Amount_Field extends Field_Base {
 
 	public function get_type() {
 		return 'payment_amount';
@@ -63,7 +63,7 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 
 		$better_payment_amount_readonly 		= ! empty( $item['bp_field_default_fixed'] ) ? 'readonly' : '';
 		$better_payment_form_currency 			= $this->get_better_payment_form_currency($form);
-        $better_payment_form_currency_symbol 	= Better_Payment_Handler::get_currency_symbols( $better_payment_form_currency );
+        $better_payment_form_currency_symbol 	= Handler::get_currency_symbols( $better_payment_form_currency );
         
 		$bp_payment_amount_input = '<input type="number" class="elementor-field elementor-size-sm elementor-field-textual bp-elementor-field-textual-amount" ' . $form->get_render_attribute_string( 'input' . $item['custom_id'] ) . '>';
 
@@ -185,7 +185,7 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 			return;
 		}
 
-        $global_settings	= Better_Payment_DB::get_settings();
+        $global_settings	= DB::get_settings();
         $currency			= $global_settings['better_payment_settings_general_general_currency'];
 		$currency_alignment = 'left';
 
@@ -197,7 +197,7 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
 			$currency_alignment = ! empty( $settings['better_payment_form_currency_alignment_stripe'] ) ? $settings['better_payment_form_currency_alignment_stripe'] : $currency_alignment;
 		}
 
-		$currency_symbol 		= Better_Payment_Handler::get_currency_symbols( esc_html( $currency ) );
+		$currency_symbol 		= Handler::get_currency_symbols( esc_html( $currency ) );
 		$currency_symbol_left	= 'left'    === $currency_alignment ? $currency_symbol : '';
         $currency_symbol_right	= 'right'   === $currency_alignment ? $currency_symbol : '' ;
 
@@ -369,7 +369,7 @@ class Better_Payment_Payment_Amount_Field extends Field_Base {
         $instance = $form->get_settings_for_display();
         $submit_actions = $instance['submit_actions'];
         
-        $better_payment_global_currency = Better_Payment_DB::get_settings('better_payment_settings_general_general_currency'); //USD
+        $better_payment_global_currency = DB::get_settings('better_payment_settings_general_general_currency'); //USD
         $better_payment_global_currency = !empty($better_payment_global_currency) ? esc_html( $better_payment_global_currency ) : 'USD';
         
         if(in_array('paypal', $submit_actions)){

@@ -2,8 +2,8 @@
 
 namespace Better_Payment\Lite\Admin\Elementor;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
-use Better_Payment\Lite\Classes\Better_Payment_Handler;
+use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\Handler;
 use Better_Payment\Lite\Traits\Helper;
 use \Elementor\Controls_Manager as Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
@@ -65,7 +65,7 @@ class Better_Payment_Widget extends Widget_Base {
     }
 
     protected function register_controls() {
-        $this->better_payment_global_settings = Better_Payment_DB::get_settings();
+        $this->better_payment_global_settings = DB::get_settings();
 
         $this->start_controls_section(
             'better_payment_form_setting',
@@ -257,7 +257,7 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
-        $better_payment_helper = new \Better_Payment\Lite\Classes\Better_Payment_Helper();
+        $better_payment_helper = new \Better_Payment\Lite\Classes\Helper();
         $better_payment_general_currency = $this->better_payment_global_settings['better_payment_settings_general_general_currency'];
         
         $better_payment_general_currency_woocommerce = $better_payment_general_currency;
@@ -1733,6 +1733,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount a' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -2169,6 +2170,141 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+			'better_payment_form_fields_payment_method_label',
+			[
+				'label'     => esc_html__( 'Payment Method', 'better-payment' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+        $this->start_controls_tabs( 'better_payment_form_fields_payment_amount_border_tabs' );
+
+        $this->start_controls_tab(
+            'better_payment_form_fields_payment_method_border_tab_active',
+            [
+                'label' => __( 'Active', 'better-payment' ),
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'        => 'better_payment_form_fields_payment_method_border_active',
+                'label'       => __( 'Border', 'better-payment' ),
+                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox.active, {{WRAPPER}} .better-payment .payment-form-layout-1 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .payment-form-layout-2 .payment-method-checkbox.single-item.active',
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'better_payment_form_fields_payment_method_border_tab_inactive',
+            [
+                'label' => __( 'Inactive', 'better-payment' ),
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'        => 'better_payment_form_fields_payment_method_border_inactive',
+                'label'       => __( 'Border', 'better-payment' ),
+                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox',
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_control(
+			'better_payment_form_fields_input_icon_label',
+			[
+				'label'     => esc_html__( 'Input Icon', 'better-payment' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+        $this->add_control(
+            'better_payment_form_fields_input_icon_color',
+            [
+                'label'     => __( 'Color', 'better-payment' ),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '',
+                'selectors' => [
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon'               => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'              => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon i::before'     => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon i::before'    => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control .bp-currency-symbol'                => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'better_payment_form_fields_input_icon_size',
+            [
+                'label'      => __( 'Size', 'better-payment' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 300,
+                        'step' => 1,
+                    ],
+                ],
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon'   => 'font-size: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'  => 'font-size: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control .bp-currency-symbol'    => 'font-size: {{SIZE}}{{UNIT}}',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'better_payment_form_fields_input_icon_width',
+            [
+                'label'      => __( 'Width', 'better-payment' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 300,
+                        'step' => 1,
+                    ],
+                ],
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon'   => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'  => 'width: {{SIZE}}{{UNIT}}',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'better_payment_form_fields_input_icon_height',
+            [
+                'label'      => __( 'Height', 'better-payment' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 300,
+                        'step' => 1,
+                    ],
+                ],
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon'   => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'  => 'height: {{SIZE}}{{UNIT}}',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
     }
 
@@ -2559,7 +2695,7 @@ class Better_Payment_Widget extends Widget_Base {
 
         $payment_field = "number" ;
 
-        $response = Better_Payment_Handler::manage_response( $settings, $this->get_id() );
+        $response = Handler::manage_response( $settings, $this->get_id() );
         if ( $response ) {
             return false;
         }
@@ -2611,7 +2747,7 @@ class Better_Payment_Widget extends Widget_Base {
      * @since 0.0.1
      */
     public function render_amount_element( $settings ) {
-        $layout_form_currency_symbol    = Better_Payment_Handler::get_currency_symbols( esc_html($settings[ 'better_payment_form_currency' ]) );
+        $layout_form_currency_symbol    = Handler::get_currency_symbols( esc_html($settings[ 'better_payment_form_currency' ]) );
         $currency_alignment             = ! empty ( $settings['better_payment_form_currency_alignment'] ) ? $settings['better_payment_form_currency_alignment'] : 'left';
         $layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
         $layout_form_currency_right     = 'right'   === $currency_alignment ? $layout_form_currency_symbol : '' ;

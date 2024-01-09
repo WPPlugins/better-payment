@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
  * using wordpress functionality 
  * get_option and update_option.
  */
-class Better_Payment_Helper extends Controller
+class Helper extends Controller
 {
     /**
      * Check if elementor plugin is activated
@@ -285,6 +285,8 @@ class Better_Payment_Helper extends Controller
                     'pending',
                     'Pending',
                     'unpaid',
+                    'incomplete',
+                    'Incomplete',
                     NULL,
                 ],
                 'color' => '#FFDA15',
@@ -305,6 +307,8 @@ class Better_Payment_Helper extends Controller
                     'pending',
                     'Pending',
                     'success',
+                    'incomplete',
+                    'Incomplete',
                     NULL,
                 ],
                 'color' => '#999',

@@ -2,8 +2,8 @@
 
 namespace Better_Payment\Lite\Admin\Elementor\Form_Actions;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
-use Better_Payment\Lite\Classes\Better_Payment_Handler;
+use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\Handler;
 use Better_Payment\Lite\Traits\Helper;
 use Elementor\Controls_Manager;
 use ElementorPro\Modules\Forms\Classes\Action_Base;
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 0.0.1
  */
-class Better_Payment_Paypal_Integration extends Action_Base {
+class Paypal_Integration extends Action_Base {
     use Helper;
 
     private $better_payment_global_settings = [];
@@ -36,7 +36,7 @@ class Better_Payment_Paypal_Integration extends Action_Base {
      * @param \Elementor\Widget_Base $widget
      */
     public function register_settings_section( $widget ) {
-        $this->better_payment_global_settings = Better_Payment_DB::get_settings();
+        $this->better_payment_global_settings = DB::get_settings();
 
         $widget->start_controls_section(
             'section_paypal_payment',
@@ -49,7 +49,7 @@ class Better_Payment_Paypal_Integration extends Action_Base {
             ]
         );
 
-        $better_payment_helper = new \Better_Payment\Lite\Classes\Better_Payment_Helper();
+        $better_payment_helper = new \Better_Payment\Lite\Classes\Helper();
 
         $widget->add_control(
             'better_payment_form_paypal_currency',
@@ -212,7 +212,7 @@ class Better_Payment_Paypal_Integration extends Action_Base {
             'source'                => 'paypal'
         ];
 
-        Better_Payment_Handler::payment_create(
+        Handler::payment_create(
             [
                 'amount'       => $amount,
                 'order_id'     => $order_id,

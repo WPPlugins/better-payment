@@ -12,11 +12,9 @@ $layout_form_transaction_details_amount_text = !empty($settings["better_payment_
 $is_payment_type_woocommerce = !empty($settings["better_payment_form_payment_source"]) && 'woocommerce' === $settings["better_payment_form_payment_source"] ? true : false;
 
 $layout_form_currency = !empty($settings["better_payment_form_currency"]) ? $settings["better_payment_form_currency"] : '';
-$layout_form_currency_symbol = $layout_form_currency ? Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols(esc_html($layout_form_currency)) : '<i class="bp-icon bp-logo-2"></i>';
+$layout_form_currency_symbol = $layout_form_currency ? Better_Payment\Lite\Classes\Handler::get_currency_symbols(esc_html($layout_form_currency)) : '<i class="bp-icon bp-logo-2"></i>';
 
 $currency_alignment             = ! empty ( $settings['better_payment_form_currency_alignment'] ) ? $settings['better_payment_form_currency_alignment'] : 'left';
-$layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
-$layout_form_currency_right     = 'right'   === $currency_alignment ? $layout_form_currency_symbol : '' ;
 
 $product_name = '';
 $product_permalink = '';
@@ -30,7 +28,7 @@ if ($is_payment_type_woocommerce) {
         !empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($settings['better_payment_form_currency_woocommerce'])
     ) {
-        $layout_form_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($settings['better_payment_form_currency_woocommerce']) );
+        $layout_form_currency_symbol = \Better_Payment\Lite\Classes\Handler::get_currency_symbols( esc_html($settings['better_payment_form_currency_woocommerce']) );
     }
 
     //Fetch product data using product ID
@@ -47,3 +45,6 @@ if ($is_payment_type_woocommerce) {
         }
     }
 }
+
+$layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
+$layout_form_currency_right     = 'right'   === $currency_alignment ? $layout_form_currency_symbol : '' ;

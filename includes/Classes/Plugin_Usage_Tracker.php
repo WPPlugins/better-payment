@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 /**
  * Main SDK for Plugin_Usage_Tracker.
  */
-class Better_Payment_Plugin_Usage_Tracker
+class Plugin_Usage_Tracker
 {
     use Helper;
     

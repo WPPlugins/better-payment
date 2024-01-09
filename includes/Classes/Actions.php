@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * 
  * @since 0.0.1
  */
-class Better_Payment_Actions {
+class Actions {
     /**
      * Constructor
      * 
@@ -76,7 +76,7 @@ class Better_Payment_Actions {
             $el_settings_currency = $el_settings['better_payment_form_currency_woocommerce'];
         }
 
-        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Handler::get_currency_symbols( esc_html($el_settings_currency) );
 
         $primary_payment_amount = floatval( $_POST[ 'primary_payment_amount' ] );
 
@@ -118,7 +118,7 @@ class Better_Payment_Actions {
             $request_data[ 'primary_email' ] = sanitize_email( $better_form_fields[ 'primary_email' ] );
         }
         
-        Better_Payment_Handler::payment_create(
+        Handler::payment_create(
             [
                 'amount'       => floatval( $_POST[ 'primary_payment_amount' ] ),
                 'order_id'     => $order_id,
@@ -194,7 +194,7 @@ class Better_Payment_Actions {
             $el_settings_currency = $settings['better_payment_form_currency_woocommerce'];
         }
 
-        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Handler::get_currency_symbols( esc_html($el_settings_currency) );
 
         $request  = [
             'success_url'                => add_query_arg( [
@@ -276,7 +276,7 @@ class Better_Payment_Actions {
         $response_ar = json_decode( $response[ 'body' ] );
         
         if ( !empty( $response_ar->payment_intent ) ) {
-            Better_Payment_Handler::payment_create(
+            Handler::payment_create(
                 [
                     'amount'         => $amount,
                     'order_id'       => $order_id,
@@ -364,7 +364,7 @@ class Better_Payment_Actions {
             $el_settings_currency = $settings['better_payment_form_currency_woocommerce'];
         }
         
-        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Better_Payment_Handler::get_currency_symbols( esc_html($el_settings_currency) );
+        $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Handler::get_currency_symbols( esc_html($el_settings_currency) );
 
         $redirection_url_success    = ! empty( $el_settings['better_payment_form_success_page_url']['url'] )   ? esc_url( $el_settings['better_payment_form_success_page_url']['url'] )   : get_permalink( $page_id );
         $redirection_url_error      = ! empty( $el_settings['better_payment_form_error_page_url']['url'] )     ? esc_url( $el_settings['better_payment_form_error_page_url']['url'] )     : get_permalink( $page_id );
@@ -428,7 +428,7 @@ class Better_Payment_Actions {
             wp_send_json_error( $error_message );
         }
 
-        Better_Payment_Handler::payment_create(
+        Handler::payment_create(
             [
                 'amount'         => $amount,
                 'order_id'       => $order_id,
@@ -515,7 +515,7 @@ class Better_Payment_Actions {
     public function fetch_better_form_fields($el_settings, $post_data_form_fields) {
         $better_form_fields = array();
 
-        $better_payment_helper_obj = new Better_Payment_Helper();
+        $better_payment_helper_obj = new Helper();
         $post_data_primary_first_name = '';
         $post_data_primary_last_name = '';
         $post_data_primary_email = '';

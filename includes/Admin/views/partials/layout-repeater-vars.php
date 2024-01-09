@@ -29,6 +29,11 @@ if (!empty($item['better_payment_field_icon']['library'])) {
     }
 }
 
+$render_attribute_min = '';
+$render_attribute_max = '';
+$render_attribute_default = '';
+$render_attribute_default_fixed = '';
+
 if ($is_payment_amount_field) {
     $payment_amount_field_exists = 1;
     $render_attribute_class .= ' bp-custom-payment-amount ';

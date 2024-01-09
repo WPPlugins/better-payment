@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * 
  * @since 0.0.2
  */
-class Better_Payment_Migrator
+class Migrator
 {
 
     /**

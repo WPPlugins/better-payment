@@ -5,7 +5,7 @@
  * Description: Make instant payment with one click through Better Payment. It offers seamless integrations with Elementor and allows you to get payment through PayPal and Stripe and other popular gateways.
  * Plugin URI: https://wpdeveloper.com/
  * Author: WPDeveloper
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author URI: https://wpdeveloper.com/
  * Text Domain: better-payment
  * Domain Path: /languages
@@ -30,7 +30,7 @@ final class Better_Payment {
      * @var string
      * @since 0.0.1
      */
-    const version = '1.0.2';
+    const version = '1.0.3';
 
     /**
      * Class construcotr
@@ -116,11 +116,11 @@ final class Better_Payment {
         new Better_Payment\Lite\API();
 
         if (defined('ELEMENTOR_VERSION')) {
-            new Better_Payment\Lite\Classes\Better_Payment_Actions();
-            $el_integration = new Better_Payment\Lite\Admin\Elementor\Better_Payment_EL_Integration();
+            new Better_Payment\Lite\Classes\Actions();
+            $el_integration = new Better_Payment\Lite\Admin\Elementor\EL_Integration();
             $el_integration->init();
 
-            Better_Payment\Lite\Admin\Better_Payment_Settings::save_default_settings();
+            Better_Payment\Lite\Admin\Settings::save_default_settings();
         }
     }
 }
@@ -140,7 +140,7 @@ Better_Payment::init();
  * @since 0.0.2
  */
 function better_payment_migrator() {
-    Better_Payment\Lite\Classes\Better_Payment_Migrator::migrator();
+    Better_Payment\Lite\Classes\Migrator::migrator();
 }
 
 
@@ -159,11 +159,11 @@ add_action('wp_loaded', function () {
     $setup_wizard = get_option('better_payment_setup_wizard');
 
     if ($setup_wizard == 'redirect') {
-        Better_Payment\Lite\Admin\Better_Payment_Setup_Wizard::redirect();
+        Better_Payment\Lite\Admin\Setup_Wizard::redirect();
     }
 
     if ($setup_wizard == 'init') {
-        new Better_Payment\Lite\Admin\Better_Payment_Setup_Wizard();
+        new Better_Payment\Lite\Admin\Setup_Wizard();
     }
 });
 

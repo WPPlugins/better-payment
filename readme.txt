@@ -5,7 +5,7 @@ Tags: better payment, elementor payment, paypal payment, stripe payment, donatio
 Requires at least: 5.0
 Tested up to: 6.4
 Requires PHP: 7.3
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,14 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.3 - 09/01/2024 =
+- Added: Import transactions feature to bulk import Better Payment transactions
+- Added: Banners added to display pro features for better visibility
+- Added: Form fields icon size and color controls
+- Fixed: WooCommerce currency symbols are now shown on the layout sidebar
+- Fixed: Undefined variable related errors
+- Few minor bug fixes & improvements
 
 = 1.0.2 - 27/12/2023 =
 - Revamped: Admin notice mechanism for better performance

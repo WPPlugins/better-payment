@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite\Admin;
 
-use Better_Payment\Lite\Classes\Better_Payment_Helper;
+use Better_Payment\Lite\Classes\Helper;
 use Better_Payment\Lite\Controller;
 
 /**
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
  * 
  * @since 0.0.1
  */
-class Better_Payment_Settings extends Controller
+class Settings extends Controller
 {
 	// Check if pro is enabled
     protected $pro_enabled;
@@ -95,13 +95,23 @@ class Better_Payment_Settings extends Controller
 			64
 		);
 		
+        $analyticsObj = new Analytics();
+
 		$settings = apply_filters( 'better_payment/admin/get_submenu_page_list', array(
             $this->page_slug_prefix . '-transactions'   => array(
                 'title'      => __('Transactions', 'better-payment'),
                 'capability' => 'manage_options',
                 'callback'   => [$this, 'render_better_payment_admin_pages'],
-            ),
+			),
         ), $this->page_slug_prefix );
+
+		if( ! $this->pro_enabled ){
+			$settings[ $this->page_slug_prefix . '-analytics' ] = array(
+				'title'      => __('Analytics', 'better-payment'),
+				'capability' => 'manage_options',
+				'callback'   => [$analyticsObj, 'render_page'],
+			);
+		}
 
 		foreach( $settings as $slug => $setting ) {
             $cap  = isset( $setting['capability'] ) ? $setting['capability'] : 'manage_options';
@@ -116,10 +126,10 @@ class Better_Payment_Settings extends Controller
 	 */
 	public function render_better_payment_admin_pages()
 	{
-		$bp_admin_saved_settings = Better_Payment_DB::get_settings();
-		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count();
-		$bp_admin_completed_transactions_count = Better_Payment_DB::get_transaction_count('', 'v2', 0, 'completed');
-		$bp_admin_incomplete_transactions_count = Better_Payment_DB::get_transaction_count('', 'v2', 1, 'incomplete');
+		$bp_admin_saved_settings = DB::get_settings();
+		$bp_admin_all_transactions_count = DB::get_transaction_count();
+		$bp_admin_completed_transactions_count = DB::get_transaction_count('', 'v2', 0, 'completed');
+		$bp_admin_incomplete_transactions_count = DB::get_transaction_count('', 'v2', 1, 'incomplete');
 
 		$template = !empty($_GET['page']) ? sanitize_text_field($_GET['page']) : 'better-payment-settings';
 
@@ -177,17 +187,17 @@ class Better_Payment_Settings extends Controller
 					'status' => $transaction_pagination_status
 				];
 			}
-			$bp_admin_filtered_all_transactions_count = Better_Payment_DB::get_transaction_count( $transaction_pagination_args, 'v2', 1);
+			$bp_admin_filtered_all_transactions_count = DB::get_transaction_count( $transaction_pagination_args, 'v2', 1);
 			$bp_admin_filtered_all_transactions_count = $transaction_pagination_search_text ? $bp_admin_filtered_all_transactions_count : $bp_admin_all_transactions_count;
 
 			$bp_admin_all_transactions_paginations = self::bp_paginate_links( $transaction_pagination_args, $bp_admin_filtered_all_transactions_count );
 			$paginations_showing_entities_html = self::bp_paginate_showing_entities_html( $transaction_pagination_args, $bp_admin_filtered_all_transactions_count );
 		
 			$fetchNullIfIncomplete = $transaction_pagination_status === 'incomplete' ? 1 : 0;
-			$bp_admin_all_transactions = Better_Payment_DB::get_transactions($transaction_pagination_args, 0, 'v2', $fetchNullIfIncomplete);	
+			$bp_admin_all_transactions = DB::get_transactions($transaction_pagination_args, 0, 'v2', $fetchNullIfIncomplete);	
 		}
 		
-		$bp_admin_all_transactions_analytics = Better_Payment_DB::get_transactions_analytics();
+		$bp_admin_all_transactions_analytics = DB::get_transactions_analytics();
 
 		//Transaction details/view page
 		if($viewMode){
@@ -196,10 +206,10 @@ class Better_Payment_Settings extends Controller
 				esc_html_e('Record not found!', 'better-payment');
 				exit;
 			}
-			$bp_admin_transaction = Better_Payment_DB::get_transaction($transaction_id);
+			$bp_admin_transaction = DB::get_transaction($transaction_id);
 			
 			//Fetch referer content
-			$better_payment_helper = new Better_Payment_Helper();
+			$better_payment_helper = new Helper();
 			$bp_admin_transaction_form_fields = is_object($bp_admin_transaction) && isset($bp_admin_transaction) ? maybe_unserialize($bp_admin_transaction->form_fields_info) : [];
 			$referer_page_id = !empty($bp_admin_transaction_form_fields['referer_page_id']) ? $bp_admin_transaction_form_fields['referer_page_id'] : '';
 			$referer_widget_id = !empty($bp_admin_transaction_form_fields['referer_widget_id']) ? $bp_admin_transaction_form_fields['referer_widget_id'] : '';
@@ -252,8 +262,8 @@ class Better_Payment_Settings extends Controller
 	 */
 	public static function save_settings($posted_fields = [])
 	{
-		$saved_settings = Better_Payment_DB::get_settings();
-		$default_settings = Better_Payment_DB::default_settings();
+		$saved_settings = DB::get_settings();
+		$default_settings = DB::default_settings();
 
 		$saved_settings = wp_parse_args($default_settings, $saved_settings); // newly added default values to merge
 		
@@ -278,7 +288,7 @@ class Better_Payment_Settings extends Controller
 		}
 
 		if (count($data)) {
-			Better_Payment_DB::update_settings($data);
+			DB::update_settings($data);
 		}
 
 		return;
@@ -291,15 +301,15 @@ class Better_Payment_Settings extends Controller
 	 */
 	public static function save_default_settings($reset = 0)
 	{
-		$default_settings = Better_Payment_DB::default_settings();
-		$saved_settings = Better_Payment_DB::get_settings();
+		$default_settings = DB::default_settings();
+		$saved_settings = DB::get_settings();
 
 		//Do nothing : if already saved && not reset
 		if (!empty($saved_settings) && (!$reset)) {
 			return false;
 		}
 
-		return Better_Payment_DB::update_settings($default_settings);
+		return DB::update_settings($default_settings);
 	}
 
 	/**
@@ -329,7 +339,7 @@ class Better_Payment_Settings extends Controller
 			return __('Record not found!', 'better-payment');
 		}
 
-		$bp_admin_transaction = Better_Payment_DB::get_transaction($transaction_id);
+		$bp_admin_transaction = DB::get_transaction($transaction_id);
 
 		include_once BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/template-transaction-view.php";
 		exit;
@@ -356,7 +366,7 @@ class Better_Payment_Settings extends Controller
 
 		$id = isset($_REQUEST['id']) ? intval($_REQUEST['id']) : 0;
 
-		if (Better_Payment_DB::delete_transaction($id)) {
+		if (DB::delete_transaction($id)) {
 			$response['message'] = __("Deleted Successfully!", 'better-payment');
 
 			$current_page = sanitize_text_field($_REQUEST['currentPage']);
@@ -427,19 +437,19 @@ class Better_Payment_Settings extends Controller
 		$args['offset'] = ( $args['paged'] - 1) * $args['per_page']; 
 		
 		$fetchNullIfIncomplete = !empty($args['status']) && 'incomplete' === $args['status'] ? 1 : 0;
-		$bp_admin_all_transactions = Better_Payment_DB::get_transactions($args, 0, 'v2', $fetchNullIfIncomplete);
+		$bp_admin_all_transactions = DB::get_transactions($args, 0, 'v2', $fetchNullIfIncomplete);
 		
 		//Pagination
 		$fetchNull = !empty($args['status']) && 'incomplete' === $args['status'] ? 1 : 0;
 		$only_incompleted_transactions = !empty($args['status']) && 'incomplete' === $args['status'] ? 1 : 0;
 		$only_completed_transactions = !empty($args['status']) && 'completed' === $args['status'] ? 1 : 0;
 
-		$bp_admin_all_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', $fetchNull);
+		$bp_admin_all_transactions_count = DB::get_transaction_count($args, 'v2', $fetchNull);
 		$bp_admin_all_transactions_paginations = self::bp_paginate_links($args, $bp_admin_all_transactions_count );
 		$paginations_showing_entities_html = self::bp_paginate_showing_entities_html($args, $bp_admin_all_transactions_count );
 
-		$bp_admin_completed_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', 0, 'completed');
-		$bp_admin_incomplete_transactions_count = Better_Payment_DB::get_transaction_count($args, 'v2', 1, 'incomplete');
+		$bp_admin_completed_transactions_count = DB::get_transaction_count($args, 'v2', 0, 'completed');
+		$bp_admin_incomplete_transactions_count = DB::get_transaction_count($args, 'v2', 1, 'incomplete');
 
 		$bp_admin_completed_transactions_count = $only_incompleted_transactions ? 0 : $bp_admin_completed_transactions_count;
 		$bp_admin_incomplete_transactions_count = $only_completed_transactions ? 0 : $bp_admin_incomplete_transactions_count;

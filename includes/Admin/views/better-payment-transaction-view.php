@@ -5,7 +5,7 @@
  *  $bp_admin_all_transactions : contains all values
  */
 
-use Better_Payment\Lite\Classes\Better_Payment_Helper;
+use Better_Payment\Lite\Classes\Helper;
 
 ?>
 
@@ -79,7 +79,7 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                 $td_status = $bp_admin_transaction->status ? $bp_admin_transaction->status : esc_html__('N/A', 'better-payment');
 
                                 $bp_transaction_status_for_color = $bp_admin_transaction->status ? sanitize_text_field($bp_admin_transaction->status) : '';
-                                $bp_helper_obj = new Better_Payment_Helper();
+                                $bp_helper_obj = new Helper();
                                 $td_status_btn_color = $bp_helper_obj->get_color_by_transaction_status($bp_transaction_status_for_color, 'v2');
                                 $td_status_btn_text_v2 = $bp_helper_obj->get_type_by_transaction_status($bp_transaction_status_for_color, 'v2');
 
@@ -185,9 +185,12 @@ use Better_Payment\Lite\Classes\Better_Payment_Helper;
                                         </li>
                                     </ul>
                                 </div>
-                                <?php do_action('better_payment/admin/transaction_refund_content', $bp_admin_transaction); ?>  
-                                <?php do_action('better_payment/admin/transaction_receipt_content', $bp_admin_transaction); ?>  
-                                
+                                <?php if ( ! $this->pro_enabled ) : ?>
+                                    <p class="p-4"><a class="width-100" target="_blank" href="//wpdeveloper.com/in/upgrade-better-payment-pro"><img width="100%" src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/refund-banner.svg'); ?>" alt="refund-banner"></a></p>
+                                    <p class="p-4"><a class="width-100" target="_blank" href="//wpdeveloper.com/in/upgrade-better-payment-pro"><img width="100%" src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/receipt-banner.svg'); ?>" alt="receipt-banner"></a></p>
+                                <?php endif; ?>
+                                <?php do_action('better_payment/admin/transaction_refund_content', $bp_admin_transaction); ?>
+                                <?php do_action('better_payment/admin/transaction_receipt_content', $bp_admin_transaction); ?>
                             </div>
                         </div>
                     </div>

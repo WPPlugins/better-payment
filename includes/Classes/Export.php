@@ -2,6 +2,7 @@
 
 namespace Better_Payment\Lite\Classes;
 
+use Better_Payment\Lite\Classes\Helper as ClassesHelper;
 use Better_Payment\Lite\Controller;
 use Better_Payment\Lite\Models\TransactionModel;
 use Better_Payment\Lite\Traits\Helper;
@@ -51,7 +52,7 @@ class Export extends Controller{
     }
 
     public function transactions_array_to_csv_download($array, $filename = "export.csv", $delimiter=";") {
-        $bp_helper_obj = new Better_Payment_Helper();
+        $bp_helper_obj = new ClassesHelper();
         $wp_date_format = get_option('date_format');
         $wp_time_format = get_option('time_format');
 
@@ -106,13 +107,13 @@ class Export extends Controller{
 
     public function export_transactions_heading(){
         return array(
-            'Name',
-            'Email Address',
-            'Amount',
-            'Transaction ID',
-            'Source',
-            'Status',
-            'Date',
+            esc_html('name'),
+            esc_html('email'),
+            esc_html('amount'),
+            esc_html('transaction_id'),
+            esc_html('source'),
+            esc_html('status'),
+            esc_html('payment_date'),
             // 'Order ID',
             // 'Customer Info',
             // 'Form Fields Info',

@@ -2,7 +2,7 @@
 
 namespace Better_Payment\Lite\Models;
 
-use Better_Payment\Lite\Admin\Better_Payment_DB;
+use Better_Payment\Lite\Admin\DB;
 use Better_Payment\Lite\Model;
 
 /**
@@ -22,7 +22,7 @@ class TransactionModel extends Model {
     }
 
     public function get_transactions($per_page = '999999999') {
-        $all_transactions = Better_Payment_DB::get_transactions(['per_page' => $per_page]);
+        $all_transactions = DB::get_transactions(['per_page' => $per_page]);
         return $all_transactions;
     }
 } 
