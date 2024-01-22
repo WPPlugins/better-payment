@@ -98,7 +98,7 @@ class Setup_Wizard
     {
 
         add_submenu_page(
-            null,
+            '',
             esc_html__('Better Payment ', 'better-payment'),
             esc_html__('Better Payment ', 'better-payment'),
             'manage_options',
@@ -179,11 +179,13 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
      */
     public function get_currency_list(){
         $currency_list = [
+            'USD' => 'USD',
+            'EUR' => 'EUR',
+            'GBP' => 'GBP',
             'AUD' => 'AUD',
             'CAD' => 'CAD',
             'CZK' => 'CZK',
             'DKK' => 'DKK',
-            'EUR' => 'EUR',
             'HKD' => 'HKD',
             'HUF' => 'HUF',
             'ILS' => 'ILS',
@@ -193,14 +195,12 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
             'NZD' => 'NZD',
             'PHP' => 'PHP',
             'PLN' => 'PLN',
-            'GBP' => 'GBP',
             'RUB' => 'RUB',
             'SGD' => 'SGD',
             'SEK' => 'SEK',
             'CHF' => 'CHF',
             'TWD' => 'TWD',
             'THB' => 'THB',
-            'USD' => 'USD'
         ];
 
         return $currency_list;

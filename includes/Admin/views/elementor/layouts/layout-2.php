@@ -16,7 +16,7 @@
                 <div class="payment-form-layout-2 payment-form-layout">
                     <div class="columns">
 
-                        <div class="column is-8 <?php esc_attr_e($layout_form_content_offset_class, 'better-payment'); ?>">
+                        <div class="column <?php echo ( intval( $sidebar_show ) ? esc_attr('is-8') : esc_attr('is-12') ); ?> <?php esc_attr_e($layout_form_content_offset_class, 'better-payment'); ?>">
                             <div class="has-background-white-fix form-content-section">
                                 <div class="form-content-section-inner p-6">
                                     <div class="pt-3 pb-3">
@@ -179,6 +179,7 @@
                         </div>
 
                         <div class="column">
+                            <?php if ( $sidebar_show ) : ?>
                             <div class="dynamic-amount-section has-background-link  ">
                                 <div class="dynamic-amount-section-inner has-text-white p-6">
                                     <div class="pt-3 pb-3">
@@ -207,6 +208,7 @@
                                     </div>
                                 </div>
                             </div>
+                            <?php endif; ?>
                         </div>
 
                     </div>

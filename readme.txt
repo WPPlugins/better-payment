@@ -5,7 +5,7 @@ Tags: better payment, elementor payment, paypal payment, stripe payment, donatio
 Requires at least: 5.0
 Tested up to: 6.4
 Requires PHP: 7.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,13 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.4 - 22/01/2024 =
+- Added: Option to hide show layout sidebar
+- Added: Documentation url for payment methods on Dashboard => Settings page
+- Revamped: Currency listing order updated to show popular currencies first
+- Fixed: Undefined variable related errors on Setup Wizard
+- Few minor bug fixes & improvements
 
 = 1.0.3 - 09/01/2024 =
 - Added: Import transactions feature to bulk import Better Payment transactions

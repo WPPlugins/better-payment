@@ -10,11 +10,13 @@ $bp_admin_settings_total_transactions_count = isset($bp_admin_all_transactions_a
 $bp_admin_settings_completed_transactions_count = isset($bp_admin_all_transactions_analytics['completed_transactions']) ? $bp_admin_all_transactions_analytics['completed_transactions'] : 0;
 $bp_admin_settings_incomplete_transactions_count = isset($bp_admin_all_transactions_analytics['incomplete_transactions']) ? $bp_admin_all_transactions_analytics['incomplete_transactions'] : 0;
 $currency_list = [
+	'USD' => 'USD',
+	'EUR' => 'EUR',
+	'GBP' => 'GBP',
 	'AUD' => 'AUD',
 	'CAD' => 'CAD',
 	'CZK' => 'CZK',
 	'DKK' => 'DKK',
-	'EUR' => 'EUR',
 	'HKD' => 'HKD',
 	'HUF' => 'HUF',
 	'ILS' => 'ILS',
@@ -24,14 +26,12 @@ $currency_list = [
 	'NZD' => 'NZD',
 	'PHP' => 'PHP',
 	'PLN' => 'PLN',
-	'GBP' => 'GBP',
 	'RUB' => 'RUB',
 	'SGD' => 'SGD',
 	'SEK' => 'SEK',
 	'CHF' => 'CHF',
 	'TWD' => 'TWD',
 	'THB' => 'THB',
-	'USD' => 'USD'
 ];
 ?>
 <!-- Admin Settings Form Wrapper: Starts  -->
@@ -107,7 +107,10 @@ $currency_list = [
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
                                                         <h4><?php esc_html_e('PayPal', 'better-payment'); ?></h4>
-                                                        <p><?php esc_html_e('Enable PayPal if you want to make transaction using PayPal.', 'better-payment'); ?></p>
+                                                        <p>
+                                                            <?php esc_html_e('Enable PayPal if you want to make transaction using PayPal.', 'better-payment'); ?>
+                                                            <a class="color__themeColor" target="_blank" href="<?php echo esc_url('//wpdeveloper.com/docs/set-up-paypal-account-with-better-payment/'); ?>"><?php _e('See documentation.', 'better-payment'); ?></a>
+                                                        </p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">
@@ -120,7 +123,10 @@ $currency_list = [
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
                                                         <h4><?php esc_html_e('Stripe', 'better-payment'); ?></h4>
-                                                        <p><?php esc_html_e('Enable Stripe if you want to accept payment via Stripe.', 'better-payment'); ?></p>
+                                                        <p>
+                                                            <?php esc_html_e('Enable Stripe if you want to accept payment via Stripe.', 'better-payment'); ?>
+                                                            <a class="color__themeColor" target="_blank" href="<?php echo esc_url('//wpdeveloper.com/docs/set-up-stripe-account-with-better-payment/'); ?>"><?php _e('See documentation.', 'better-payment'); ?></a>
+                                                        </p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">
@@ -133,7 +139,10 @@ $currency_list = [
                                                 <div class="payment__option">
                                                     <div class="payment__option__content">
                                                         <h4><?php esc_html_e('Paystack', 'better-payment'); ?></h4>
-                                                        <p><?php esc_html_e('Enable Paystack if you want to accept payment via Paystack.', 'better-payment'); ?></p>
+                                                        <p>
+                                                            <?php esc_html_e('Enable Paystack if you want to accept payment via Paystack.', 'better-payment'); ?>
+                                                            <a class="color__themeColor" target="_blank" href="<?php echo esc_url('//wpdeveloper.com/docs/set-up-paystack-account-with-better-payment/'); ?>"><?php _e('See documentation.', 'better-payment'); ?></a>
+                                                        </p>
                                                     </div>
                                                     <div class="active__status">
                                                         <label class="bp-switch">

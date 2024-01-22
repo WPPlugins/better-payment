@@ -392,12 +392,14 @@ class Handler extends Controller{
      */
     public static function get_currency_symbols( $currency = 'USD' ) {
         $list = [
+            'USD' => "$",
+            'EUR' => "€",
+            'GBP' => "£",
             'AED' => "د.إ",
             'AUD' => "$",
             'CAD' => "$",
             'CZK' => "Kč",
             'DKK' => "kr",
-            'EUR' => "€",
             'HKD' => "$",
             'HUF' => "ft",
             'ILS' => "₪",
@@ -407,7 +409,6 @@ class Handler extends Controller{
             'NZD' => "$",
             'PHP' => "₱",
             'PLN' => "zł",
-            'GBP' => "£",
             'RUB' => "₽",
             'SGD' => "$",
             'SEK' => "kr",
@@ -415,7 +416,6 @@ class Handler extends Controller{
             'TWD' => "$",
             'THB' => "฿",
             'TRY' => "₺",
-            'USD' => "$",
             'ZAR' => "R",
         ];
         return !empty( $list[ $currency ] ) ? $list[ $currency ] : '$';

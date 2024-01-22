@@ -168,12 +168,14 @@ class Helper extends Controller
      */
     public function get_currency_list(){
         $currency_list = [
+            'USD' => 'USD',
+            'EUR' => 'EUR',
+            'GBP' => 'GBP',
             'AED' => 'AED',
             'AUD' => 'AUD',
             'CAD' => 'CAD',
             'CZK' => 'CZK',
             'DKK' => 'DKK',
-            'EUR' => 'EUR',
             'HKD' => 'HKD',
             'HUF' => 'HUF',
             'ILS' => 'ILS',
@@ -183,14 +185,12 @@ class Helper extends Controller
             'NZD' => 'NZD',
             'PHP' => 'PHP',
             'PLN' => 'PLN',
-            'GBP' => 'GBP',
             'RUB' => 'RUB',
             'SGD' => 'SGD',
             'SEK' => 'SEK',
             'CHF' => 'CHF',
             'TWD' => 'TWD',
             'THB' => 'THB',
-            'USD' => 'USD',
             'ZAR' => 'ZAR'
         ];
 

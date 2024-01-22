@@ -22,7 +22,7 @@ $product_price = '';
 $payment_amount_field_exists = 0;
 $is_payment_amount_field_hidden = 0;
 $valid_html_tags = wp_kses_allowed_html( 'post' );
-
+$sidebar_show = ! empty( $settings['better_payment_form_sidebar_show'] ) && 'yes' === $settings['better_payment_form_sidebar_show'];
 if ($is_payment_type_woocommerce) {
     if( 
         !empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&

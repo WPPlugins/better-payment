@@ -15,6 +15,7 @@
 
                 <div class="payment-form-layout-1 payment-form-layout">
                     <div class="tile is-ancestor m-0">
+                        <?php if ( $sidebar_show ) : ?>
                         <div class="tile is-parent dynamic-amount-section ">
                             <div class="tile is-child">
                                 <div class="dynamic-amount-section-inner has-text-white p-6">
@@ -44,8 +45,9 @@
                                 </div>
                             </div>
                         </div>
+                        <?php endif; ?>
 
-                        <div class="tile is-parent has-background-white-fix form-content-section is-8 <?php esc_attr_e($layout_form_content_offset_class, 'better-payment'); ?>">
+                        <div class="tile is-parent has-background-white-fix form-content-section <?php echo ( intval( $sidebar_show ) ? esc_attr('is-8') : esc_attr('is-12') ); ?> <?php esc_attr_e($layout_form_content_offset_class, 'better-payment'); ?>">
                             <div class="tile is-child">
                                 <div class="form-content-section-inner p-6">
                                     <div class="pt-3 pb-3">

@@ -4,6 +4,7 @@ namespace Better_Payment\Lite\Admin\Elementor;
 
 use Better_Payment\Lite\Admin\DB;
 use Better_Payment\Lite\Classes\Handler;
+use Better_Payment\Lite\Classes\Helper as ClassesHelper;
 use Better_Payment\Lite\Traits\Helper;
 use \Elementor\Controls_Manager as Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
@@ -257,7 +258,19 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
-        $better_payment_helper = new \Better_Payment\Lite\Classes\Helper();
+        $this->add_control(
+            'better_payment_form_sidebar_show',
+            [
+                'label'        => __( 'Show Sidebar', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        $better_payment_helper = new ClassesHelper();
         $better_payment_general_currency = $this->better_payment_global_settings['better_payment_settings_general_general_currency'];
         
         $better_payment_general_currency_woocommerce = $better_payment_general_currency;
