@@ -522,6 +522,25 @@ class Actions {
         
         $post_fields = $post_data_form_fields;
 
+        $layout = ! empty( $el_settings['better_payment_form_layout'] ) ? sanitize_text_field( $el_settings['better_payment_form_layout'] ) : 'layout-1';
+
+        switch( $layout ) {
+            case 'layout-4-pro':
+                $el_settings['better_payment_form_fields'] = $el_settings['better_payment_form_fields_layout_4_5_6'];
+                break;
+
+            case 'layout-5-pro':
+                $el_settings['better_payment_form_fields'] = $el_settings['better_payment_form_fields_layout_4_5_6_desc'];
+                break;
+                
+            case 'layout-6-pro':
+                $el_settings['better_payment_form_fields'] = $el_settings['better_payment_form_fields_layout_4_5_6_woo'];
+                break;
+
+            default:
+                break;
+        }
+        
         //in case of duplicate post name using the first one
         if(isset($el_settings['better_payment_form_fields']) && count($el_settings['better_payment_form_fields'])){
             foreach ($el_settings['better_payment_form_fields'] as $item) {

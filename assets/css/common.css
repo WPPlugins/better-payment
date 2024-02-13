@@ -2747,3 +2747,11 @@
     display: flex !important;
   }
 }
+
+.field-display-inline:nth-child(odd) {
+  margin-right: 1%;
+}
+
+.field-display-inline:nth-child(even) {
+  margin-left: 1%;
+}

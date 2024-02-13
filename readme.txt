@@ -2,10 +2,10 @@
 Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper
 Donate link: https://wpdeveloper.com
 Tags: better payment, elementor payment, paypal payment, stripe payment, donation, stripe donation, checkout
-Requires at least: 5.0
+Requires at least: 6.0
 Tested up to: 6.4
-Requires PHP: 7.3
-Stable tag: 1.0.4
+Requires PHP: 7.4
+Stable tag: 1.0.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,7 +41,7 @@ Simply by clicking a button, your customers can complete their payment on your w
 ## 🔥 WHAT’S NEXT
 Consider checking out our other WordPress solutions & boost your WordPress website:
 
-🔝 [Essential Addons For Elementor](https://essential-addons.com/elementor/) – Most popular Elementor extensions with 1 million active users in the WordPress repository.
+🔝 [Essential Addons For Elementor](https://essential-addons.com/elementor/) – Most popular Elementor extensions with 2 millions active users in the WordPress repository.
 
 🔔 [NotificationX](https://notificationx.com/) – Best Social Proof & FOMO Marketing Solution to increase conversion rates.
 
@@ -91,6 +91,10 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.5 - 13/02/2024 =
+- Revamped: Code structure for better performance
+- Few minor bug fixes & improvements
 
 = 1.0.4 - 22/01/2024 =
 - Added: Option to hide show layout sidebar

@@ -10,10 +10,11 @@ $is_item_required = !empty($item["better_payment_field_name_required"]) && 'yes'
 $required_class = $is_item_required ? ' required' : '';
 $required_placeholder = $is_item_required ? ' *' : '';
 
+$render_attribute_label = sanitize_text_field( $item["better_payment_field_name_heading"] );
 $render_attribute_name = $better_payment_helper_obj->titleToSnake($item["better_payment_field_name_heading"]);
 
 $render_attribute_class = $required_class;
-$render_attribute_placeholder = !empty($item["better_payment_field_name_placeholder"]) ? $item["better_payment_field_name_placeholder"] . $required_placeholder : $required_placeholder;
+$render_attribute_placeholder = ! empty($item["better_payment_field_name_placeholder"]) ? $item["better_payment_field_name_placeholder"] . $required_placeholder : $required_placeholder;
 $render_attribute_type = !empty($item["better_payment_field_type"]) ? $item["better_payment_field_type"] : 'text';
 $render_attribute_required = $is_item_required ? 'required' : '';
 
@@ -64,3 +65,4 @@ if (!empty($item_primary_field_type)) {
 }
 
 $payment_amount_field_class = $is_payment_amount_field && $is_payment_type_woocommerce ? 'is-hidden' : '';
+$field_display_inline_class = ! empty( $item["better_payment_field_name_display_inline"] ) && 'inline-block' === $item["better_payment_field_name_display_inline"] ? ' field-display-inline ' : '';

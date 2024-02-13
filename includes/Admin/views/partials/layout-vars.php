@@ -10,6 +10,7 @@ $layout_form_transaction_details_sub_heading = !empty($settings["better_payment_
 $layout_form_transaction_details_product_title = !empty($settings["better_payment_form_transaction_details_product_title"]) ? $settings["better_payment_form_transaction_details_product_title"] : '';
 $layout_form_transaction_details_amount_text = !empty($settings["better_payment_form_transaction_details_amount_text"]) ? $settings["better_payment_form_transaction_details_amount_text"] : '';
 $is_payment_type_woocommerce = !empty($settings["better_payment_form_payment_source"]) && 'woocommerce' === $settings["better_payment_form_payment_source"] ? true : false;
+$is_layout_for_woocommerce = ! empty( $settings["better_payment_form_layout"] ) && in_array( $settings["better_payment_form_layout"], ['layout-6-pro'] ) ? 1 : 0;
 
 $layout_form_currency = !empty($settings["better_payment_form_currency"]) ? $settings["better_payment_form_currency"] : '';
 $layout_form_currency_symbol = $layout_form_currency ? Better_Payment\Lite\Classes\Handler::get_currency_symbols(esc_html($layout_form_currency)) : '<i class="bp-icon bp-logo-2"></i>';
@@ -23,7 +24,7 @@ $payment_amount_field_exists = 0;
 $is_payment_amount_field_hidden = 0;
 $valid_html_tags = wp_kses_allowed_html( 'post' );
 $sidebar_show = ! empty( $settings['better_payment_form_sidebar_show'] ) && 'yes' === $settings['better_payment_form_sidebar_show'];
-if ($is_payment_type_woocommerce) {
+if ( $is_payment_type_woocommerce || $is_layout_for_woocommerce ) {
     if( 
         !empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($settings['better_payment_form_currency_woocommerce'])
@@ -42,6 +43,8 @@ if ($is_payment_type_woocommerce) {
             $product_name = $product->get_name();
             $product_permalink = get_permalink($product->get_id());
             $product_price = $product->get_price();
+            $product_image_src_array = wp_get_attachment_image_src( get_post_thumbnail_id( $product->get_id() ), 'single-post-thumbnail' );
+            $product_image_src = is_array( $product_image_src_array ) && count( $product_image_src_array ) ? $product_image_src_array[0] : '';
         }
     }
 }

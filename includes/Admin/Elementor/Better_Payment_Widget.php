@@ -34,6 +34,22 @@ class Better_Payment_Widget extends Widget_Base {
 
     private $better_payment_global_settings = [];
 
+    /**
+	 * @var mixed|void
+	 */
+	protected $pro_enabled;
+
+    /**
+	 * Login_Register constructor.
+	 * Initializing the Login_Register widget class.
+	 * @inheritDoc
+	 */
+	public function __construct( $data = [], $args = null ) {
+		parent::__construct( $data, $args );
+		$this->pro_enabled       = apply_filters( 'better_payment/pro_enabled', false );
+
+	}
+
     public function get_name() {
         return 'better-payment';
     }
@@ -83,11 +99,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Form Layout', 'better-payment' ),
                 'type'       => Controls_Manager::SELECT,
                 'default'    => 'layout-1',
-                'options'    => [
-                    'layout-1' => 'Layout 1',
-                    'layout-2' => 'Layout 2',
-                    'layout-3' => 'Layout 3',
-                ],
+                'options'    => $this->better_payment_free_layouts(),
             ]
         );
 
@@ -101,6 +113,9 @@ class Better_Payment_Widget extends Widget_Base {
                     'manual' => 'Manual',
                     'woocommerce' => 'WooCommerce',
                 ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
             ]
         );
 
@@ -108,8 +123,33 @@ class Better_Payment_Widget extends Widget_Base {
             'type'            => Controls_Manager::RAW_HTML,
             'raw'             => sprintf( __( '<a href="%1$s" target="_blank"><strong>WooCommerce</strong></a> is not installed/activated on your site. Please install and activate <a href="%1$s" target="_blank"><strong>WooCommerce</strong></a> first.', 'better-payment' ), esc_url('plugin-install.php?s=woocommerce&tab=search&type=term') ),
             'content_classes' => 'eael-warning',
-            'condition'       => [
-                'better_payment_form_payment_source' => 'woocommerce' . ( ! class_exists('woocommerce') ? '' : 'exist' ),
+            'conditions' => [
+                'relation' => 'and',
+                'terms' => [
+                    [
+                        'name' => 'better_payment_form_layout',
+                        'operator' => '!=',
+                        'value' => 'layout-4-pro',
+                    ],
+                    [
+                        'name' => 'better_payment_form_layout',
+                        'operator' => '!=',
+                        'value' => 'layout-5-pro',
+                    ],
+                    [
+                        'relation' => 'or',
+                        'terms' => [
+                            [
+                                'name' => 'better_payment_form_payment_source',
+                                'value' => 'woocommerce' . ( ! class_exists('woocommerce') ? '' : 'exist' ),
+                            ],
+                            [
+                                'name' => 'better_payment_form_layout',
+                                'value' => 'layout-6-pro' . ( ! class_exists('woocommerce') ? '' : 'exist' ),
+                            ],
+                        ],
+                    ],
+                ],
             ],
         ] );
 
@@ -133,9 +173,7 @@ class Better_Payment_Widget extends Widget_Base {
             'source_type' => 'product',
             'source_name' => 'post_type',
             'placeholder' => __( 'Search By', 'better-payment' ),
-            'condition' => [
-                'better_payment_form_payment_source' => 'woocommerce',
-            ],
+            'conditions' => $this->payment_source_woo_conditions(),
             'separator' => 'after',
             'default'     => __( '1', 'better-payment' ),
             'dynamic'     => [
@@ -287,9 +325,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
                 'default'      => '',
-                'condition' => [
-                    'better_payment_form_payment_source' => 'woocommerce',
-                ],
+                'conditions' => $this->payment_source_woo_conditions(),
             ]
         );
 
@@ -472,6 +508,39 @@ class Better_Payment_Widget extends Widget_Base {
         $this->form_style();
     }
 
+    public function payment_source_woo_conditions(){
+        $conditions = [
+            'relation' => 'and',
+            'terms' => [
+                [
+                    'relation' => 'or',
+                    'terms' => [
+                        [
+                            'name' => 'better_payment_form_payment_source',
+                            'value' => 'woocommerce',
+                        ],
+                        [
+                            'name' => 'better_payment_form_layout',
+                            'value' => 'layout-6-pro',
+                        ],
+                    ],
+                ],
+                [
+                    'name' => 'better_payment_form_layout',
+                    'operator' => '!=',
+                    'value' => 'layout-4-pro',
+                ],
+                [
+                    'name' => 'better_payment_form_layout',
+                    'operator' => '!=',
+                    'value' => 'layout-5-pro',
+                ],
+            ],
+        ];
+
+        return $conditions;
+    }
+
     public function form_element_settings() {
         $this->start_controls_section(
             'better_payment_form_element',
@@ -486,6 +555,10 @@ class Better_Payment_Widget extends Widget_Base {
                         ],
                         [
                             'name'  => 'better_payment_form_stripe_enable',
+                            'value' => 'yes',
+                        ],
+                        [
+                            'name'  => 'better_payment_form_paystack_enable',
                             'value' => 'yes',
                         ],
                     ]
@@ -585,7 +658,7 @@ class Better_Payment_Widget extends Widget_Base {
             'better_payment_field_icon',
             [
                 'label' => esc_html__( 'Icon', 'better-payment' ),
-                'description' => esc_html__( 'Select an icon for this field (not applicable for primary field - Payment Amount).', 'better-payment' ),
+                'description' => esc_html__( 'Select an icon for this field (not applicable for primary field - Payment Amount and layout 4, 5, 6).', 'better-payment' ),
                 'type'  => Controls_Manager::ICONS,
 
             ]
@@ -732,47 +805,177 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $form_fields_first_name = [
+            'better_payment_field_name_heading' => esc_html__( 'First Name', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'First Name', 'better-payment' ),
+            'better_payment_field_type' => 'text',
+            'better_payment_primary_field_type' => 'primary_first_name',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'no',
+        ];
+
+        $form_fields_last_name = [
+            'better_payment_field_name_heading' => esc_html__( 'Last Name', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Last Name', 'better-payment' ),
+            'better_payment_field_type' => 'text',
+            'better_payment_primary_field_type' => 'primary_last_name',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'no',
+        ];
+
+        $form_field_email = [
+            'better_payment_field_name_heading' => esc_html__( 'Email Address', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Email Address', 'better-payment' ),
+            'better_payment_field_type' => 'email',
+            'better_payment_primary_field_type' => 'primary_email',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'yes',
+        ];
+
+        $form_field_payment_amount = [
+            'better_payment_field_name_heading' => esc_html__( 'Payment Amount', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Payment Amount', 'better-payment' ),
+            'better_payment_field_type' => 'number',
+            'better_payment_primary_field_type' => 'primary_payment_amount',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'yes',
+        ];
+        
+        $form_fields_first_name_layout_4_5_6 = [
+            'better_payment_field_name_heading' => esc_html__( 'First name', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'First name', 'better-payment' ),
+            'better_payment_field_type' => 'text',
+            'better_payment_primary_field_type' => 'primary_first_name',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'no',
+            'better_payment_field_name_display_inline' => 'inline-block',
+            'better_payment_field_name_display_inline_width' => [
+                'size' => '48',
+                'unit' => '%',
+            ],
+        ];
+
+        $form_fields_last_name_layout_4_5_6 = [
+            'better_payment_field_name_heading' => esc_html__( 'Last name', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Last name', 'better-payment' ),
+            'better_payment_field_type' => 'text',
+            'better_payment_primary_field_type' => 'primary_last_name',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'no',
+            'better_payment_field_name_display_inline' => 'inline-block',
+            'better_payment_field_name_display_inline_width' => [
+                'size' => '48',
+                'unit' => '%',
+            ],
+        ];
+
+        $form_field_email_layout_4_5_6 = [
+            'better_payment_field_name_heading' => esc_html__( 'Email', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Enter your email', 'better-payment' ),
+            'better_payment_field_type' => 'email',
+            'better_payment_primary_field_type' => 'primary_email',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'yes',
+        ];
+
+        $form_field_payment_amount_layout_4_5_6 = [
+            'better_payment_field_name_heading' => esc_html__( 'Amount', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Other amount', 'better-payment' ),
+            'better_payment_field_type' => 'number',
+            'better_payment_primary_field_type' => 'primary_payment_amount',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'yes',
+        ];
+
+        $form_field_payment_amount_layout_4_5_6_desc = [
+            'better_payment_field_name_heading' => esc_html__( 'Amount to pay', 'better-payment' ),
+            'better_payment_field_name_placeholder' => esc_html__( 'Other amount', 'better-payment' ),
+            'better_payment_field_type' => 'number',
+            'better_payment_primary_field_type' => 'primary_payment_amount',
+            'better_payment_field_name_show' => 'yes',
+            'better_payment_field_name_required' => 'yes',
+        ];
+
+        $form_fields_defaults = [
+            $form_fields_first_name,
+            $form_fields_last_name,
+            $form_field_email,
+            $form_field_payment_amount,
+        ];
+
+        $form_fields_defaults_layout_4_5_6 = [
+            $form_fields_first_name_layout_4_5_6,
+            $form_fields_last_name_layout_4_5_6,
+            $form_field_email_layout_4_5_6,
+            $form_field_payment_amount_layout_4_5_6,
+        ];
+
+        $form_fields_defaults_layout_4_5_6_desc = [
+            $form_field_payment_amount_layout_4_5_6_desc,
+            $form_fields_first_name_layout_4_5_6,
+            $form_fields_last_name_layout_4_5_6,
+            $form_field_email_layout_4_5_6,
+        ];
+
+        $form_fields_defaults_layout_4_5_6_woo = [
+            $form_fields_first_name_layout_4_5_6,
+            $form_fields_last_name_layout_4_5_6,
+            $form_field_email_layout_4_5_6,
+        ];
+
         $this->add_control(
 			'better_payment_form_fields',
 			[
 				'label' => esc_html__( 'Form Fields', 'better-payment' ),
 				'type' => \Elementor\Controls_Manager::REPEATER,
 				'fields' => $form_fields_repeater->get_controls(),
-				'default' => [
-					[
-						'better_payment_field_name_heading' => esc_html__( 'First Name', 'better-payment' ),
-						'better_payment_field_name_placeholder' => esc_html__( 'First Name', 'better-payment' ),
-						'better_payment_field_type' => 'text',
-						'better_payment_primary_field_type' => 'primary_first_name',
-						'better_payment_field_name_show' => 'yes',
-						'better_payment_field_name_required' => 'no',
-					],
-					[
-						'better_payment_field_name_heading' => esc_html__( 'Last Name', 'better-payment' ),
-						'better_payment_field_name_placeholder' => esc_html__( 'Last Name', 'better-payment' ),
-						'better_payment_field_type' => 'text',
-						'better_payment_primary_field_type' => 'primary_last_name',
-						'better_payment_field_name_show' => 'yes',
-						'better_payment_field_name_required' => 'no',
-					],
-                    [
-						'better_payment_field_name_heading' => esc_html__( 'Email Address', 'better-payment' ),
-						'better_payment_field_name_placeholder' => esc_html__( 'Email Address', 'better-payment' ),
-						'better_payment_field_type' => 'email',
-						'better_payment_primary_field_type' => 'primary_email',
-						'better_payment_field_name_show' => 'yes',
-						'better_payment_field_name_required' => 'yes',
-					],
-                    [
-						'better_payment_field_name_heading' => esc_html__( 'Payment Amount', 'better-payment' ),
-						'better_payment_field_name_placeholder' => esc_html__( 'Payment Amount', 'better-payment' ),
-						'better_payment_field_type' => 'number',
-						'better_payment_primary_field_type' => 'primary_payment_amount',
-						'better_payment_field_name_show' => 'yes',
-						'better_payment_field_name_required' => 'yes',
-					],
-				],
+				'default' => $form_fields_defaults,
 				'title_field' => '{{{ better_payment_field_name_heading }}}',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
+			]
+		);
+        
+        $this->add_control(
+			'better_payment_form_fields_layout_4_5_6',
+			[
+				'label' => esc_html__( 'Form Fields', 'better-payment' ),
+				'type' => \Elementor\Controls_Manager::REPEATER,
+				'fields' => $form_fields_repeater->get_controls(),
+				'default' => $form_fields_defaults_layout_4_5_6,
+				'title_field' => '{{{ better_payment_field_name_heading }}}',
+                'condition' => [
+                    'better_payment_form_layout' => ['layout-4-pro'],
+                ],
+			]
+		);
+        
+        $this->add_control(
+			'better_payment_form_fields_layout_4_5_6_desc',
+			[
+				'label' => esc_html__( 'Form Fields', 'better-payment' ),
+				'type' => \Elementor\Controls_Manager::REPEATER,
+				'fields' => $form_fields_repeater->get_controls(),
+				'default' => $form_fields_defaults_layout_4_5_6_desc,
+				'title_field' => '{{{ better_payment_field_name_heading }}}',
+                'condition' => [
+                    'better_payment_form_layout' => ['layout-5-pro'],
+                ],
+			]
+		);
+        
+        $this->add_control(
+			'better_payment_form_fields_layout_4_5_6_woo',
+			[
+				'label' => esc_html__( 'Form Fields', 'better-payment' ),
+				'type' => \Elementor\Controls_Manager::REPEATER,
+				'fields' => $form_fields_repeater->get_controls(),
+				'default' => $form_fields_defaults_layout_4_5_6_woo,
+				'title_field' => '{{{ better_payment_field_name_heading }}}',
+                'condition' => [
+                    'better_payment_form_layout' => ['layout-6-pro'],
+                ],
 			]
 		);
 
@@ -799,6 +1002,22 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'      => 'no',
                 'condition' => [
                     'better_payment_form_payment_source!' => 'woocommerce',
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_show_amount_list_layout_4_5_6',
+            [
+                'label'        => __( 'Show Amount List', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+                'condition' => [
+                    'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -827,6 +1046,36 @@ class Better_Payment_Widget extends Widget_Base {
                 'condition'   => [
                     'better_payment_show_amount_list' => 'yes',
                     'better_payment_form_payment_source!' => 'woocommerce',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_amount_layout_4_5_6',
+            [
+                'label'       => esc_html__( 'Amount List', 'better-payment' ),
+                'type'        => Controls_Manager::REPEATER,
+                'default'     => [
+                    [
+                        'better_payment_amount_val' => 10
+                    ],
+                    [
+                        'better_payment_amount_val' => 30
+                    ],
+                    [
+                        'better_payment_amount_val' => 50
+                    ],
+                    [
+                        'better_payment_amount_val' => 100
+                    ],
+                    [
+                        'better_payment_amount_val' => 500
+                    ],
+                ],
+                'fields'      => $repeater->get_controls(),
+                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
+                'condition'   => [
+                    'better_payment_show_amount_list_layout_4_5_6' => 'yes',
                 ],
             ]
         );
@@ -892,15 +1141,50 @@ class Better_Payment_Widget extends Widget_Base {
                 'ai' => [
                     'active' => false,
                 ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-6-pro'],
+                ],
             ]
         );
+
+        do_action('better_payment/elementor/editor/layouts_form_settings_transaction_details_section', $this);
 
         $this->add_control(
             'better_payment_form_form_buttons_section',
             [
-                'label'       => esc_html__( 'Form Buttons', 'better-payment' ),
+                'label'       => esc_html__( 'Form Custom Text', 'better-payment' ),
                 'type'        => Controls_Manager::HEADING,
                 'separator'    => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_form_title_text',
+            [
+                'label'       => esc_html__( 'Form Title', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_form_sub_title_text',
+            [
+                'label'       => esc_html__( 'Form Sub-Title', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_form_layout' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -909,7 +1193,6 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'label'       => esc_html__( 'PayPal Button Text', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
-                'default'     => __( 'Proceed to Payment', 'better-payment' ),
                 'label_block' => true,
                 'ai' => [
                     'active' => false,
@@ -922,7 +1205,18 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'label'       => esc_html__( 'Stripe Button Text', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
-                'default'     => __( 'Proceed to Payment', 'better-payment' ),
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_form_buttons_paystack_button_text',
+            [
+                'label'       => esc_html__( 'Paystack Button Text', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
                 'label_block' => true,
                 'ai' => [
                     'active' => false,
@@ -1551,7 +1845,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'     => 'better_payment_form_sidebar_background',
                 'types'    => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section',
+                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section, {{WRAPPER}} .better-payment .transaction-details-wrap, {{WRAPPER}} .better-payment .donation-image-wrap, {{WRAPPER}} .better-payment .order-details-wrap',
             ]
         );
 
@@ -1563,6 +1857,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .dynamic-amount-section' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .transaction-details-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-image-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .order-details-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'separator'  => 'before',
             ]
@@ -1576,6 +1873,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .dynamic-amount-section-inner.p-6' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .better-payment .transaction-details-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .better-payment .donation-image-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .better-payment .order-details-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -1589,6 +1889,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .dynamic-amount-section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .transaction-details-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-image-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .order-details-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1597,7 +1900,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'better_payment_form_sidebar_border',
-                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section',
+                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section, {{WRAPPER}} .better-payment .transaction-details-wrap, {{WRAPPER}} .better-payment .donation-image-wrap, {{WRAPPER}} .better-payment .order-details-wrap',
             ]
         );
 
@@ -1605,7 +1908,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'better_payment_form_sidebar_box_shadow',
-                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section',
+                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section, {{WRAPPER}} .better-payment .transaction-details-wrap, {{WRAPPER}} .better-payment .donation-image-wrap, {{WRAPPER}} .better-payment .order-details-wrap',
             ]
         );
 
@@ -1618,6 +1921,9 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'label' => esc_html__( 'Sidebar Text Style', 'better-payment' ),
                 'tab'   => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
         
@@ -1626,6 +1932,9 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'label'     => __( 'Title Text', 'better-payment' ),
                 'type'      => Controls_Manager::HEADING,
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -1637,6 +1946,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-title' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .order-details-wrap .title' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1646,8 +1960,11 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title',
+                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title, {{WRAPPER}} .transaction-details-wrap .transaction-details-header-title, {{WRAPPER}} .order-details-wrap .title',
                 'separator' => 'after',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -1659,6 +1976,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .order-details-wrap .title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1671,6 +1993,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .order-details-wrap .title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1681,6 +2008,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Sub-Title Text', 'better-payment' ),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
+                ],
             ],
         );
 
@@ -1692,6 +2022,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1701,7 +2035,10 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_sub_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title',
+                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title, {{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
+                ],
             ]
         );
 
@@ -1713,6 +2050,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1725,6 +2066,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1735,6 +2080,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Amount Text', 'better-payment' ),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ],
         );
 
@@ -1747,6 +2095,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'color: {{VALUE}}',
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount a' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .order-details-wrap .total-amount-text' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1756,7 +2109,10 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount',
+                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount, {{WRAPPER}} .transaction-details-wrap .total-amount-text, {{WRAPPER}} .order-details-wrap .total-amount-text',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -1768,6 +2124,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .order-details-wrap .total-amount-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1780,6 +2141,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .order-details-wrap .total-amount-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1790,6 +2156,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Amount Summary', 'better-payment' ),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ],
         );
 
@@ -1801,6 +2170,12 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number span' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .order-details-wrap .total-amount-number' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1810,7 +2185,10 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_summary_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary',
+                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary, {{WRAPPER}} .transaction-details-wrap .total-amount-number, {{WRAPPER}} .transaction-details-wrap .total-amount-number span, {{WRAPPER}} .order-details-wrap .total-amount-number',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -1822,6 +2200,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .order-details-wrap .total-amount-number' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1834,6 +2217,11 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .order-details-wrap .total-amount-number' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
             ]
         );
@@ -1844,6 +2232,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Icon', 'better-payment' ),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
             ],
         );
 
@@ -1857,7 +2248,7 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .bp-dynamic-amount-section-icon:before' => 'color: {{VALUE}}',
                 ],
                 'condition' => [
-                    'better_payment_form_layout!' => 'layout-1',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1882,7 +2273,7 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .bp-dynamic-amount-section-icon:before' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'better_payment_form_layout!' => 'layout-1',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1897,7 +2288,7 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .bp-dynamic-amount-section-icon-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'better_payment_form_layout!' => 'layout-1',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1912,7 +2303,7 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .bp-dynamic-amount-section-icon-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
                 'condition' => [
-                    'better_payment_form_layout!' => 'layout-1',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1934,7 +2325,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'     => 'better_payment_form_container_background',
                 'types'    => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .better-payment .form-content-section',
+                'selector' => '{{WRAPPER}} .better-payment .form-content-section, {{WRAPPER}} .better-payment .general-form-wrap, {{WRAPPER}} .better-payment .donation-form-wrap, {{WRAPPER}} .better-payment .woo-form-wrap',
             ]
         );
 
@@ -1946,6 +2337,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1958,6 +2352,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section-inner.p-6' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .better-payment .general-form-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
             ]
         );
@@ -1971,6 +2368,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1979,7 +2379,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'better_payment_form_container_border',
-                'selector' => '{{WRAPPER}} .better-payment .form-content-section',
+                'selector' => '{{WRAPPER}} .better-payment .form-content-section, {{WRAPPER}} .better-payment .general-form-wrap, {{WRAPPER}} .better-payment .donation-form-wrap, {{WRAPPER}} .better-payment .woo-form-wrap',
             ]
         );
 
@@ -1987,7 +2387,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'better_payment_form_container_box_shadow',
-                'selector' => '{{WRAPPER}} .better-payment .form-content-section',
+                'selector' => '{{WRAPPER}} .better-payment .form-content-section, {{WRAPPER}} .better-payment .general-form-wrap, {{WRAPPER}} .better-payment .donation-form-wrap, {{WRAPPER}} .better-payment .woo-form-wrap',
             ]
         );
 
@@ -2011,6 +2411,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -2024,6 +2427,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'color: {{VALUE}}',
                     '{{WRAPPER}} .better-payment .form-content-section .payment-method-checkbox' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -2036,6 +2442,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .form-content-section input::placeholder' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input::placeholder' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input::placeholder' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input::placeholder' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -2059,6 +2468,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2071,6 +2483,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2095,6 +2510,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .form-content-section input' => 'text-indent: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .general-form-wrap input' => 'text-indent: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'text-indent: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'text-indent: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2117,6 +2535,15 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .better-payment .form-content-section input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2138,6 +2565,15 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .better-payment .form-content-section input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2149,7 +2585,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'       => __( 'Border', 'better-payment' ),
                 'placeholder' => '1px',
                 'default'     => '1px',
-                'selector'    => '{{WRAPPER}} .better-payment .form-content-section input',
+                'selector'    => '{{WRAPPER}} .better-payment .form-content-section input, {{WRAPPER}} .better-payment .general-form-wrap input, {{WRAPPER}} .better-payment .donation-form-wrap input, {{WRAPPER}} .better-payment .woo-form-wrap input',
             ]
         );
 
@@ -2161,6 +2597,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'separator'  => 'after',
             ]
@@ -2171,7 +2610,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_input_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .better-payment .form-content-section input',
+                'selector'  => '{{WRAPPER}} .better-payment .form-content-section input, {{WRAPPER}} .better-payment .general-form-wrap input, {{WRAPPER}} .better-payment .donation-form-wrap input, {{WRAPPER}} .better-payment .woo-form-wrap input',
             ]
         );
 
@@ -2179,7 +2618,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'      => 'better_payment_form_fields_input_box_shadow',
-                'selector'  => '{{WRAPPER}} .better-payment .form-content-section input',
+                'selector'  => '{{WRAPPER}} .better-payment .form-content-section input, {{WRAPPER}} .better-payment .general-form-wrap input, {{WRAPPER}} .better-payment .donation-form-wrap input, {{WRAPPER}} .better-payment .woo-form-wrap input',
             ]
         );
 
@@ -2189,6 +2628,9 @@ class Better_Payment_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Payment Method', 'better-payment' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
 			]
 		);
 
@@ -2198,6 +2640,9 @@ class Better_Payment_Widget extends Widget_Base {
             'better_payment_form_fields_payment_method_border_tab_active',
             [
                 'label' => __( 'Active', 'better-payment' ),
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -2206,7 +2651,10 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'        => 'better_payment_form_fields_payment_method_border_active',
                 'label'       => __( 'Border', 'better-payment' ),
-                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox.active, {{WRAPPER}} .better-payment .payment-form-layout-1 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .payment-form-layout-2 .payment-method-checkbox.single-item.active',
+                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox.active, {{WRAPPER}} .better-payment .payment-form-layout-1 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .payment-form-layout-2 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .general-form-wrap .payment-method-items input:checked + .payment-method-image-wrap, {{WRAPPER}} .better-payment .woo-form-wrap .payment-method-items input:checked + .payment-option',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -2216,6 +2664,9 @@ class Better_Payment_Widget extends Widget_Base {
             'better_payment_form_fields_payment_method_border_tab_inactive',
             [
                 'label' => __( 'Inactive', 'better-payment' ),
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -2224,7 +2675,10 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'        => 'better_payment_form_fields_payment_method_border_inactive',
                 'label'       => __( 'Border', 'better-payment' ),
-                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox',
+                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox, {{WRAPPER}} .better-payment .general-form-wrap .payment-method-items .payment-method-image-wrap, {{WRAPPER}} .better-payment .woo-form-wrap .payment-method-items .payment-option',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-5-pro'],
+                ],
             ]
         );
 
@@ -2238,6 +2692,9 @@ class Better_Payment_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Input Icon', 'better-payment' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
 			]
 		);
 
@@ -2253,6 +2710,9 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon i::before'     => 'color: {{VALUE}}',
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon i::before'    => 'color: {{VALUE}}',
                     '{{WRAPPER}} .better-payment .form-content-section .control .bp-currency-symbol'                => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -2275,6 +2735,9 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'  => 'font-size: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section .control .bp-currency-symbol'    => 'font-size: {{SIZE}}{{UNIT}}',
                 ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
             ]
         );
 
@@ -2295,6 +2758,9 @@ class Better_Payment_Widget extends Widget_Base {
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon'   => 'width: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'  => 'width: {{SIZE}}{{UNIT}}',
                 ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                ],
             ]
         );
 
@@ -2314,6 +2780,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-left .icon'   => 'height: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section .control.has-icons-right .icon'  => 'height: {{SIZE}}{{UNIT}}',
+                ],
+                'condition' => [
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -2346,6 +2815,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'width: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2365,6 +2837,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'height: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'height: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2388,6 +2863,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'margin-bottom: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2409,6 +2887,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -2421,6 +2902,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -2442,6 +2926,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount input:checked + .text' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount input:checked + .text' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount input:checked + .text' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -2454,6 +2941,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount input:checked + .text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount input:checked + .text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount input:checked + .text' => 'color: {{VALUE}}',
                 ]
             ]
         );
@@ -2469,7 +2959,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'       => __( 'Border', 'better-payment' ),
                 'placeholder' => '1px',
                 'default'     => '1px',
-                'selector'    => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
+                'selector'    => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label, {{WRAPPER}} .better-payment .general-form-wrap .payment-amount input:checked + .text, {{WRAPPER}} .better-payment .donation-form-wrap .payment-amount input:checked + .text, {{WRAPPER}} .better-payment .woo-form-wrap .payment-amount input:checked + .text',
                 'separator'   => 'before',
             ]
         );
@@ -2482,6 +2972,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2491,7 +2984,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
+                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label, {{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text',
                 'separator' => 'before',
             ]
         );
@@ -2500,7 +2993,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'      => 'better_payment_form_fields_amount_box_shadow',
-                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label',
+                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label, {{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text',
             ]
         );
 
@@ -2531,6 +3024,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2552,6 +3048,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'background-color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'background-color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'background-color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'background: {{VALUE}}',
                 ],
             ]
         );
@@ -2564,6 +3063,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'color: {{VALUE}} !important',
                 ],
             ]
         );
@@ -2574,7 +3076,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'name'     => 'better_payment_form_button_normal_border',
                 'label'    => __( 'Border', 'better-payment' ),
                 'default'  => '1px',
-                'selector' => '{{WRAPPER}} .better-payment .payment-form-layout .button',
+                'selector' => '{{WRAPPER}} .better-payment .payment-form-layout .button, {{WRAPPER}} .better-payment .general-form-wrap .button, {{WRAPPER}} .better-payment .donation-form-wrap .button, {{WRAPPER}} .better-payment .woo-form-wrap .button',
             ]
         );
 
@@ -2586,6 +3088,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2598,6 +3103,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2617,6 +3125,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors'  => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'margin-top: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'margin-top: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'margin-top: {{SIZE}}{{UNIT}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'margin-top: {{SIZE}}{{UNIT}}',
                 ],
             ]
         );
@@ -2626,7 +3137,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_button_normal_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button',
+                'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button, {{WRAPPER}} .better-payment .general-form-wrap .button, {{WRAPPER}} .better-payment .donation-form-wrap .button, {{WRAPPER}} .better-payment .woo-form-wrap .button',
                 'separator' => 'before',
             ]
         );
@@ -2635,7 +3146,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'      => 'better_payment_form_button_normal_box_shadow',
-                'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button',
+                'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button, {{WRAPPER}} .better-payment .general-form-wrap .button, {{WRAPPER}} .better-payment .donation-form-wrap .button, {{WRAPPER}} .better-payment .woo-form-wrap .button',
             ]
         );
 
@@ -2657,6 +3168,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button:hover' => 'background-color: {{VALUE}} !important',
                     '{{WRAPPER}} .better-payment .payment-form-layout.payment-form-layout-3 .button:hover' => 'background-color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button:hover' => 'background-color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button:hover' => 'background-color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button:hover' => 'background-color: {{VALUE}} !important',
                 ],
             ]
         );
@@ -2670,6 +3184,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button:hover' => 'color: {{VALUE}} !important',
                     '{{WRAPPER}} .better-payment .payment-form-layout.payment-form-layout-3 .button:hover' => 'color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button:hover' => 'color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button:hover' => 'color: {{VALUE}} !important',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button:hover' => 'color: {{VALUE}} !important',
                 ],
             ]
         );
@@ -2682,6 +3199,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'   => '',
                 'selectors' => [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button:hover' => 'border-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .general-form-wrap .button:hover' => 'border-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .donation-form-wrap .button:hover' => 'border-color: {{VALUE}}',
+                    '{{WRAPPER}} .better-payment .woo-form-wrap .button:hover' => 'border-color: {{VALUE}}',
                 ],
             ]
         );
@@ -2715,6 +3235,11 @@ class Better_Payment_Widget extends Widget_Base {
 
         wp_enqueue_script( 'better-payment' );
 
+        if( $this->pro_enabled ){
+            wp_enqueue_script( 'better-payment-pro-common-script' );
+            wp_enqueue_style( 'better-payment-pro-common-style' );
+        }
+
         $action       = esc_url( admin_url( 'admin-post.php' ) );
         $setting_meta = wp_json_encode( [
             'page_id'   => get_the_ID(),
@@ -2737,9 +3262,19 @@ class Better_Payment_Widget extends Widget_Base {
         $extraDatas = $data;
 
         $better_payment_form_layout = sanitize_text_field($settings[ 'better_payment_form_layout' ]);
-        $better_payment_form_layout = in_array($better_payment_form_layout, $this->better_payment_free_layouts()) ? $better_payment_form_layout : 'layout-1';
+        $better_payment_form_layout = in_array($better_payment_form_layout, array_keys( $this->better_payment_free_layouts() ) ) ? $better_payment_form_layout : 'layout-1';
 
         $template_file = BETTER_PAYMENT_ADMIN_VIEWS_PATH . '/elementor/layouts/' . $better_payment_form_layout . '.php';
+        $is_pro_layout = str_contains($better_payment_form_layout, '-pro');
+        
+        if ( $this->pro_enabled && $is_pro_layout ){
+            $template_file = BETTER_PAYMENT_PRO_ADMIN_VIEWS_PATH . '/elementor/layouts/' . $better_payment_form_layout . '.php';
+        }
+
+        if ( ( ! $this->pro_enabled ) && $is_pro_layout ){
+            $template_file = BETTER_PAYMENT_ADMIN_VIEWS_PATH . '/partials/layout-pro-banners.php';
+        }
+
         $better_payment_form_content = '';
         
         if ( file_exists($template_file) ) {
@@ -2759,7 +3294,17 @@ class Better_Payment_Widget extends Widget_Base {
      *
      * @since 0.0.1
      */
-    public function render_amount_element( $settings ) {
+    public function render_amount_element( $settings, $args = [] ) {
+        $defauls = [
+            'version' => 'v1',
+            'items' => $settings['better_payment_amount'],
+        ];
+
+        if ( ! empty( $args['version'] ) ) {
+            $defauls['version'] = 'v2';
+            $defauls['items'] = $settings['better_payment_amount_layout_4_5_6'];
+        }
+
         $layout_form_currency_symbol    = Handler::get_currency_symbols( esc_html($settings[ 'better_payment_form_currency' ]) );
         $currency_alignment             = ! empty ( $settings['better_payment_form_currency_alignment'] ) ? $settings['better_payment_form_currency_alignment'] : 'left';
         $layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
@@ -2768,17 +3313,30 @@ class Better_Payment_Widget extends Widget_Base {
         $id = esc_attr( $this->get_id() );
         ?>
         <!-- <div class="pt-5"> -->
-        <?php 
-        foreach ( $settings[ 'better_payment_amount' ] as $item ) {
+        <?php
+        foreach ( $defauls['items'] as $item ) {
             $uid = uniqid();
+            if ( 'v1' === $defauls['version'] ) :
             ?>
-            <div class="bp-form__group pt-5">
-                <input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
-                       id="bp_payment_amount-<?php echo esc_attr($uid); ?>" class="bp-form__control bp-form_pay-radio "
-                       name="primary_payment_amount_radio">
-                <label for="bp_payment_amount-<?php echo esc_attr($uid); ?>"><?php printf( "%s%s%s", esc_html( $layout_form_currency_left ), floatval( $item[ 'better_payment_amount_val' ] ), esc_html( $layout_form_currency_right ) ); ?></label>
-            </div>
+                <div class="bp-form__group pt-5">
+                    <input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
+                        id="bp_payment_amount-<?php echo esc_attr($uid); ?>" class="bp-form__control bp-form_pay-radio "
+                        name="primary_payment_amount_radio">
+                    <label for="bp_payment_amount-<?php echo esc_attr($uid); ?>"><?php printf( "%s%s%s", esc_html( $layout_form_currency_left ), floatval( $item[ 'better_payment_amount_val' ] ), esc_html( $layout_form_currency_right ) ); ?></label>
+                </div>
+            
             <?php
+            elseif ( 'v2' === $defauls['version'] ) :
+            ?>
+                <label class="payment-amount">
+                    <input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
+                        id="bp_payment_amount-<?php echo esc_attr($uid); ?>" class="bp-form__control bp-form_pay-radio "
+                        name="primary_payment_amount_radio">
+                    <span class="text"><?php printf( "%s%s%s", esc_html( $layout_form_currency_left ), floatval( $item[ 'better_payment_amount_val' ] ), esc_html( $layout_form_currency_right ) ); ?></span>
+                </label>
+
+            <?php
+            endif;
         }
         ?>
         <!-- </div> -->
@@ -2786,11 +3344,23 @@ class Better_Payment_Widget extends Widget_Base {
     }
 
     public function better_payment_free_layouts(){
-        return [
-            'layout-1',
-            'layout-2',
-            'layout-3',
-        ];
+        $layouts = apply_filters('better_payment/elementor/widget/layouts', [
+            'layout-1' => 'Layout 1',
+            'layout-2' => 'Layout 2',
+            'layout-3' => 'Layout 3'
+        ]);
+
+        if ( ! $this->pro_enabled ) {
+            $pro_banners = [
+                'layout-4-pro' => 'Layout 4 (Pro)',
+                'layout-5-pro' => 'Layout 5 (Pro)',
+                'layout-6-pro' => 'Layout 6 (Pro)',
+            ];
+
+            $layouts = array_merge( $layouts, $pro_banners );
+        }
+
+        return $layouts;
     }
 
 }
