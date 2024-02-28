@@ -47,9 +47,9 @@ class Admin extends Controller{
             new Settings();
         }
 
-        if (!did_action('elementor/loaded')) {
+        if ( ! did_action('elementor/loaded') ) {
             $notice = new Helper();
-            $notice->elementor_not_loaded();
+            add_action( 'admin_notices', array( $notice, 'elementor_not_loaded' ) );
         }
 
         if (did_action('elementor/loaded')) {

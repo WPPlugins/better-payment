@@ -5,7 +5,7 @@ Tags: better payment, elementor payment, paypal payment, stripe payment, donatio
 Requires at least: 6.0
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,11 @@ Currently, we are redirecting to PayPal or Stripe. And after the completion of p
 
 
 == Changelog ==
+
+= 1.0.6 - 28/02/2024 =
+- Revamped: Admin notice mechanism for better performance
+- Added: On dashboard transactions page imported transactions will now have imported text.
+- Few minor bug fixes & improvements
 
 = 1.0.5 - 13/02/2024 =
 - Revamped: Code structure for better performance

@@ -54,9 +54,7 @@ class Helper extends Controller
 
         $button = '<p><a href="' . esc_url_raw($activation_url) . '" class="button-primary">' . $button_text . '</a></p>';
 
-        ob_start();
         printf('<div class="error"><p>%1$s</p>%2$s</div>', wp_kses( __( $message, 'better-payment' ), $this->bp_allowed_tags() ), wp_kses( $button, $this->bp_allowed_tags() ) );
-        ob_end_flush();
     }
 
     /**

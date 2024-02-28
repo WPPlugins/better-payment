@@ -64,6 +64,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                 ?>
 
                 <?php
+                $bp_transaction_imported_text = ! empty( $bp_form_fields_info['is_imported'] ) && 1 === intval($bp_form_fields_info['is_imported']) ? '[Imported] ' : '';
                 $bp_transaction_customer_name = isset($bp_form_fields_info['primary_first_name']) ? sanitize_text_field($bp_form_fields_info['primary_first_name']) : '';
                 $bp_transaction_customer_name .= ' ';
                 $bp_transaction_customer_name .= isset($bp_form_fields_info['primary_last_name']) ? sanitize_text_field($bp_form_fields_info['primary_last_name']) : '';
@@ -75,6 +76,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                     $bp_transaction_customer_name .= isset($bp_form_fields_info['last_name']) ? sanitize_text_field($bp_form_fields_info['last_name']) : '';
                 }
 
+                
                 $bp_transaction_customer_email = isset($bp_form_fields_info['primary_email']) ? sanitize_text_field($bp_form_fields_info['primary_email']) : '';
                 //legacy
                 if( empty($bp_transaction_customer_email) ){
@@ -84,7 +86,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
 
                 <div class="table__row">
                     <div class="table__col col__name">
-                        <p> <?php echo esc_html($bp_transaction_customer_name); ?> </p>
+                        <p> <?php echo esc_html( $bp_transaction_imported_text . $bp_transaction_customer_name ); ?> </p>
                     </div>
                     <div class="table__col col__email">
                         <p> <?php echo esc_html($bp_transaction_customer_email); ?> </p>
