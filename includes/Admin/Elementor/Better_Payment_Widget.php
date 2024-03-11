@@ -1465,6 +1465,18 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'better_payment_form_email_logo',
+            [
+                'label' => __('Choose Logo', 'better-payment'),
+                'type' => Controls_Manager::MEDIA,
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
         $this->start_controls_tabs( 'better_payment_email_tabs' );
 
         //Admin Email Notification
@@ -1506,6 +1518,18 @@ class Better_Payment_Widget extends Widget_Base {
             'placeholder' => '[bp-all-fields]',
             'render_type' => 'none',
         ]);
+
+        $this->add_control(
+            'better_payment_email_content_greeting',
+            [
+                'label'        => __( 'Show Greeting Text', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( '', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
         
         $site_url_parsed = wp_parse_url(get_site_url());
         $better_domain = $site_url_parsed['host'] ? esc_html($site_url_parsed['host']) : 'example.com';

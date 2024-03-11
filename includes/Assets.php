@@ -93,6 +93,7 @@ class Assets extends Controller {
             ],
             'bp-icon-front' => [
                 'src'     => BETTER_PAYMENT_ASSETS . '/icon/style.min.css',
+                'version' => filemtime( BETTER_PAYMENT_PATH . '/assets/icon/style.min.css' )
             ],
             'toastr-css' => [
                 'src'     => BETTER_PAYMENT_ASSETS . '/vendor/toastr/css/toastr.min.css',
@@ -105,6 +106,7 @@ class Assets extends Controller {
             ],
             'bp-icon-admin' => [
                 'src'     => BETTER_PAYMENT_ASSETS . '/icon/style.min.css',
+                'version' => filemtime( BETTER_PAYMENT_PATH . '/assets/icon/style.min.css' )
             ],            
             'toastr-css-admin' => [
                 'src'     => BETTER_PAYMENT_ASSETS . '/vendor/toastr/css/toastr.min.css',

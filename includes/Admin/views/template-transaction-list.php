@@ -54,7 +54,12 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                 </div>
             </div>
 
-            <?php $bp_txn_counter = 0; ?>
+            <?php 
+            $bp_txn_counter = 0; 
+            $allowed_sources = ['paypal', 'stripe', 'paystack'];
+            $td_source_image_url = BETTER_PAYMENT_ASSETS . '/img/stripe.svg';
+            $td_source_image_alt = 'Stripe';
+            ?>
             
             <?php foreach ($bp_admin_all_transactions as $bp_transaction) : ?>
                 <?php $bp_txn_counter++; ?>
@@ -64,7 +69,6 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                 ?>
 
                 <?php
-                $bp_transaction_imported_text = ! empty( $bp_form_fields_info['is_imported'] ) && 1 === intval($bp_form_fields_info['is_imported']) ? '[Imported] ' : '';
                 $bp_transaction_customer_name = isset($bp_form_fields_info['primary_first_name']) ? sanitize_text_field($bp_form_fields_info['primary_first_name']) : '';
                 $bp_transaction_customer_name .= ' ';
                 $bp_transaction_customer_name .= isset($bp_form_fields_info['primary_last_name']) ? sanitize_text_field($bp_form_fields_info['primary_last_name']) : '';
@@ -86,10 +90,10 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
 
                 <div class="table__row">
                     <div class="table__col col__name">
-                        <p> <?php echo esc_html( $bp_transaction_imported_text . $bp_transaction_customer_name ); ?> </p>
+                        <p><span title="<?php esc_attr_e('Imported', 'better-payment'); ?>" class="bp-icon bp-imported imported-icon"></span> <?php echo esc_html( $bp_transaction_customer_name ); ?> </p>
                     </div>
                     <div class="table__col col__email">
-                        <p> <?php echo esc_html($bp_transaction_customer_email); ?> </p>
+                        <p> <span id="bp_email_copy_clipboard_input_<?php echo esc_html($bp_txn_counter); ?>"><?php echo esc_html($bp_transaction_customer_email); ?></span> <span id="bp_email_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-email-copy-clipboard" title="<?php esc_html_e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span> </p>
                     </div>
                     <div class="table__col col__amount">
                         <p> <?php echo esc_html($bp_transaction->currency) . ' ' . esc_html($bp_transaction->amount); ?> </p>
@@ -102,7 +106,13 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <?php endif; ?>
                     </div>
                     <div class="table__col col__source">
-                        <p> <?php echo esc_html($bp_transaction->source); ?> </p>
+                        <?php
+                        if( in_array( strtolower( $bp_transaction->source ), $allowed_sources ) ){
+                            $td_source_image_url = strtolower( $bp_transaction->source ) == 'paypal' ? BETTER_PAYMENT_ASSETS . '/img/paypal.png' : BETTER_PAYMENT_ASSETS . "/img/{$bp_transaction->source}.svg";
+                            $td_source_image_alt = strtolower( $bp_transaction->source ) == 'paypal' ? 'PayPal' : ucfirst( $bp_transaction->source );
+                        }
+                        ?>
+                        <p> <img src="<?php echo esc_url($td_source_image_url) ?>" title="<?php echo esc_attr( $td_source_image_alt ); ?>" alt="<?php echo esc_attr( $td_source_image_alt ); ?>"> </p>
                     </div>
                     <div class="table__col col__status">
                         <?php
@@ -121,8 +131,8 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <p> <?php echo esc_html($bp_payment_date); ?> </p>
                     </div>
                     <div class="table__col col__action action-buttons">
-                        <a href='<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><?php echo esc_html__('View', 'better-payment'); ?></a>
-                        <button class="button button--sm delete-button" data-id="<?php echo esc_attr( $bp_transaction->id ); ?>"><?php echo esc_html__('Delete', 'better-payment'); ?></button>
+                        <a href='<?php echo esc_url(admin_url("admin.php?page=better-payment-transactions&action=view&id={$bp_transaction->id}")); ?>' class="button button--sm view-button" data-id="<?php echo esc_attr($bp_transaction->id) ?>"><span title="<?php esc_attr_e('View', 'better-payment'); ?>" class="bp-icon bp-view font-bold"></span></a>
+                        <button class="button button--sm delete-button" data-id="<?php echo esc_attr( $bp_transaction->id ); ?>"><span title="<?php esc_attr_e('Delete', 'better-payment'); ?>" class="bp-icon bp-delete font-bold"></span></button>
                     </div>
                 </div>
             <?php endforeach; ?>

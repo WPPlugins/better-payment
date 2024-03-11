@@ -572,6 +572,15 @@ class Handler extends Controller{
         $better_payment_email_cc_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_cc_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_cc_customer'] : '';
         $better_payment_email_bcc_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_bcc_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_bcc_customer'] : '';
         $better_payment_email_content_type_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_send_as_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_send_as_customer'] : 'html';
+        $args = [];
+
+        if ( ! empty( $settings['better_payment_email_content_greeting'] ) ) {
+            $args['email_content_greeting'] = $settings['better_payment_email_content_greeting'];
+        }
+        
+        if ( ! empty( $settings['better_payment_form_email_logo']['url'] ) ) {
+            $args['email_logo_url'] = $settings['better_payment_form_email_logo']['url'];
+        }
 
         if(isset($settings['better_payment_email_to'])){
             $better_payment_email_to = sanitize_email($settings['better_payment_email_to']);
@@ -604,16 +613,16 @@ class Handler extends Controller{
 
         if(isset($settings['better_payment_email_content'])){
             $better_payment_email_content = sanitize_text_field($settings['better_payment_email_content']);
-            $better_payment_email_content = self::better_render_email_body( $better_payment_email_content, $form_fields_info, $line_break, 'admin', $transaction_obj );
+            $better_payment_email_content = self::better_render_email_body( $better_payment_email_content, $form_fields_info, $line_break, 'admin', $transaction_obj, $args );
         } else if ( !empty($better_payment_email_content) ){
-            $better_payment_email_content = self::better_render_email_body( $better_payment_email_content, $form_fields_info, $line_break, 'admin', $transaction_obj );
+            $better_payment_email_content = self::better_render_email_body( $better_payment_email_content, $form_fields_info, $line_break, 'admin', $transaction_obj, $args );
         }
 
         if(isset($settings['better_payment_email_content_customer'])){
             $better_payment_email_content_customer = sanitize_text_field($settings['better_payment_email_content_customer']);
-            $better_payment_email_content_customer = self::better_render_email_body( $better_payment_email_content_customer, $form_fields_info, $line_break_customer, 'customer', $transaction_obj );
+            $better_payment_email_content_customer = self::better_render_email_body( $better_payment_email_content_customer, $form_fields_info, $line_break_customer, 'customer', $transaction_obj, $args );
         } else if ( !empty($better_payment_email_content_customer) ){
-            $better_payment_email_content_customer = self::better_render_email_body( $better_payment_email_content_customer, $form_fields_info, $line_break, 'customer', $transaction_obj ); //$line_break_customer not used : need to check type on parent method and add headers accordingly.
+            $better_payment_email_content_customer = self::better_render_email_body( $better_payment_email_content_customer, $form_fields_info, $line_break, 'customer', $transaction_obj, $args ); //$line_break_customer not used : need to check type on parent method and add headers accordingly.
         }
 
         if(isset($settings['better_payment_email_from'])){
@@ -751,7 +760,7 @@ class Handler extends Controller{
      * @return string
      * @since  0.0.1
      */
-    public static function better_render_email_body( $email_body, $form_fields_info, $line_break, $type = 'admin', $transaction_obj = null ) {
+    public static function better_render_email_body( $email_body, $form_fields_info, $line_break, $type = 'admin', $transaction_obj = null, $args = [] ) {
 		$transaction_id = 
         $currency =
         $payment_date =
@@ -777,6 +786,9 @@ class Handler extends Controller{
 		
         $field_text = __('Field', 'better-payment');
         $value_text = __('Entry', 'better-payment');
+
+        $email_logo_url = ! empty( $args['email_logo_url'] ) ? $args['email_logo_url'] : '';
+        $email_content_greeting = ! empty( $args['email_content_greeting'] ) ? 1 : 0;
 
         $bp_form_fields_html_header = '<table style="margin-bottom: 20px; font-size: 14px; border-collapse: collapse; width: 100%;">';
 

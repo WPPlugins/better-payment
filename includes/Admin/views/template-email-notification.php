@@ -80,7 +80,9 @@
                     font-size: 14px;
                     line-height: 1.7;
                     ">
-                        <br><img src="<?php echo esc_url(BETTER_PAYMENT_ASSETS . '/img/logo.svg'); ?>" alt="Better Payment">
+                        <br>
+                        <?php $logo_url = ! empty( $email_logo_url ) ? $email_logo_url : BETTER_PAYMENT_ASSETS . '/img/logo.svg'; ?>
+                        <img src="<?php echo esc_url( $logo_url ); ?>" alt="Email Logo" width="150">
                     </p>
                 </td>
                 <td>
@@ -93,12 +95,16 @@
                     <p style="color: #222;"> <?php printf('Dear %s,', esc_html( $customer_name ) ) ?> </p>
                     <p> <?php printf('This is to acknowledge that we have received the payment of %s %s on %s <br><br>Here\'s your transaction ID: <b>%s</b>', esc_html($amount), esc_html($currency), esc_html($payment_date), esc_html($transaction_id) ); ?></p>
                     <?php else : ?>
-                    <p style="color: #222;"> <?php esc_html_e('Howdy there,', 'better-payment') ?> <span class="username" style="display: none;"> <?php esc_html_e('Admin', 'better-payment') ?> </span></p>
-                    <p> <?php esc_html_e('Great News! You have received a new transaction through Better Payment', 'better-payment') ?> 🎉.</p>
+                        <?php if ( $email_content_greeting ) : ?>
+                            <p style="color: #222;"> <?php esc_html_e('Howdy there,', 'better-payment') ?> <span class="username" style="display: none;"> <?php esc_html_e('Admin', 'better-payment') ?> </span></p>
+                            <p> <?php esc_html_e('Great News! You have received a new transaction through Better Payment', 'better-payment') ?> 🎉.</p>
+                        <?php endif; ?>
                     <?php endif; ?>    
 
                     <?php if( !$is_empty_email_body && $type !== 'customer' ) : ?>
-                    <h4 style="margin-bottom: 15px;font-weight:normal;"> <?php esc_html_e('Below is the Transaction Summary:', 'better-payment') ?> </h4>
+                        <?php if ( $email_content_greeting ) : ?>
+                            <h4 style="margin-bottom: 15px;font-weight:normal;"> <?php esc_html_e('Below is the Transaction Summary:', 'better-payment') ?> </h4>                        
+                        <?php endif; ?>
                     <?php endif; ?>   
 
                     <?php if($type === 'admin') : ?>

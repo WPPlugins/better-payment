@@ -365,6 +365,20 @@ span.coupon-code {
   height: 3em;
   display: flex;
 }
+.better-payment .transaction-table-wrapper .col__name p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.better-payment .transaction-table-wrapper .imported-icon {
+  font-size: 15px;
+}
+.better-payment .transaction-table-wrapper .col__source img {
+  max-width: 100px;
+}
+.better-payment .font-bold {
+  font-weight: bold;
+}
 
 /* Transaction Page : Ends */
 /* Transaction Details Page : Starts */
