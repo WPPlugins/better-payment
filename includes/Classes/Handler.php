@@ -410,6 +410,7 @@ class Handler extends Controller{
             'GBP' => "£",
             'AED' => "د.إ",
             'AUD' => "$",
+            'BGN' => 'лв',
             'CAD' => "$",
             'CZK' => "Kč",
             'DKK' => "kr",

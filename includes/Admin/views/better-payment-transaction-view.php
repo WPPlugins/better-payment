@@ -66,7 +66,9 @@ use Better_Payment\Lite\Classes\Helper;
                                 if(empty($td_email)){
                                     $td_email = (isset($form_fields_info['email']) && $form_fields_info['email']) ? $form_fields_info['email'] : esc_html__('', 'better-payment');
                                 }
-                                $td_amount = $bp_admin_transaction->amount . ' ' . $bp_admin_transaction->currency;
+                                $td_amount = floatval( $bp_admin_transaction->amount ) . ' ' . $bp_admin_transaction->currency;
+                                $td_amount_numer = floatval( $bp_admin_transaction->amount );
+                                $td_amount_quantity = ! empty( $form_fields_info['amount_quantity'] ) ? intval( $form_fields_info['amount_quantity'] ) : 0;
                                 $allowed_sources = ['paypal', 'stripe', 'paystack'];
                                 $td_source_image_url = BETTER_PAYMENT_ASSETS . '/img/stripe.svg';
                                 $td_source_image_alt = 'Stripe';
@@ -117,7 +119,13 @@ use Better_Payment\Lite\Classes\Helper;
                                             <span><?php esc_html_e('Email Address:', 'better-payment'); ?></span>                                        
                                             <span id="bp_email_copy_clipboard_input_<?php echo esc_html($bp_txn_counter); ?>"><?php echo esc_html($td_email); ?></span> <span id="bp_email_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-email-copy-clipboard" title="<?php esc_html_e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span>
                                         </li>
-                                        <li><span><?php esc_html_e('Amount:', 'better-payment'); ?></span> <?php echo esc_html($td_amount) ?> </li>
+                                        <?php if ( ! empty( $td_amount_quantity ) ) : ?>
+                                            <li><span><?php esc_html_e('Single Amount:', 'better-payment'); ?></span> <?php echo esc_html( floatval( $td_amount_numer / $td_amount_quantity ) ) . ' ' . esc_html( $bp_admin_transaction->currency ); ?> </li>
+                                            <li><span><?php esc_html_e('Quantity:', 'better-payment'); ?></span> <?php echo esc_html( $td_amount_quantity ) ?> </li>
+                                            <li><span><?php esc_html_e('Total Amount:', 'better-payment'); ?></span> <?php echo esc_html( $td_amount ) ?> </li>
+                                        <?php else : ?> 
+                                        <li><span><?php esc_html_e('Amount:', 'better-payment'); ?></span> <?php echo esc_html( $td_amount ) ?> </li>
+                                        <?php endif; ?>
                                         <li>
                                             
                                             <?php if( !empty($bp_transaction_id) ) : ?>

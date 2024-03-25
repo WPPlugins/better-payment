@@ -97,7 +97,7 @@ $transaction_filter_per_page = !empty($args['per_page']) ? $args['per_page'] : 2
                         <p> <span id="bp_email_copy_clipboard_input_<?php echo esc_html($bp_txn_counter); ?>"><?php echo esc_html($bp_transaction_customer_email); ?></span> <span id="bp_email_copy_clipboard_<?php echo esc_attr($bp_txn_counter); ?>" class="bp-icon bp-copy-square bp-email-copy-clipboard" title="<?php esc_html_e('Copy', 'better-payment'); ?>" data-bp_txn_counter="<?php echo esc_attr($bp_txn_counter); ?>" ></span> </p>
                     </div>
                     <div class="table__col col__amount">
-                        <p> <?php echo esc_html($bp_transaction->currency) . ' ' . esc_html($bp_transaction->amount); ?> </p>
+                        <p> <?php echo esc_html($bp_transaction->currency) . ' ' . esc_html( floatval( $bp_transaction->amount ) ); ?> </p>
                     </div>
                     <div class="table__col col__trans">
                         <?php $bp_transaction_id = sanitize_text_field($bp_transaction->transaction_id);  ?>

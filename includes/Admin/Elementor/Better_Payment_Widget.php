@@ -469,6 +469,10 @@ class Better_Payment_Widget extends Widget_Base {
 									'name'     => 'better_payment_form_currency',
 									'value'    => 'ZAR',
 								],
+                                [
+									'name'     => 'better_payment_form_currency',
+									'value'    => 'BGN',
+								],
 							],
 						]
 					],
@@ -1046,6 +1050,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'condition'   => [
                     'better_payment_show_amount_list' => 'yes',
                     'better_payment_form_payment_source!' => 'woocommerce',
+                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
@@ -1076,9 +1081,12 @@ class Better_Payment_Widget extends Widget_Base {
                 'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
                 'condition'   => [
                     'better_payment_show_amount_list_layout_4_5_6' => 'yes',
+                    'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
         );
+
+        do_action('better_payment/elementor/editor/layouts_form_settings_amount_list_section', $this);
 
         $this->add_control(
             'better_payment_form_transaction_details_section',

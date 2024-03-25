@@ -83,6 +83,10 @@ class Actions {
         if( empty( $_POST['primary_payment_amount'] ) && ! empty( $_POST['primary_payment_amount_radio'] ) ){
             $primary_payment_amount = floatval( $_POST['primary_payment_amount_radio'] );
         }
+
+        $primary_payment_amount_quantity = ! empty( $_POST['payment_amount_quantity'] ) ? intval( $_POST[ 'payment_amount_quantity' ] ) : '';
+        $primary_payment_amount = ! empty( $primary_payment_amount_quantity ) ? $primary_payment_amount * $primary_payment_amount_quantity : $primary_payment_amount;
+
         $order_id     = 'paypal_' . uniqid();
         $request_data = [
             'business'      => $el_settings[ 'better_payment_paypal_business_email' ],
@@ -101,7 +105,8 @@ class Actions {
             'amount' => sanitize_text_field($el_settings_currency_symbol) . $primary_payment_amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
-            'source' => 'paypal'
+            'source' => 'paypal',
+            'amount_quantity' => ! empty( $primary_payment_amount_quantity ) ? intval( $primary_payment_amount_quantity ) : '',
         ];
 
         $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST) );
@@ -120,7 +125,7 @@ class Actions {
         
         Handler::payment_create(
             [
-                'amount'       => floatval( $_POST[ 'primary_payment_amount' ] ),
+                'amount'       => floatval( $primary_payment_amount ),
                 'order_id'     => $order_id,
                 'payment_date' => date( 'Y-m-d H:i:s' ),
                 'source'       => 'paypal',
@@ -171,10 +176,13 @@ class Actions {
             wp_send_json_error( esc_html(__( 'Setting Data is missing', 'better-payment' )) );
         }
 
-        $amount = isset($_POST[ 'fields' ][ 'primary_payment_amount' ]) ? floatval($_POST[ 'fields' ][ 'primary_payment_amount' ]) : 0;
-        if ( empty( $_POST[ 'fields' ][ 'primary_payment_amount' ] ) && ! empty( $_POST[ 'fields' ][ 'primary_payment_amount_radio' ] ) ) {
-            $amount = floatval($_POST[ 'fields' ][ 'primary_payment_amount_radio' ]);
+        $amount = isset($_POST['fields']['primary_payment_amount']) ? floatval($_POST['fields']['primary_payment_amount']) : 0;
+        if ( empty( $_POST['fields']['primary_payment_amount'] ) && ! empty( $_POST['fields']['primary_payment_amount_radio'] ) ) {
+            $amount = floatval($_POST['fields']['primary_payment_amount_radio']);
         }
+
+        $amount_quantity = ! empty( $_POST['fields']['payment_amount_quantity'] ) ? intval( $_POST['fields']['payment_amount_quantity'] ) : '';
+        $amount = ! empty( $amount_quantity ) ? $amount * $amount_quantity : $amount;
         
         if ( empty( $better_payment_keys['public_key'] ) || empty( $better_payment_keys['secret_key'] ) ) {
             wp_send_json_error( esc_html(__( 'Stripe Key missing', 'better-payment' )) );
@@ -236,7 +244,8 @@ class Actions {
             'amount' => $el_settings_currency_symbol . $amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
-            'source' => 'stripe'
+            'source' => 'stripe',
+            'amount_quantity' => ! empty( $amount_quantity ) ? $amount_quantity : '',
         ];
 
         $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST['fields']) );
@@ -350,6 +359,9 @@ class Actions {
             $amount = floatval($_POST[ 'fields' ][ 'primary_payment_amount_radio' ]);
         }
 
+        $amount_quantity = ! empty( $_POST['fields']['payment_amount_quantity'] ) ? intval( $_POST['fields']['payment_amount_quantity'] ) : '';
+        $amount = ! empty( $amount_quantity ) ? $amount * $amount_quantity : $amount;
+
         $header_info = array(
             'Authorization'  => 'Bearer ' . sanitize_text_field( $el_settings[ 'better_payment_paystack_secret_key' ] ),
             "Cache-Control: no-cache",
@@ -384,7 +396,8 @@ class Actions {
             'amount' => $el_settings_currency_symbol . $amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
-            'source' => 'paystack'
+            'source' => 'paystack',
+            'amount_quantity' => ! empty( $amount_quantity ) ? $amount_quantity : '',
         ];
 
         $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST['fields']) );

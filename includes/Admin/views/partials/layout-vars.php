@@ -51,3 +51,4 @@ if ( $is_payment_type_woocommerce || $is_layout_for_woocommerce ) {
 
 $layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
 $layout_form_currency_right     = 'right'   === $currency_alignment ? $layout_form_currency_symbol : '' ;
+$amount_quantity_text = ! empty( $settings['better_payment_show_amount_quantity_text'] ) ? $settings['better_payment_show_amount_quantity_text'] : 'Amount Quantity';

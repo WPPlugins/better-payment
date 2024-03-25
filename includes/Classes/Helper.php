@@ -171,6 +171,7 @@ class Helper extends Controller
             'GBP' => 'GBP',
             'AED' => 'AED',
             'AUD' => 'AUD',
+            'BGN' => 'лв',
             'CAD' => 'CAD',
             'CZK' => 'CZK',
             'DKK' => 'DKK',

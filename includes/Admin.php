@@ -59,6 +59,8 @@ class Admin extends Controller{
         if ( ! $this->pro_enabled ) {
             $this->admin_notice();
         }
+
+        add_action('in_admin_header', array( $this, 'hide_admin_notices' ));
     }
 
     /**
@@ -160,6 +162,15 @@ class Admin extends Controller{
 
 	    self::$cache_bank->create_account( $notices );
 	    self::$cache_bank->calculate_deposits( $notices );
+    }
+
+    public function hide_admin_notices(){
+        $current_screen = get_current_screen();
+    
+        if ($current_screen && str_contains( $current_screen->id, 'better-payment' ) ) {
+            remove_all_actions('user_admin_notices');
+            remove_all_actions('admin_notices');
+        }
     }
 
     /**
