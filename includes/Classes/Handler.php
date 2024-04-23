@@ -582,6 +582,11 @@ class Handler extends Controller{
         if ( ! empty( $settings['better_payment_form_email_logo']['url'] ) ) {
             $args['email_logo_url'] = $settings['better_payment_form_email_logo']['url'];
         }
+        
+        if ( ! empty( $settings['better_payment_form_email_attachment']['id'] ) ) {
+            $args['email_attachment_id'] = intval( $settings['better_payment_form_email_attachment']['id'] );
+            $args['email_attachment_path'] = get_attached_file( $args['email_attachment_id'] );
+        }
 
         if(isset($settings['better_payment_email_to'])){
             $better_payment_email_to = sanitize_email($settings['better_payment_email_to']);
@@ -725,7 +730,17 @@ class Handler extends Controller{
            $better_payment_email_headers_customer[] = "Reply-To: $better_payment_email_reply_to_customer";
         }
 
-        self::send_better_email($better_cus_email, $better_payment_email_subject_customer, $better_payment_email_content_customer, $better_payment_email_headers_customer); //customer mail
+        $email_attachments = ! empty( $args['email_attachment_path'] ) ? [ $args['email_attachment_path'] ] : [];
+        $allowed_extensions = array('jpg', 'jpeg', 'png', 'pdf');
+
+        $file_info = count( $email_attachments ) ? pathinfo($email_attachments[0]) : [];
+        $file_extension = count( $file_info ) ? strtolower($file_info['extension']) : '';
+
+        if ( ! in_array( $file_extension, $allowed_extensions ) ){
+            $email_attachments = [];
+        }
+
+        self::send_better_email($better_cus_email, $better_payment_email_subject_customer, $better_payment_email_content_customer, $better_payment_email_headers_customer, $email_attachments); //customer mail
         self::send_better_email($better_payment_email_to, $better_payment_email_subject, $better_payment_email_content, $better_payment_email_headers); //admin mail
     }
 
@@ -742,13 +757,13 @@ class Handler extends Controller{
      * true just indicate script processed successfully without any errors. 
      * Ref: https://developer.wordpress.org/reference/functions/wp_mail/
      */
-    public static function send_better_email( $to, $subject, $message, $headers=[]) {
+    public static function send_better_email( $to, $subject, $message, $headers=[], $attachments = [] ) {
         $response = false;
 
         $mailValidated = filter_var($to, FILTER_VALIDATE_EMAIL);
 
         if ($mailValidated) {
-            $response = wp_mail( $to, $subject, $message, $headers );
+            $response = wp_mail( $to, $subject, $message, $headers, $attachments );
         }
 
         return $response;

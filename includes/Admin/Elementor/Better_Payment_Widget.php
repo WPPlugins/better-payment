@@ -1633,6 +1633,19 @@ class Better_Payment_Widget extends Widget_Base {
             'placeholder' => '[bp-all-fields]',
             'render_type' => 'none'
         ]);
+
+        $this->add_control(
+            'better_payment_form_email_attachment',
+            [
+                'label' => __('Attachment', 'better-payment'),
+                'description' => __('Allowed file types: jpg, jpeg, png, pdf ', 'better-payment'),
+                'type' => Controls_Manager::MEDIA,
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
         
         $site_url_parsed = wp_parse_url(get_site_url());
         $better_domain = $site_url_parsed['host'] ? esc_html($site_url_parsed['host']) : 'example.com';

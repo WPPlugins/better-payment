@@ -5,7 +5,7 @@ Tags: payment form, donation, PayPal, Custom Forms, WooCommerce Payments, Custom
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -145,8 +145,22 @@ Yes, you can build regular forms like contact forms without adding payment metho
 
 == Screenshots ==
 
+1. Payment form layout
+2. Donation form layout
+3. WooCommerce form layout
+4. Multiple payment methods
+5. Payment transaction details
+6. In-depth analytics for transaction
+7. Payment gateway settings
+8. Custom email settings
+
 
 == Changelog ==
+
+= 1.1.1 - 23/04/2024 =
+- Added: Attachment support for customer email on each transaction notification
+- Fixed: Settings blank screen due to plugin conflict
+- Few minor bug fixes & improvements
 
 = 1.1.0 - 25/03/2024 =
 - Added: Bulgarian currency BGN (Stripe only)

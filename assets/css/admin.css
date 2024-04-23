@@ -272,6 +272,12 @@ span.coupon-code {
 }
 
 /* Notice : Ends */
+/* Dashboard Settings Page : Starts */
+.better-payment .bp-tabs .tab__content {
+  display: block !important;
+}
+
+/* Dashboard Settings Page : Ends */
 /* Transaction Page : Starts */
 .better-payment .fix-style.button.bp-select-custom-button {
   background: #fff;
