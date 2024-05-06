@@ -151,6 +151,8 @@ use Better_Payment\Lite\Classes\Helper;
                                         <li class="is-hidden"><span><?php esc_html_e('Referer Widget:', 'better-payment'); ?></span> <?php echo esc_html($referer_content_form_name) ?></li>
                                     </ul>
                                 </div>
+
+                                <?php do_action('better_payment/admin/transaction_subscription_content', $bp_admin_transaction); ?>
                             </div>
                         </div>
                         <div class="bp-col-lg-4 bp-col">

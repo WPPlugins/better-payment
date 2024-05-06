@@ -238,6 +238,9 @@ class Actions {
                 ]
             ]
         ];
+
+        $is_payment_recurring = ! empty( $_POST['fields']['better_payment_recurring_mode'] ) && 'subscription' === sanitize_text_field( $_POST['fields']['better_payment_recurring_mode'] );
+        $recurring_price_id = ! empty( $_POST['fields']['better_payment_recurring_price_id'] ) ? sanitize_text_field( $_POST['fields']['better_payment_recurring_price_id'] ) : '';
         
         //Form fields data to send via email
         $better_form_fields = [
@@ -271,6 +274,17 @@ class Actions {
 
         }
 
+        if ( $is_payment_recurring ) {
+            $request['mode'] = 'subscription';
+            unset($request['line_items'][0]);
+            unset($request['payment_intent_data']);
+            $request['line_items'][0]['price'] = $recurring_price_id;
+            $request['line_items'][0]['quantity'] = 1;
+
+            $better_form_fields['mode'] = $request['mode'];
+            $better_form_fields['recurring_price_id'] = $request['line_items'][0]['price'];
+        }
+        
         #ToDo: Need to prefill name field on stripe checkout
         $response = wp_safe_remote_post(
             'https://api.stripe.com/v1/checkout/sessions',
@@ -284,7 +298,7 @@ class Actions {
 
         $response_ar = json_decode( $response[ 'body' ] );
         
-        if ( !empty( $response_ar->payment_intent ) ) {
+        if ( ! empty( $response_ar->payment_intent ) || ( ! empty( $response_ar->mode ) && 'subscription' === $response_ar->mode ) ) {
             Handler::payment_create(
                 [
                     'amount'         => $amount,

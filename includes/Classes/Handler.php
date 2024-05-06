@@ -287,7 +287,9 @@ class Handler extends Controller{
                         'payment_intent'
                     ]
                 ];
-
+                $form_fields_info = maybe_unserialize($results->form_fields_info);
+                $is_payment_recurring = ! empty( $form_fields_info['mode'] ) && 'subscription' === $form_fields_info['mode'];
+                
                 $response = wp_safe_remote_post(
                     'https://api.stripe.com/v1/checkout/sessions/' . $results->obj_id,
                     array(
@@ -303,32 +305,52 @@ class Handler extends Controller{
                 }
 
                 $response = json_decode( $response[ 'body' ] );
+                $transaction_id = ! empty( $results->transaction_id ) ? sanitize_text_field( $results->transaction_id ) : '';
+                
+                if ( $is_payment_recurring && ! empty( $response->subscription->id ) ) {
+                    $transaction_id = sanitize_text_field( $response->subscription->id );
+                    $subscription_obj = $response->subscription;
+                    $form_fields_info['subscription_id'] = sanitize_text_field( $transaction_id );
+                    $form_fields_info['subscription_customer_id'] = ! empty( $response->customer ) ? sanitize_text_field( $response->customer ) : '';
+                    $form_fields_info['subscription_plan_id'] = ! empty( $subscription_obj->items->data[0]->plan->id ) ? sanitize_text_field( $subscription_obj->items->data[0]->plan->id ) : '';
+                    $form_fields_info['subscription_interval'] = ! empty( $subscription_obj->items->data[0]->plan->interval_count ) ? intval( $subscription_obj->items->data[0]->plan->interval_count ) : '';
+                    $form_fields_info['subscription_interval'] .= ! empty( $subscription_obj->items->data[0]->plan->interval ) ? ' ' . sanitize_text_field( $subscription_obj->items->data[0]->plan->interval ) : $form_fields_info['subscription_interval'];
+                    $form_fields_info['subscription_current_period_start'] = ! empty( $subscription_obj->current_period_start ) ? intval( $subscription_obj->current_period_start ) : 0;
+                    $form_fields_info['subscription_current_period_end'] = ! empty( $subscription_obj->current_period_end ) ? intval( $subscription_obj->current_period_end ) : 0;
+                    $form_fields_info['subscription_status'] = sanitize_text_field( $response->status );
+                    $form_fields_info['subscription_created_date'] = sanitize_text_field( $subscription_obj->created );
+                }
 
                 if ( isset( $response->error->message ) ) {
                     return new \WP_Error( 'stripe_error', __( 'There was a problem connecting to the Stripe API endpoint.', 'better-payment' ) );
                 }
 
+                $customer_email = $is_payment_recurring && ( ! empty( $response->customer_email ) ) ? sanitize_email( $response->customer_email ) : '';
+                
                 $updated = $wpdb->update(
                     $table,
                     array(
                         'status'        => sanitize_text_field( $response->payment_status ),
-                        'email'         => sanitize_email( current( $response->payment_intent->charges->data )->billing_details->email ),
+                        'email'         => $is_payment_recurring ? $customer_email : sanitize_email( current( $response->payment_intent->charges->data )->billing_details->email ),
                         'customer_info' => maybe_serialize( $response ),
+                        'form_fields_info' => maybe_serialize( $form_fields_info ),
+                        'transaction_id' => $transaction_id,
                     ),
                     array( 'ID' => $results->id )
                 );
 
                 if ( false !== $updated ) {
                     //Send email notification
-                    $better_customer_email = sanitize_email( current( $response->payment_intent->charges->data )->billing_details->email );
+                    $better_customer_email = $is_payment_recurring ? $customer_email : sanitize_email( current( $response->payment_intent->charges->data )->billing_details->email );
+                    
                     if ( 
                         (isset($settings[ 'better_payment_form_email_enable' ]) && $settings[ 'better_payment_form_email_enable' ] == 'yes' ) 
                         || ( $results->referer === 'elementor-form' )
                         ) {
-                        self::better_email_notification($results->transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info);                    
+                        self::better_email_notification($transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info);                    
                     }
 
-                    return $results->transaction_id;
+                    return $transaction_id;
                 }
             }
         }
@@ -886,5 +908,4 @@ class Handler extends Controller{
         $string = ucwords($string);
         return $string;
     }
-
 }

@@ -104,6 +104,85 @@ class Better_Payment_Widget extends Widget_Base {
         );
 
         $this->add_control(
+            'better_payment_form_payment_type',
+            [
+                'label'      => esc_html__( 'Payment Type', 'better-payment' ),
+                'description' => esc_html__( 'Recurring payment is available for Stripe only at the moment!', 'better-payment' ),
+                'type'       => Controls_Manager::SELECT,
+                'default'    => 'one-time',
+                'options'    => [
+                    'one-time' => 'One Time',
+                    'recurring' => 'Recurring',
+                ],
+                'condition'   => [
+                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_recurring_price_id',
+            [
+                'label'       => esc_html__( 'Price ID', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'description' => sprintf( 
+                    __( '<p>Create a product from Stripe dashboard and <a href="%1$s" target="_blank">get the price id.</a></p>', 'better-payment' ), 
+                    esc_url('//wpdeveloper.com/docs-category/better-payment/'), 
+                ),
+                'placeholder' => 'price_G0FvDp6vZvdwRZ',
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition'   => [
+                    'better_payment_form_payment_type' => 'recurring',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_recurring_webhook_stripe_secret',
+            [
+                'label'       => esc_html__( 'Webhook Secret', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'description' => sprintf( 
+                    __( '<p>Create a webhook endpoint from Stripe dashboard and <a href="%1$s" target="_blank">get the webhook secret.</a></p>', 'better-payment' ), 
+                    esc_url('//wpdeveloper.com/docs-category/better-payment/'), 
+                ),
+                'placeholder' => 'whsec_...',
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition'   => [
+                    'better_payment_form_payment_type' => 'recurring',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_recurring_webhook_stripe',
+            [
+                'type'        => Controls_Manager::RAW_HTML,
+                'raw' => sprintf( 
+                    __( '<p><a href="%1$s" target="_blank">Your webhook endpoint url »</a><br>%2$s</p>', 'better-payment' ), 
+                    esc_url('//wpdeveloper.com/docs-category/better-payment/'), 
+                    esc_url_raw( get_permalink( get_the_ID() ) . '?webhook-stripe=1' ) 
+                ),
+                'content_classes' => 'elementor-control-alert elementor-panel-alert elementor-panel-alert-info',
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition'   => [
+                    'better_payment_form_payment_type' => 'recurring',
+                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
+                ],
+            ]
+        );
+
+        $this->add_control(
             'better_payment_form_payment_source',
             [
                 'label'      => esc_html__( 'Payment Source', 'better-payment' ),
@@ -686,7 +765,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
 				'type' => Controls_Manager::RAW_HTML,
 				'raw' => sprintf(
-					esc_html__( 'Field is hidden if payment source is WooCommerce.', 'better-payment' ),
+					esc_html__( 'Field is hidden if payment source is WooCommerce or payment type is recurring.', 'better-payment' ),
 				),
 				'content_classes' => 'elementor-descriptor',
                 'condition'    => [
@@ -1007,6 +1086,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'condition' => [
                     'better_payment_form_payment_source!' => 'woocommerce',
                     'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                    'better_payment_form_payment_type!' => 'recurring',
                 ],
             ]
         );
@@ -1022,6 +1102,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'      => 'yes',
                 'condition' => [
                     'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                    'better_payment_form_payment_type!' => 'recurring',
                 ],
             ]
         );
@@ -1050,6 +1131,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'condition'   => [
                     'better_payment_show_amount_list' => 'yes',
                     'better_payment_form_payment_source!' => 'woocommerce',
+                    'better_payment_form_payment_type!' => 'recurring',
                     'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
@@ -1081,6 +1163,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
                 'condition'   => [
                     'better_payment_show_amount_list_layout_4_5_6' => 'yes',
+                    'better_payment_form_payment_type!' => 'recurring',
                     'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ]
@@ -3277,6 +3360,8 @@ class Better_Payment_Widget extends Widget_Base {
         if ( $response ) {
             return false;
         }
+
+        do_action('better_payment/elementor/editor/manage_response_webhook', $this, $settings );
 
         wp_enqueue_script( 'better-payment' );
 
