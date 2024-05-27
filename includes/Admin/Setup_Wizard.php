@@ -478,10 +478,8 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
      */
     public static function wpins_process(){
         $plugin_name = basename( BETTER_PAYMENT_FILE, '.php' );
-        
-        require_once BETTER_PAYMENT_PATH . 'includes/class-better-payment-plugin-usage-tracker.php';
 
-        if ( class_exists( 'Plugin_Usage_Tracker' ) ){
+        if ( class_exists( '\Better_Payment\Lite\Classes\Plugin_Usage_Tracker' ) ){
             $tracker = Plugin_Usage_Tracker::get_instance( BETTER_PAYMENT_FILE, [
                 'opt_in'       => true,
                 'goodbye_form' => true,

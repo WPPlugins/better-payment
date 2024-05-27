@@ -58,6 +58,7 @@ class Admin extends Controller{
 
         if ( ! $this->pro_enabled ) {
             $this->admin_notice();
+		    $this->start_plugin_tracking();
         }
 
         add_action('in_admin_header', array( $this, 'hide_admin_notices' ));

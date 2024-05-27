@@ -5,7 +5,7 @@
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => 'e91f07b1e4cea82b317469da6569b6d5dd08a28e',
+        'reference' => '4ea782b7c5233d57851249b997f5830c15da9296',
         'name' => 'better-payment/better-payment',
         'dev' => true,
     ),
@@ -16,7 +16,7 @@
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => 'e91f07b1e4cea82b317469da6569b6d5dd08a28e',
+            'reference' => '4ea782b7c5233d57851249b997f5830c15da9296',
             'dev_requirement' => false,
         ),
         'league/csv' => array(

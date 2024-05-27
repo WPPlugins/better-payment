@@ -55,6 +55,16 @@ class Plugin_Usage_Tracker
      * @var Plugin_Usage_Tracker
      */
     private static $_instance = null;
+
+    private $disabled_wp_cron;
+    private $enable_self_cron;
+    private $require_optin;
+    private $include_goodbye_form;
+    private $marketing;
+    private $options;
+    private $item_id;
+    private $notice_options;
+    
     /**
      * Get Instance of Plugin_Usage_Tracker
      * @return Plugin_Usage_Tracker
@@ -416,26 +426,6 @@ class Plugin_Usage_Tracker
         }
 
         /**
-         * Get our plugin options
-         * @since 1.0.0
-         */
-        // $options = $this->options;
-        // $plugin_options = array();
-        // if( ! empty( $options ) && is_array( $options ) ) {
-        // 	foreach( $options as $option ) {
-        // 		$fields = get_option( $option );
-        // 		// Check for permission to send this option
-        // 		if( isset( $fields['wpins_registered_setting'] ) ) {
-        // 			foreach( $fields as $key=>$value ) {
-        // 				$plugin_options[$key] = $value;
-        // 			}
-        // 		}
-        // 	}
-        // }
-        // $body['plugin_options'] = $this->options; // Returns array
-        // $body['plugin_options_fields'] = $plugin_options; // Returns object
-
-        /**
          * Get active theme name and version
          * @since 3.0.0
          */
@@ -649,6 +639,9 @@ class Plugin_Usage_Tracker
             'plugin_action'    => 'no'
         ));
 
+        $url_yes = wp_nonce_url( $url_yes, '_wpnonce_optin_' . $this->plugin_name );
+		$url_no  = wp_nonce_url( $url_no, '_wpnonce_optin_' . $this->plugin_name );
+
         // Decide on notice text
         $notice_text = $this->notice_options['notice'] . ' <a href="#" class="wpinsights-' . $this->plugin_name . '-collect">' . $this->notice_options['consent_button_text'] . '</a>';
         $extra_notice_text = $this->notice_options['extra_notice'];
@@ -666,7 +659,7 @@ class Plugin_Usage_Tracker
         $output .= "<script type='text/javascript'>jQuery('.wpinsights-" . $this->plugin_name . "-collect').on('click', function(e) {e.preventDefault();jQuery('.wpinsights-data').slideToggle('fast');});</script>";
         $output .= '</div>';
 
-        echo $output;
+        printf( '%1$s', $output );
     }
     /**
      * Set all notice options to customized notice.
@@ -691,25 +684,29 @@ class Plugin_Usage_Tracker
      */
     public function clicked()
     {
-        if (isset($_GET['plugin']) && trim($_GET['plugin']) === $this->plugin_name && isset($_GET['plugin_action'])) {
-            if (isset($_GET['tab']) && $_GET['tab'] === 'plugin-information') {
+        if ( isset( $_GET['_wpnonce'] ) && isset( $_GET['plugin'] ) && trim( $_GET['plugin'] ) === $this->plugin_name && isset( $_GET['plugin_action'] ) ) {
+            if ( ! wp_verify_nonce( $_GET['_wpnonce'], '_wpnonce_optin_' . $this->plugin_name ) ) {
                 return;
             }
-            $plugin = sanitize_text_field($_GET['plugin']);
-            $action = sanitize_text_field($_GET['plugin_action']);
-            if ($action == 'yes') {
+
+            if( isset( $_GET['tab'] ) && $_GET['tab'] === 'plugin-information' ) {
+                return;
+            }
+            $plugin = sanitize_text_field( $_GET['plugin'] );
+            $action = sanitize_text_field( $_GET['plugin_action'] );
+            if( $action == 'yes' ) {
                 $this->schedule_tracking();
-                $this->set_is_tracking_allowed(true, $plugin);
-                if ($this->do_tracking(true)) {
-                    $this->update_block_notice($plugin);
+                $this->set_is_tracking_allowed( true, $plugin );
+                if( $this->do_tracking( true ) ) {
+                    $this->update_block_notice( $plugin );
                 }
                 /**
                  * Redirect User To the Current URL, but without set query arguments.
                  */
-                wp_safe_redirect($this->redirect_to());
+                wp_safe_redirect( $this->redirect_to() );
             } else {
-                $this->set_is_tracking_allowed(false, $plugin);
-                $this->update_block_notice($plugin);
+                $this->set_is_tracking_allowed( false, $plugin );
+                $this->update_block_notice( $plugin );
             }
         }
     }
