@@ -5,11 +5,11 @@ Tags: payment form, donation, PayPal, Custom Forms, WooCommerce Payments, Custom
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Better Payment allows you to automate payment transactions to manage donations, make payments, sell products, and more on your Elementor website.
+Better Payment allows you to automate payment transactions to manage donations, subscriptions, make payments, sell products, and more on your Elementor website.
 
 == Description ==
 
@@ -17,7 +17,7 @@ Transform your WordPress payment process with the leading plugin, [Better Paymen
 
 Better Payment allows you to manage your own website payments with one click, without any hassle. With seamless integration with Elementor, Better Payment allows your customers to pay through PayPal, Stripe, or others. 💳
 
-With Better Payment, your customers can pay instantly using accepted credit cards, PayPal, Stripe accounts, or other popular choices. Simply by clicking a button, your customers can complete their payment for donations, fundraising, membership, eCommerce products, and the list goes on. You can easily send personalized success messages to customers without any coding. Also, retrieve all the payment history instantly at any time you want. 💰
+With Better Payment, your customers can pay instantly using accepted credit cards, PayPal, Stripe accounts, or other popular choices. Simply by clicking a button, your customers can complete their payment for donations, subscriptions, fundraising, membership, eCommerce products, and the list goes on. You can easily send personalized success messages to customers without any coding. Also, retrieve all the payment history instantly at any time you want. 💰
 
 ## ⚙️ POPULAR WEBSITE BUILDER, ELEMENTOR COMPATIBILITY
 Better Payment is fully compatible with Elementor. You can make tweaks using Elementor to your Better Payment form. Also, you can integrate with Elementor Form and make the appearance of the payment form more stunning.
@@ -48,7 +48,10 @@ For general purposes, you can design custom payment forms with these beautiful g
 Specially designed for collecting donations in one click from your website. You can add multiple payment amount buttons, custom payment amount buttons, and other additional donation, fundraising, and collecting input fields. 
 
 ### 🖌️ WOO PAYMENT FORM STYLES [PRO]
-Better payment can be integrated with Woo and collect product payments for available ones. You can pick the product for which you want to make a one-click payment by selecting Woo as the source. You can design and customize the payment forms' appearance easily.
+Better Payment can be integrated with Woo and collect product payments for available ones. You can pick the product for which you want to make a one-click payment by selecting Woo as the source. You can design and customize the payment forms' appearance easily.
+
+### 🖌️ SUBSCRIPTION FORM STYLES [PRO]
+Enable recurring payments in your payment form and manage subscriptions seamlessly for your product, service or anything. With Better Payment, you can create subscription payment forms with stunning designs and start collecting payments.
 
 ## 🌟 POWERFUL DONATION FORMS AT YOUR FINGERTIP 🌟
 Interactive design layouts and multiple donation fundraising options come with Better Payment plugin. It is very easy to set up your website checkout with the utmost flexibility at the touch of a finger.
@@ -68,10 +71,15 @@ https://youtu.be/tbK8G03QdxE?si=R9MPjU5xQBSBZpHy
 Better Payment comes with a list of transaction pages for all transactions. This payment plugin has an advanced filter to search transactions based on transaction ID, email, amount, source, and payment dates.
 
 ## ⏬ EXPORT & IMPORT PAYMENT TRANSACTIONS
-Better Payment provides you with a one-stop solution for storing all payment transactions. You can import transactions from other places and export files as well in CVS format.
+Better Payment provides you with a one-stop solution for storing all payment transactions. You can import transactions from other places and export files as well in CSV format.
 
 ## 🥳 DESIGN ERROR & SUCCESS MESSAGE
 After every transaction, whether it is a success or something wrong happened - you can notify your customer directly from your website by designing a custom ‘Thank You’ message, success message with logo, error message, etc. 
+
+## 🔁 MANAGE SUBSCRIPTIONS [PRO]
+Build a unique type of membership site, subscriber site with Better Payment Subscription feature. Better Payment offers direct Stripe integration with its payment forms. So, you can easily create a subscription form, collect subscriptions, check the status and many more.
+
+https://youtu.be/gIRfxc9CQu0
 
 ## 💹 BUILT-IN PAYMENT ANALYTICS [PRO] 
 Clear and short report or analytics on any type of Better Payment transaction that shows total, completed, and in-progress transactions. Also, you can keep track of refunded ones from here as well.
@@ -156,6 +164,11 @@ Yes, you can build regular forms like contact forms without adding payment metho
 
 
 == Changelog ==
+
+= 1.1.4 - 30/06/2024 =
+- Added: Payment gateways documentation link on the dashboard settings page
+- Fixed: Minimum PHP and WordPress versions not showing during plugin zip file installation
+- Few minor bug fixes & improvements
 
 = 1.1.3 - 27/05/2024 =
 - Fixed: Fatal error on Quick Setup Wizard
