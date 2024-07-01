@@ -5,7 +5,7 @@ Tags: payment form, donation, PayPal, Custom Forms, WooCommerce Payments, Custom
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -87,7 +87,6 @@ Clear and short report or analytics on any type of Better Payment transaction th
 ## ⚡ COMING SOON
 Better Payment reign doesn’t stop here; more advanced and exclusive features are coming soon. Have a glimpse of the Better Payment roadmap here.
 
-- Recurring payments/subscriptions
 - Pay later facility
 - Advanced email templates
 - Coupon management
@@ -164,6 +163,10 @@ Yes, you can build regular forms like contact forms without adding payment metho
 
 
 == Changelog ==
+
+= 1.1.5 - 01/07/2024 =
+- Fixed: Minimum WordPress versions number updated
+- Few minor bug fixes & improvements
 
 = 1.1.4 - 30/06/2024 =
 - Added: Payment gateways documentation link on the dashboard settings page
