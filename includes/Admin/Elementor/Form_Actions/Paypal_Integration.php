@@ -201,10 +201,13 @@ class Paypal_Integration extends Action_Base {
         $customer_name = ! empty( $sent_data['name'] ) ? $sent_data['name'] : '';
         $customer_name = ! empty( $sent_data['first_name'] ) ? $customer_name . ' ' .$sent_data['first_name'] : $customer_name;
         $customer_name = ! empty( $sent_data['last_name'] ) ? $customer_name . ' ' .$sent_data['last_name'] : $customer_name;
+        
+        $customer_email = ! empty( $sent_data['email'] ) ? sanitize_text_field( $sent_data['email'] ) : '';
+        $customer_email = ! empty( $sent_data['email_address'] ) ? sanitize_text_field( $sent_data['email_address'] ) : $customer_email;
 
         $better_form_fields = [
             'primary_first_name'    => $customer_name,
-            'email'                 => $email,
+            'email'                 => $customer_email,
             'el_form_fields'        => maybe_serialize( $sent_data ),
             'amount'                => $record->get_form_settings('better_payment_form_paypal_currency') . $amount,
             'referer_page_id'       => $page_id,

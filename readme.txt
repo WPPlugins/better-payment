@@ -3,9 +3,9 @@ Contributors: wpdevteam, re_enter_rupok, asif2bd, robinwpdeveloper
 Donate link: https://wpdeveloper.com
 Tags: payment form, donation, PayPal, Custom Forms, WooCommerce Payments, Custom form Builder, recurring payment, Elementor, Payments, donate, credit card, fundraising, payment gateway
 Requires at least: 6.0
-Tested up to: 6.5
+Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -163,6 +163,10 @@ Yes, you can build regular forms like contact forms without adding payment metho
 
 
 == Changelog ==
+
+= 1.1.6 - 28/07/2024 =
+- Fixed: Forms Integration | Customer email is not fetched from form fields
+- Few minor bug fixes & improvements
 
 = 1.1.5 - 01/07/2024 =
 - Fixed: Minimum WordPress versions number updated
