@@ -97,6 +97,21 @@ class Payment_Amount_Integration extends Action_Base {
         );
 
         $widget->add_control(
+            'better_payment_form_title',
+            [
+                'label'       => __( 'Form Name', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'default'     => __( 'Better Payment', 'better-payment' ),
+                'ai'     => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $widget->add_control(
             'better_payment_show_amount_list_enable',
             [
                 'label'        => __( 'Show Amount List', 'better-payment' ),

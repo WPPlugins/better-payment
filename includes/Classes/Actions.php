@@ -70,7 +70,8 @@ class Actions {
         }
 
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
-        
+        $woo_product_id = !empty($el_settings["better_payment_form_woocommerce_product_id"]) ? intval($el_settings["better_payment_form_woocommerce_product_id"]) : 0;
+
         if(!empty($el_settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($el_settings['better_payment_form_currency_woocommerce'])){
             $el_settings_currency = $el_settings['better_payment_form_currency_woocommerce'];
@@ -105,6 +106,7 @@ class Actions {
             'amount' => sanitize_text_field($el_settings_currency_symbol) . $primary_payment_amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
+            'woo_product_id' => $woo_product_id,
             'source' => 'paypal',
             'amount_quantity' => ! empty( $primary_payment_amount_quantity ) ? intval( $primary_payment_amount_quantity ) : '',
         ];
@@ -196,6 +198,7 @@ class Actions {
         $order_id = 'stripe_' . uniqid();
 
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
+        $woo_product_id = !empty($el_settings["better_payment_form_woocommerce_product_id"]) ? intval($el_settings["better_payment_form_woocommerce_product_id"]) : 0;
         
         if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($settings['better_payment_form_currency_woocommerce'])){
@@ -247,6 +250,7 @@ class Actions {
             'amount' => $el_settings_currency_symbol . $amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
+            'woo_product_id' => $woo_product_id,
             'source' => 'stripe',
             'amount_quantity' => ! empty( $amount_quantity ) ? $amount_quantity : '',
         ];
@@ -384,6 +388,7 @@ class Actions {
         $order_id = 'paystack_' . uniqid();
 
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
+        $woo_product_id = !empty($el_settings["better_payment_form_woocommerce_product_id"]) ? intval($el_settings["better_payment_form_woocommerce_product_id"]) : 0;
         
         if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($settings['better_payment_form_currency_woocommerce'])){
@@ -410,6 +415,7 @@ class Actions {
             'amount' => $el_settings_currency_symbol . $amount,
             'referer_page_id' => $page_id,
             'referer_widget_id' => $widget_id,
+            'woo_product_id' => $woo_product_id,
             'source' => 'paystack',
             'amount_quantity' => ! empty( $amount_quantity ) ? $amount_quantity : '',
         ];

@@ -238,6 +238,10 @@ class Settings extends Controller
 			return;
 		}
 
+		if (!current_user_can('manage_options')) {
+            return;
+		}
+
 		if (isset($_POST['form_data']) && $_POST['reset_button'] == 'true') {
 			self::save_default_settings(1);
 			wp_send_json_success("success");

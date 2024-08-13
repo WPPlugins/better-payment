@@ -204,7 +204,7 @@ $currency_list = [
                                                         <p class="title"><?php esc_html_e('Message', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <textarea class="form__control" name="better_payment_settings_general_email_message_admin"><?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_message_admin']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_message_admin'] ) : '' ?> </textarea>
-                                                            <p><?php esc_html_e('Email body for the admin email notification. ', 'better-payment'); ?> <code>[bp-all-fields]</code> <?php esc_html_e(' shortcode can be used to display all the form fields (which was used to make payments).', 'better-payment') ?></p>
+                                                            <p><?php esc_html_e('Email body for the admin email notification.', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -280,7 +280,7 @@ $currency_list = [
                                                         <p class="title"><?php esc_html_e('Message', 'better-payment'); ?></p>
                                                         <div class="input__area">
                                                             <textarea class="form__control" name="better_payment_settings_general_email_message_customer"><?php echo isset($bp_admin_saved_settings['better_payment_settings_general_email_message_customer']) ? esc_attr( $bp_admin_saved_settings['better_payment_settings_general_email_message_customer'] ) : '' ?> </textarea>
-                                                            <p><?php esc_html_e('Email body for the customer email notification. ', 'better-payment'); ?> <code>[bp-all-fields]</code> <?php esc_html_e(' shortcode can be used to display all the form fields (which was used to make payments).', 'better-payment') ?></p>
+                                                            <p><?php esc_html_e('Email body for the customer email notification. ', 'better-payment'); ?></p>
                                                         </div>
                                                     </div>
                                                 </div>

@@ -438,6 +438,10 @@ c2.2,0,4.2-1.1,5.4-2.8L49.1,9.5C50.5,7.5,50.2,4.8,48.5,3.1z" />
 			return;
 		}
 
+        if (!current_user_can('manage_options')) {
+            return;
+		}
+		
         try{
             Settings::save_default_settings(1);
             Settings::save_settings($_POST['form_data']);

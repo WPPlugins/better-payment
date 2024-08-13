@@ -247,7 +247,8 @@ class Handler extends Controller{
                         ( isset($settings[ 'better_payment_form_email_enable' ]) && $settings[ 'better_payment_form_email_enable' ] == 'yes' ) 
                         || ( $results->referer === 'elementor-form' )
                         ) {
-                        self::better_email_notification(sanitize_text_field( $data[ 'txn_id' ] ), sanitize_email( $data[ 'payer_email' ] ), $settings, 'PayPal', $results->form_fields_info);
+                        $is_elementor_form = ! empty( $results->referer ) && $results->referer === 'elementor-form'  ? 1 : 0;
+                        self::better_email_notification(sanitize_text_field( $data[ 'txn_id' ] ), sanitize_email( $data[ 'payer_email' ] ), $settings, 'PayPal', $results->form_fields_info, $is_elementor_form);
                     }
 
                     return sanitize_text_field( $data[ 'txn_id' ] );
@@ -347,7 +348,8 @@ class Handler extends Controller{
                         (isset($settings[ 'better_payment_form_email_enable' ]) && $settings[ 'better_payment_form_email_enable' ] == 'yes' ) 
                         || ( $results->referer === 'elementor-form' )
                         ) {
-                        self::better_email_notification($transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info);                    
+                        $is_elementor_form = ! empty( $results->referer ) && $results->referer === 'elementor-form'  ? 1 : 0;
+                        self::better_email_notification($transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info, $is_elementor_form);                    
                     }
 
                     return $transaction_id;
@@ -411,7 +413,8 @@ class Handler extends Controller{
                     (isset($settings[ 'better_payment_form_email_enable' ]) && $settings[ 'better_payment_form_email_enable' ] == 'yes' ) 
                     || ( $results->referer === 'elementor-form' )
                     ) {
-                    self::better_email_notification($transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info);                    
+                    $is_elementor_form = ! empty( $results->referer ) && $results->referer === 'elementor-form'  ? 1 : 0;
+                    self::better_email_notification($transaction_id, $better_customer_email, $settings, 'Stripe', $results->form_fields_info, $is_elementor_form);                    
                 }
 
                 return $transaction_id;
@@ -571,15 +574,17 @@ class Handler extends Controller{
      * 
      * @since 0.0.1
      */
-    public static function better_email_notification($transaction_id, $customer_email, $settings, $referrer='Stripe', $form_fields_info=''){
+    public static function better_email_notification($transaction_id, $customer_email, $settings, $referrer='Stripe', $form_fields_info='', $is_elementor_form = 0){
         //Send Email: customer and admin
         $better_txn_id = sanitize_text_field( $transaction_id );
         $better_cus_email = sanitize_email( $customer_email );
+        $default_subject = sprintf(__('Better Payment transaction on %s', 'better-payment'), esc_html(get_option('blogname')));
         $better_payment_global_settings = DB::get_settings();
 
         $better_payment_email_to = !empty($better_payment_global_settings['better_payment_settings_general_email_to']) ? $better_payment_global_settings['better_payment_settings_general_email_to'] : get_option( 'admin_email' );
-        $better_payment_email_subject = !empty($better_payment_global_settings['better_payment_settings_general_email_subject']) ? $better_payment_global_settings['better_payment_settings_general_email_subject'] :  __('Better Payment Transaction', 'better-payment');
-        $better_payment_email_content = !empty($better_payment_global_settings['better_payment_settings_general_email_message_admin']) ? $better_payment_global_settings['better_payment_settings_general_email_message_admin'] : '';
+
+        $better_payment_email_subject = !empty($better_payment_global_settings['better_payment_settings_general_email_subject']) ? $better_payment_global_settings['better_payment_settings_general_email_subject'] :  $default_subject;
+        $better_payment_email_content = !empty($better_payment_global_settings['better_payment_settings_general_email_message_admin']) ? $better_payment_global_settings['better_payment_settings_general_email_message_admin'] : 'Email Content';
         $better_payment_email_from = !empty($better_payment_global_settings['better_payment_settings_general_email_from_email']) ? $better_payment_global_settings['better_payment_settings_general_email_from_email'] : '';
         $better_payment_email_from_name = !empty($better_payment_global_settings['better_payment_settings_general_email_from_name']) ? $better_payment_global_settings['better_payment_settings_general_email_from_name'] : '';
         $better_payment_email_reply_to = !empty($better_payment_global_settings['better_payment_settings_general_email_reply_to']) ? $better_payment_global_settings['better_payment_settings_general_email_reply_to'] : '';
@@ -587,8 +592,8 @@ class Handler extends Controller{
         $better_payment_email_bcc = !empty($better_payment_global_settings['better_payment_settings_general_email_bcc']) ? $better_payment_global_settings['better_payment_settings_general_email_bcc'] : '';
         $better_payment_email_content_type = !empty($better_payment_global_settings['better_payment_settings_general_email_send_as']) ? $better_payment_global_settings['better_payment_settings_general_email_send_as'] : 'html';
         
-        $better_payment_email_subject_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_subject_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_subject_customer'] : __('Better Payment Transaction', 'better-payment');
-        $better_payment_email_content_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_message_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_message_customer'] : '';
+        $better_payment_email_subject_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_subject_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_subject_customer'] : $default_subject;
+        $better_payment_email_content_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_message_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_message_customer'] : 'Email Content';
         $better_payment_email_from_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_from_email_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_from_email_customer'] : '';
         $better_payment_email_from_name_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_from_name_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_from_name_customer'] : '';
         $better_payment_email_reply_to_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_reply_to_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_reply_to_customer'] : '';
@@ -596,6 +601,16 @@ class Handler extends Controller{
         $better_payment_email_bcc_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_bcc_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_bcc_customer'] : '';
         $better_payment_email_content_type_customer = !empty($better_payment_global_settings['better_payment_settings_general_email_send_as_customer']) ? $better_payment_global_settings['better_payment_settings_general_email_send_as_customer'] : 'html';
         $args = [];
+
+        $args['email_form_name'] = ! empty( $settings['better_payment_form_title'] ) ? sanitize_text_field( $settings['better_payment_form_title'] ) : 'N/A';
+        $args['email_content_heading_show'] = ! empty( $settings['better_payment_email_content_heading'] ) && 'yes' === $settings['better_payment_email_content_heading'] ? 1 : 0;
+        $args['email_content_from_section_show'] = ! empty( $settings['better_payment_email_content_from_section'] ) && 'yes' === $settings['better_payment_email_content_from_section'] ? 1 : 0;
+        $args['email_content_to_section_show'] = ! empty( $settings['better_payment_email_content_to_section'] ) && 'yes' === $settings['better_payment_email_content_to_section'] ? 1 : 0;
+        $args['email_content_transaction_summary_show'] = ! empty( $settings['better_payment_email_content_transaction_summary'] ) && 'yes' === $settings['better_payment_email_content_transaction_summary'] ? 1 : 0;
+        $args['email_content_footer_text_show'] = ! empty( $settings['better_payment_email_content_footer_text'] ) && 'yes' === $settings['better_payment_email_content_footer_text'] ? 1 : 0;
+        $args['email_content_customer'] = ! empty( $settings['better_payment_email_content_customer'] ) ? sanitize_textarea_field( $settings['better_payment_email_content_customer'] ) : '';
+        $args['email_content_admin'] = ! empty( $settings['better_payment_email_content'] ) ? sanitize_textarea_field( $settings['better_payment_email_content'] ) : '';
+        $args['is_elementor_form'] = $is_elementor_form;
 
         if ( ! empty( $settings['better_payment_email_content_greeting'] ) ) {
             $args['email_content_greeting'] = $settings['better_payment_email_content_greeting'];
@@ -799,7 +814,7 @@ class Handler extends Controller{
      * @since  0.0.1
      */
     public static function better_render_email_body( $email_body, $form_fields_info, $line_break, $type = 'admin', $transaction_obj = null, $args = [] ) {
-		$transaction_id = 
+        $transaction_id = 
         $currency =
         $payment_date =
         $customer_name =
@@ -810,7 +825,10 @@ class Handler extends Controller{
         if(null !== $transaction_obj && is_object($transaction_obj)){
            $transaction_id = $transaction_obj->transaction_id;
            $amount = $transaction_obj->amount;
+           $status = $transaction_obj->status;
+           $source = $transaction_obj->source;
            $currency = $transaction_obj->currency;
+           $currency_symbol    = Handler::get_currency_symbols( esc_html($currency) );
            $payment_date = wp_date(get_option('date_format').' '.get_option('time_format'), strtotime($transaction_obj->payment_date));
         }
 
@@ -825,71 +843,139 @@ class Handler extends Controller{
         $field_text = __('Field', 'better-payment');
         $value_text = __('Entry', 'better-payment');
 
+        $form_fields_info_arr = maybe_unserialize($form_fields_info);
+
         $email_logo_url = ! empty( $args['email_logo_url'] ) ? $args['email_logo_url'] : '';
         $email_content_greeting = ! empty( $args['email_content_greeting'] ) ? 1 : 0;
+        $email_form_name = ! empty( $args['email_form_name'] ) ? $args['email_form_name'] : 'N/A';
 
         $bp_form_fields_html_header = '<table style="margin-bottom: 20px; font-size: 14px; border-collapse: collapse; width: 100%;">';
 
         $bp_form_fields_html_footer = "</table>";
 
-        if ( false !== strpos( $email_body, $bp_all_fields_shortcode ) ) {
-			$content = ''. $line_break;
-            $form_fields_info_arr = maybe_unserialize($form_fields_info);
-			
-            foreach ( $form_fields_info_arr as $key => $field ) {
-                //Hide few fields
-                if($key === 'referer_page_id' || $key === 'referer_widget_id' || $key === 'source' || $key === 'el_form_fields') {
-                    if($key === 'referer_page_id'){
-                        $referer_content_page_link = !empty($field) ? get_permalink( $field ) : $referer_content_page_link;
-                    }
-
-                    continue;
+        $content = ''. $line_break;
+        
+        foreach ( $form_fields_info_arr as $key => $field ) {
+            //Hide few fields
+            if($key === 'referer_page_id' || $key === 'referer_widget_id' || $key === 'source' || $key === 'el_form_fields') {
+                if($key === 'referer_page_id'){
+                    $referer_content_page_link = !empty($field) ? get_permalink( $field ) : $referer_content_page_link;
                 }
 
-                if($key === 'primary_first_name'){
-                    $key = 'first_name';
-                    $customer_first_name = $field;
-                }
-                if($key === 'primary_last_name'){
-                    $key = 'last_name';
-                    $customer_last_name = $field;
-                }
-
-                if($key === 'primary_email'){
-                    $key = 'email';
-                }
-
-                if($key === 'primary_payment_amount'){
-                    $key = 'payment_amount';
-                }
-                
-                $key_formatted = self::better_title_case($key);
-                if($key_formatted === 'Amount'){
-                    $key_formatted = __('Paid', 'better-payment');
-                }
-
-                $content .= "<tr>
-                                <td style='padding: 7px; border: 1px solid #666;'> <strong>$key_formatted</strong> </td>
-                                <td style='padding: 7px; border: 1px solid #666;'> $field </td>
-                            </tr>";
-			}
-
-            if($customer_first_name) {
-                $customer_name = $customer_first_name . ' ';
-            }
-            if($customer_last_name) {
-                $customer_name .= $customer_last_name . ' ';
+                continue;
             }
 
-            $bp_form_fields_html_body = $content;
-            $bp_form_fields_html_content = $bp_form_fields_html_header . $bp_form_fields_html_body . $bp_form_fields_html_footer ;
+            if($key === 'primary_first_name'){
+                $key = 'first_name';
+                $customer_first_name = $field;
+            }
+            if($key === 'primary_last_name'){
+                $key = 'last_name';
+                $customer_last_name = $field;
+            }
 
-            //Replace shortcode with form fields info
-			$email_body = str_replace( "[$bp_all_fields_shortcode]", $bp_form_fields_html_content, $email_body );
-		}
+            if($key === 'primary_email'){
+                $key = 'email';
+            }
+
+            if($key === 'primary_payment_amount'){
+                $key = 'payment_amount';
+            }
+            
+            $key_formatted = self::better_title_case($key);
+            if($key_formatted === 'Amount'){
+                $key_formatted = __('Paid', 'better-payment');
+            }
+
+            $content .= "<tr>
+                            <td style='padding: 7px; border: 1px solid #666;'> <strong>$key_formatted</strong> </td>
+                            <td style='padding: 7px; border: 1px solid #666;'> $field </td>
+                        </tr>";
+        }
+
+        if($customer_first_name) {
+            $customer_name = $customer_first_name . ' ';
+        }
+        if($customer_last_name) {
+            $customer_name .= $customer_last_name . ' ';
+        }
+
+        $allowed_sources = ['paypal', 'stripe', 'paystack'];
+        $source_image_url = BETTER_PAYMENT_ASSETS . '/img/stripe.png';
+        $source_image_alt = 'Stripe';
+        
+        if( in_array( strtolower( $transaction_obj->source ), $allowed_sources ) ){
+            $source_image_url = strtolower( $transaction_obj->source ) == 'paypal' ? BETTER_PAYMENT_ASSETS . '/img/paypal.png' : BETTER_PAYMENT_ASSETS . "/img/{$transaction_obj->source}.png";
+            $source_image_alt = strtolower( $transaction_obj->source ) == 'paypal' ? 'PayPal' : ucfirst( strtolower( $transaction_obj->source ) );
+        }
+        
+        $amount_quantity = ! empty( $form_fields_info_arr['amount_quantity'] ) ? intval( $form_fields_info_arr['amount_quantity'] ) : 1;
+        // #ToDo Product id or ids with comma
+        $woo_product_id = ! empty( $form_fields_info_arr['woo_product_id'] ) ? intval( $form_fields_info_arr['woo_product_id'] ) : 0;
+        $product_name = '';
+        $product_permalink = '';
+        $product_image_src = '';
+
+        if (function_exists('wc_get_product') && $woo_product_id ) {
+            $bp_woocommerce_product = wc_get_product($woo_product_id);
+            $product = $bp_woocommerce_product;
+    
+            if ($product) {
+                $product_name = $product->get_name();
+                $product_permalink = get_permalink($product->get_id());
+                $product_price = $product->get_price();
+                $product_image_src_array = wp_get_attachment_image_src( get_post_thumbnail_id( $product->get_id() ), 'single-post-thumbnail' );
+                $product_image_src = is_array( $product_image_src_array ) && count( $product_image_src_array ) ? $product_image_src_array[0] : '';
+            }
+        }
+        
+        $all_data = [
+            'amount' => $amount,
+            'amount_quantity' => $amount_quantity,
+            'woo_product_id' => $woo_product_id,
+            'product_name' => $product_name,
+            'product_permalink' => $product_permalink,
+            'product_image_src' => $product_image_src,
+            'amount_single' => $amount_quantity > 0 ? floatval( $amount / $amount_quantity ) : $amount,
+            'currency' => ! empty( $currency ) ? $currency : '',
+            'currency_symbol' => ! empty( $currency_symbol ) ? $currency_symbol : '',
+            'payment_date_time' => ! empty( $payment_date ) ? $payment_date : '',
+            'transaction_id' => ! empty( $transaction_id ) ? $transaction_id : '',
+            'payment_date_only' => wp_date(get_option('date_format'), strtotime($transaction_obj->payment_date)),
+            'status' => ucfirst( $status ),
+            'form_fields_info_arr' => $form_fields_info_arr,
+            // 'admin_name' => $admin_name,
+            'customer_name' => $customer_name,
+            'site_title' => get_bloginfo( 'name' ),
+            'site_admin_email' => get_bloginfo( 'admin_email' ),
+            'form_name' => $email_form_name,
+            'payment_method' => ucfirst( $source ),
+            'email_logo_url' => $email_logo_url,
+            'source_image_url' => $source_image_url,
+            'source_image_alt' => $source_image_alt,
+            'view_transaction_link' => admin_url("admin.php?page=better-payment-transactions&action=view&id={$transaction_obj->id}"),
+            'email_content_heading_show' => intval( $args['email_content_heading_show'] ),
+            'email_content_from_section_show' => intval( $args['email_content_from_section_show'] ),
+            'email_content_to_section_show' => intval( $args['email_content_to_section_show'] ),
+            'email_content_transaction_summary_show' => intval( $args['email_content_transaction_summary_show'] ),
+            'email_content_footer_text_show' => intval( $args['email_content_footer_text_show'] ),
+            'email_content_customer' => $args['email_content_customer'],
+            'email_content_admin' => $args['email_content_admin'],
+            'is_elementor_form' => intval( $args['is_elementor_form'] ),
+        ];
+
+        $bp_form_fields_html_body = $content;
+        $bp_form_fields_html_content = $bp_form_fields_html_header . $bp_form_fields_html_body . $bp_form_fields_html_footer ;
+
+        //Replace shortcode with form fields info
+        $email_body = str_replace( "[$bp_all_fields_shortcode]", $bp_form_fields_html_content, $email_body );
+
+        // Email V2
+        // General content
+        $form_name = 
 
         ob_start();
-		include BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/template-email-notification.php";
+    	include BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/template-email-notification.php";
         $email_body = ob_get_contents();
         ob_end_clean();
 

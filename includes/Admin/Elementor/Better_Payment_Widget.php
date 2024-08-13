@@ -1605,8 +1605,8 @@ class Better_Payment_Widget extends Widget_Base {
         $this->add_control('better_payment_email_content', [
             'label' => __('Message', 'better-payment'),
             'type' => Controls_Manager::TEXTAREA,
-            'default' => !empty($this->better_payment_global_settings['better_payment_settings_general_email_message_admin']) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_email_message_admin']) : '[bp-all-fields]',
-            'placeholder' => '[bp-all-fields]',
+            'default' => !empty($this->better_payment_global_settings['better_payment_settings_general_email_message_admin']) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_email_message_admin']) : '',
+            'placeholder' => '',
             'render_type' => 'none',
         ]);
 
@@ -1614,9 +1614,69 @@ class Better_Payment_Widget extends Widget_Base {
             'better_payment_email_content_greeting',
             [
                 'label'        => __( 'Show Greeting Text', 'better-payment' ),
+                'type'         => Controls_Manager::HIDDEN,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+        
+        $this->add_control(
+            'better_payment_email_content_heading',
+            [
+                'label'        => __( 'Show Header Text', 'better-payment' ),
                 'type'         => Controls_Manager::SWITCHER,
                 'label_on'     => __( 'Yes', 'better-payment' ),
-                'label_off'    => __( '', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_email_content_from_section',
+            [
+                'label'        => __( 'Show From Section', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_email_content_to_section',
+            [
+                'label'        => __( 'Show To Section', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_email_content_transaction_summary',
+            [
+                'label'        => __( 'Show Transaction Summary', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_email_content_footer_text',
+            [
+                'label'        => __( 'Show Footer Text', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
                 'default'      => 'yes',
             ]
@@ -1712,8 +1772,8 @@ class Better_Payment_Widget extends Widget_Base {
         $this->add_control('better_payment_email_content_customer', [
             'label' => __('Message', 'better-payment'),
             'type' => Controls_Manager::TEXTAREA,
-            'default' => !empty($this->better_payment_global_settings['better_payment_settings_general_email_message_customer']) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_email_message_customer']) : '[bp-all-fields]',
-            'placeholder' => '[bp-all-fields]',
+            'default' => !empty($this->better_payment_global_settings['better_payment_settings_general_email_message_customer']) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_email_message_customer']) : '',
+            'placeholder' => '',
             'render_type' => 'none'
         ]);
 

@@ -81,7 +81,7 @@ msgstr ""
 msgid "yes"
 msgstr ""
 
-#: ../includes/Admin/DB.php:40, ../includes/Admin/DB.php:44, ../includes/Admin/DB.php:45, ../includes/Admin/DB.php:46, ../includes/Admin/DB.php:47, ../includes/Admin/DB.php:48, ../includes/Admin/DB.php:49, ../includes/Admin/DB.php:50, ../includes/Admin/DB.php:51, ../includes/Admin/DB.php:54, ../includes/Admin/DB.php:55, ../includes/Admin/DB.php:56, ../includes/Admin/DB.php:57, ../includes/Admin/DB.php:58, ../includes/Admin/DB.php:59, ../includes/Admin/DB.php:60, ../includes/Admin/DB.php:64, ../includes/Admin/DB.php:65, ../includes/Admin/DB.php:66, ../includes/Admin/DB.php:67, ../includes/Admin/DB.php:68, ../includes/Admin/DB.php:69, ../includes/Admin/DB.php:71, ../includes/Admin/DB.php:72, ../includes/Admin/DB.php:73, ../includes/Admin/DB.php:74, ../includes/Admin/DB.php:76, ../includes/Admin/DB.php:77, ../includes/Admin/DB.php:78, ../includes/Admin/DB.php:79, ../includes/Admin/Elementor/Better_Payment_Widget.php:1619, ../includes/Admin/views/better-payment-transaction-view.php:54, ../includes/Admin/views/better-payment-transaction-view.php:55, ../includes/Admin/views/better-payment-transaction-view.php:58, ../includes/Admin/views/better-payment-transaction-view.php:62, ../includes/Admin/views/better-payment-transaction-view.php:65, ../includes/Admin/views/better-payment-transaction-view.php:67
+#: ../includes/Admin/DB.php:40, ../includes/Admin/DB.php:44, ../includes/Admin/DB.php:45, ../includes/Admin/DB.php:46, ../includes/Admin/DB.php:47, ../includes/Admin/DB.php:48, ../includes/Admin/DB.php:49, ../includes/Admin/DB.php:50, ../includes/Admin/DB.php:51, ../includes/Admin/DB.php:54, ../includes/Admin/DB.php:55, ../includes/Admin/DB.php:56, ../includes/Admin/DB.php:57, ../includes/Admin/DB.php:58, ../includes/Admin/DB.php:59, ../includes/Admin/DB.php:60, ../includes/Admin/DB.php:64, ../includes/Admin/DB.php:65, ../includes/Admin/DB.php:66, ../includes/Admin/DB.php:67, ../includes/Admin/DB.php:68, ../includes/Admin/DB.php:69, ../includes/Admin/DB.php:71, ../includes/Admin/DB.php:72, ../includes/Admin/DB.php:73, ../includes/Admin/DB.php:74, ../includes/Admin/DB.php:76, ../includes/Admin/DB.php:77, ../includes/Admin/DB.php:78, ../includes/Admin/DB.php:79, ../includes/Admin/views/better-payment-transaction-view.php:54, ../includes/Admin/views/better-payment-transaction-view.php:55, ../includes/Admin/views/better-payment-transaction-view.php:58, ../includes/Admin/views/better-payment-transaction-view.php:62, ../includes/Admin/views/better-payment-transaction-view.php:65, ../includes/Admin/views/better-payment-transaction-view.php:67
 msgid ""
 msgstr ""
 
@@ -97,7 +97,7 @@ msgstr ""
 msgid "no"
 msgstr ""
 
-#: ../includes/Admin/Settings.php:79, ../includes/Admin/Settings.php:80, ../includes/Classes/Actions.php:98, ../includes/Classes/Actions.php:229, ../includes/Classes/Actions.php:235, ../includes/Admin/Elementor/Better_Payment_Widget.php:58, ../includes/Admin/Elementor/Better_Payment_Widget.php:660, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:34, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:46
+#: ../includes/Admin/Settings.php:79, ../includes/Admin/Settings.php:80, ../includes/Classes/Actions.php:99, ../includes/Classes/Actions.php:232, ../includes/Classes/Actions.php:238, ../includes/Admin/Elementor/Better_Payment_Widget.php:58, ../includes/Admin/Elementor/Better_Payment_Widget.php:660, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:34, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:46, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:107
 msgid "Better Payment"
 msgstr ""
 
@@ -109,19 +109,19 @@ msgstr ""
 msgid "Analytics"
 msgstr ""
 
-#: ../includes/Admin/Settings.php:206, ../includes/Admin/Settings.php:339
+#: ../includes/Admin/Settings.php:206, ../includes/Admin/Settings.php:343
 msgid "Record not found!"
 msgstr ""
 
-#: ../includes/Admin/Settings.php:325, ../includes/Admin/Settings.php:330, ../includes/Admin/Settings.php:358, ../includes/Admin/Settings.php:363, ../includes/Admin/Settings.php:399, ../includes/Admin/Settings.php:404, ../includes/Classes/Export.php:38, ../includes/Classes/Export.php:43
+#: ../includes/Admin/Settings.php:329, ../includes/Admin/Settings.php:334, ../includes/Admin/Settings.php:362, ../includes/Admin/Settings.php:367, ../includes/Admin/Settings.php:403, ../includes/Admin/Settings.php:408, ../includes/Classes/Export.php:38, ../includes/Classes/Export.php:43
 msgid "Access Denied!"
 msgstr ""
 
-#: ../includes/Admin/Settings.php:384
+#: ../includes/Admin/Settings.php:388
 msgid "Something went wrong!"
 msgstr ""
 
-#: ../includes/Admin/Settings.php:370
+#: ../includes/Admin/Settings.php:374
 msgid "Deleted Successfully!"
 msgstr ""
 
@@ -257,71 +257,71 @@ msgstr ""
 msgid "Finish"
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:513
+#: ../includes/Admin/Setup_Wizard.php:517
 msgid "Quick Setup Wizard - Better Payment"
 msgstr ""
 
-#: ../includes/Classes/Actions.php:158, ../includes/Classes/Actions.php:347
+#: ../includes/Classes/Actions.php:160, ../includes/Classes/Actions.php:351
 msgid "Page ID is missing"
 msgstr ""
 
-#: ../includes/Classes/Actions.php:165, ../includes/Classes/Actions.php:351
+#: ../includes/Classes/Actions.php:167, ../includes/Classes/Actions.php:355
 msgid "Widget ID is missing"
 msgstr ""
 
-#: ../includes/Classes/Actions.php:176, ../includes/Classes/Actions.php:363
+#: ../includes/Classes/Actions.php:178, ../includes/Classes/Actions.php:367
 msgid "Setting Data is missing"
 msgstr ""
 
-#: ../includes/Classes/Actions.php:188
+#: ../includes/Classes/Actions.php:190
 msgid "Stripe Key missing"
 msgstr ""
 
-#: ../includes/Classes/Actions.php:367
+#: ../includes/Classes/Actions.php:371
 msgid "Paystack Key missing"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:257
+#: ../includes/Classes/Handler.php:258
 msgid "Payment under processing!"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:304, ../includes/Classes/Handler.php:325
+#: ../includes/Classes/Handler.php:305, ../includes/Classes/Handler.php:326
 msgid "There was a problem connecting to the Stripe API endpoint."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:492, ../includes/Admin/Elementor/Better_Payment_Widget.php:1841
+#: ../includes/Classes/Handler.php:495, ../includes/Admin/Elementor/Better_Payment_Widget.php:1901
 msgid "Payment Successful"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:494, ../includes/Admin/Elementor/Better_Payment_Widget.php:1857
+#: ../includes/Classes/Handler.php:497, ../includes/Admin/Elementor/Better_Payment_Widget.php:1917
 msgid "Transaction Number"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:497, ../includes/Admin/Elementor/Better_Payment_Widget.php:1873
+#: ../includes/Classes/Handler.php:500, ../includes/Admin/Elementor/Better_Payment_Widget.php:1933
 msgid "Thank you for your payment"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:534, ../includes/Admin/Elementor/Better_Payment_Widget.php:1930
+#: ../includes/Classes/Handler.php:537, ../includes/Admin/Elementor/Better_Payment_Widget.php:1990
 msgid "Payment Failed"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:581, ../includes/Classes/Handler.php:590
-msgid "Better Payment Transaction"
+#: ../includes/Classes/Handler.php:581, ../includes/Admin/Elementor/Better_Payment_Widget.php:1591, ../includes/Admin/Elementor/Better_Payment_Widget.php:1758
+msgid "Better Payment transaction on %s"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:698, ../includes/Classes/Handler.php:702
+#: ../includes/Classes/Handler.php:713, ../includes/Classes/Handler.php:717
 msgid "New better payment transaction! "
 msgstr ""
 
-#: ../includes/Classes/Handler.php:825
+#: ../includes/Classes/Handler.php:843
 msgid "Field"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:826
+#: ../includes/Classes/Handler.php:844
 msgid "Entry"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:868
+#: ../includes/Classes/Handler.php:887, ../includes/Admin/views/template-email-notification.php:231
 msgid "Paid"
 msgstr ""
 
@@ -429,11 +429,11 @@ msgstr ""
 msgid "Enable PayPal"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:268, ../includes/Admin/Elementor/Better_Payment_Widget.php:291, ../includes/Admin/Elementor/Better_Payment_Widget.php:331, ../includes/Admin/Elementor/Better_Payment_Widget.php:371, ../includes/Admin/Elementor/Better_Payment_Widget.php:383, ../includes/Admin/Elementor/Better_Payment_Widget.php:403, ../includes/Admin/Elementor/Better_Payment_Widget.php:755, ../includes/Admin/Elementor/Better_Payment_Widget.php:782, ../includes/Admin/Elementor/Better_Payment_Widget.php:830, ../includes/Admin/Elementor/Better_Payment_Widget.php:844, ../includes/Admin/Elementor/Better_Payment_Widget.php:1082, ../includes/Admin/Elementor/Better_Payment_Widget.php:1099, ../includes/Admin/Elementor/Better_Payment_Widget.php:1368, ../includes/Admin/Elementor/Better_Payment_Widget.php:1472, ../includes/Admin/Elementor/Better_Payment_Widget.php:1538, ../includes/Admin/Elementor/Better_Payment_Widget.php:1618, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:80, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:104, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:161, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:268, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:117, ../includes/Admin/Elementor/Form_Actions/Paystack_Integration.php:110, ../includes/Admin/Elementor/Form_Actions/Stripe_Integration.php:124
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:268, ../includes/Admin/Elementor/Better_Payment_Widget.php:291, ../includes/Admin/Elementor/Better_Payment_Widget.php:331, ../includes/Admin/Elementor/Better_Payment_Widget.php:371, ../includes/Admin/Elementor/Better_Payment_Widget.php:383, ../includes/Admin/Elementor/Better_Payment_Widget.php:403, ../includes/Admin/Elementor/Better_Payment_Widget.php:755, ../includes/Admin/Elementor/Better_Payment_Widget.php:782, ../includes/Admin/Elementor/Better_Payment_Widget.php:830, ../includes/Admin/Elementor/Better_Payment_Widget.php:844, ../includes/Admin/Elementor/Better_Payment_Widget.php:1082, ../includes/Admin/Elementor/Better_Payment_Widget.php:1099, ../includes/Admin/Elementor/Better_Payment_Widget.php:1368, ../includes/Admin/Elementor/Better_Payment_Widget.php:1472, ../includes/Admin/Elementor/Better_Payment_Widget.php:1538, ../includes/Admin/Elementor/Better_Payment_Widget.php:1618, ../includes/Admin/Elementor/Better_Payment_Widget.php:1630, ../includes/Admin/Elementor/Better_Payment_Widget.php:1642, ../includes/Admin/Elementor/Better_Payment_Widget.php:1654, ../includes/Admin/Elementor/Better_Payment_Widget.php:1666, ../includes/Admin/Elementor/Better_Payment_Widget.php:1678, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:80, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:119, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:176, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:283, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:117, ../includes/Admin/Elementor/Form_Actions/Paystack_Integration.php:110, ../includes/Admin/Elementor/Form_Actions/Stripe_Integration.php:124
 msgid "Yes"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:269, ../includes/Admin/Elementor/Better_Payment_Widget.php:292, ../includes/Admin/Elementor/Better_Payment_Widget.php:332, ../includes/Admin/Elementor/Better_Payment_Widget.php:372, ../includes/Admin/Elementor/Better_Payment_Widget.php:384, ../includes/Admin/Elementor/Better_Payment_Widget.php:404, ../includes/Admin/Elementor/Better_Payment_Widget.php:756, ../includes/Admin/Elementor/Better_Payment_Widget.php:783, ../includes/Admin/Elementor/Better_Payment_Widget.php:831, ../includes/Admin/Elementor/Better_Payment_Widget.php:845, ../includes/Admin/Elementor/Better_Payment_Widget.php:1083, ../includes/Admin/Elementor/Better_Payment_Widget.php:1100, ../includes/Admin/Elementor/Better_Payment_Widget.php:1369, ../includes/Admin/Elementor/Better_Payment_Widget.php:1473, ../includes/Admin/Elementor/Better_Payment_Widget.php:1539, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:81, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:105, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:162, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:269, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:118, ../includes/Admin/Elementor/Form_Actions/Paystack_Integration.php:111, ../includes/Admin/Elementor/Form_Actions/Stripe_Integration.php:125
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:269, ../includes/Admin/Elementor/Better_Payment_Widget.php:292, ../includes/Admin/Elementor/Better_Payment_Widget.php:332, ../includes/Admin/Elementor/Better_Payment_Widget.php:372, ../includes/Admin/Elementor/Better_Payment_Widget.php:384, ../includes/Admin/Elementor/Better_Payment_Widget.php:404, ../includes/Admin/Elementor/Better_Payment_Widget.php:756, ../includes/Admin/Elementor/Better_Payment_Widget.php:783, ../includes/Admin/Elementor/Better_Payment_Widget.php:831, ../includes/Admin/Elementor/Better_Payment_Widget.php:845, ../includes/Admin/Elementor/Better_Payment_Widget.php:1083, ../includes/Admin/Elementor/Better_Payment_Widget.php:1100, ../includes/Admin/Elementor/Better_Payment_Widget.php:1369, ../includes/Admin/Elementor/Better_Payment_Widget.php:1473, ../includes/Admin/Elementor/Better_Payment_Widget.php:1539, ../includes/Admin/Elementor/Better_Payment_Widget.php:1619, ../includes/Admin/Elementor/Better_Payment_Widget.php:1631, ../includes/Admin/Elementor/Better_Payment_Widget.php:1643, ../includes/Admin/Elementor/Better_Payment_Widget.php:1655, ../includes/Admin/Elementor/Better_Payment_Widget.php:1667, ../includes/Admin/Elementor/Better_Payment_Widget.php:1679, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:81, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:120, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:177, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:284, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:118, ../includes/Admin/Elementor/Form_Actions/Paystack_Integration.php:111, ../includes/Admin/Elementor/Form_Actions/Stripe_Integration.php:125
 msgid "No"
 msgstr ""
 
@@ -493,7 +493,7 @@ msgstr ""
 msgid "Form Settings"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:655
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:655, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:102
 msgid "Form Name"
 msgstr ""
 
@@ -545,7 +545,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:743, ../includes/Admin/Elementor/Better_Payment_Widget.php:1830, ../includes/Admin/Elementor/Better_Payment_Widget.php:1919, ../includes/Admin/Elementor/Better_Payment_Widget.php:2360
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:743, ../includes/Admin/Elementor/Better_Payment_Widget.php:1890, ../includes/Admin/Elementor/Better_Payment_Widget.php:1979, ../includes/Admin/Elementor/Better_Payment_Widget.php:2420
 msgid "Icon"
 msgstr ""
 
@@ -609,7 +609,7 @@ msgstr ""
 msgid "Enter your email"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:965, ../includes/Admin/views/better-payment-transaction-list.php:229, ../includes/Admin/views/template-transaction-list.php:38
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:965, ../includes/Admin/views/better-payment-transaction-list.php:229, ../includes/Admin/views/template-email-notification.php:303, ../includes/Admin/views/template-transaction-list.php:38
 msgid "Amount"
 msgstr ""
 
@@ -625,11 +625,11 @@ msgstr ""
 msgid "Form Fields"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1080, ../includes/Admin/Elementor/Better_Payment_Widget.php:1097, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:102
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1080, ../includes/Admin/Elementor/Better_Payment_Widget.php:1097, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:117
 msgid "Show Amount List"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1113, ../includes/Admin/Elementor/Better_Payment_Widget.php:1143, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Field.php:248, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:131
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1113, ../includes/Admin/Elementor/Better_Payment_Widget.php:1143, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Field.php:248, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:146
 msgid "Amount List"
 msgstr ""
 
@@ -657,7 +657,7 @@ msgstr ""
 msgid "Title:"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1228, ../includes/Admin/Elementor/Better_Payment_Widget.php:2208
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1228, ../includes/Admin/Elementor/Better_Payment_Widget.php:2268
 msgid "Amount Text"
 msgstr ""
 
@@ -721,11 +721,11 @@ msgstr ""
 msgid "Choose Logo"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1575, ../includes/Admin/views/template-email-notification.php:99
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1575
 msgid "Admin"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1579, ../includes/Admin/views/better-payment-settings.php:190, ../includes/Admin/views/better-payment-settings.php:267
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1579, ../includes/Admin/views/better-payment-settings.php:190, ../includes/Admin/views/better-payment-settings.php:267, ../includes/Admin/views/template-email-notification.php:245
 msgid "To"
 msgstr ""
 
@@ -733,15 +733,11 @@ msgstr ""
 msgid "Email address to notify site admin after each successful transaction"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1591, ../includes/Admin/Elementor/Better_Payment_Widget.php:1698
-msgid "Better Payment transaction on %s"
-msgstr ""
-
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1594, ../includes/Admin/Elementor/Better_Payment_Widget.php:1701, ../includes/Admin/views/better-payment-settings.php:197, ../includes/Admin/views/better-payment-settings.php:273
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1594, ../includes/Admin/Elementor/Better_Payment_Widget.php:1761, ../includes/Admin/views/better-payment-settings.php:197, ../includes/Admin/views/better-payment-settings.php:273
 msgid "Subject"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1606, ../includes/Admin/Elementor/Better_Payment_Widget.php:1713, ../includes/Admin/views/better-payment-settings.php:204, ../includes/Admin/views/better-payment-settings.php:280
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1606, ../includes/Admin/Elementor/Better_Payment_Widget.php:1773, ../includes/Admin/views/better-payment-settings.php:204, ../includes/Admin/views/better-payment-settings.php:280
 msgid "Message"
 msgstr ""
 
@@ -749,223 +745,243 @@ msgstr ""
 msgid "Show Greeting Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1629, ../includes/Admin/Elementor/Better_Payment_Widget.php:1737
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1628
+msgid "Show Header Text"
+msgstr ""
+
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1640
+msgid "Show From Section"
+msgstr ""
+
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1652
+msgid "Show To Section"
+msgstr ""
+
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1664
+msgid "Show Transaction Summary"
+msgstr ""
+
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1676
+msgid "Show Footer Text"
+msgstr ""
+
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1689, ../includes/Admin/Elementor/Better_Payment_Widget.php:1797
 msgid "From email"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1640, ../includes/Admin/Elementor/Better_Payment_Widget.php:1748
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1700, ../includes/Admin/Elementor/Better_Payment_Widget.php:1808
 msgid "From name"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1650, ../includes/Admin/Elementor/Better_Payment_Widget.php:1758, ../includes/Admin/views/better-payment-settings.php:228, ../includes/Admin/views/better-payment-settings.php:304
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1710, ../includes/Admin/Elementor/Better_Payment_Widget.php:1818, ../includes/Admin/views/better-payment-settings.php:228, ../includes/Admin/views/better-payment-settings.php:304
 msgid "Reply-To"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1661, ../includes/Admin/Elementor/Better_Payment_Widget.php:1769, ../includes/Admin/views/better-payment-settings.php:235, ../includes/Admin/views/better-payment-settings.php:311
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1721, ../includes/Admin/Elementor/Better_Payment_Widget.php:1829, ../includes/Admin/views/better-payment-settings.php:235, ../includes/Admin/views/better-payment-settings.php:311
 msgid "Cc"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1671, ../includes/Admin/Elementor/Better_Payment_Widget.php:1779, ../includes/Admin/views/better-payment-settings.php:242, ../includes/Admin/views/better-payment-settings.php:318
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1731, ../includes/Admin/Elementor/Better_Payment_Widget.php:1839, ../includes/Admin/views/better-payment-settings.php:242, ../includes/Admin/views/better-payment-settings.php:318
 msgid "Bcc"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1681, ../includes/Admin/Elementor/Better_Payment_Widget.php:1789
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1741, ../includes/Admin/Elementor/Better_Payment_Widget.php:1849
 msgid "Send as"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1686, ../includes/Admin/Elementor/Better_Payment_Widget.php:1794
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1746, ../includes/Admin/Elementor/Better_Payment_Widget.php:1854
 msgid "HTML"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1687, ../includes/Admin/Elementor/Better_Payment_Widget.php:1795, ../includes/Admin/views/better-payment-settings.php:254, ../includes/Admin/views/better-payment-settings.php:330
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1747, ../includes/Admin/Elementor/Better_Payment_Widget.php:1855, ../includes/Admin/views/better-payment-settings.php:254, ../includes/Admin/views/better-payment-settings.php:330
 msgid "Plain"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1695
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1755
 msgid "Customer"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1723
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1783
 msgid "Attachment"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1724
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1784
 msgid "Allowed file types: jpg, jpeg, png, pdf "
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1810
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1870
 msgid "Success Message"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1839, ../includes/Admin/Elementor/Better_Payment_Widget.php:1928
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1899, ../includes/Admin/Elementor/Better_Payment_Widget.php:1988
 msgid "Heading Message Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1855
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1915
 msgid "Transaction Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1871
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1931
 msgid "Thanks Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1886, ../includes/Admin/Elementor/Better_Payment_Widget.php:1943
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1946, ../includes/Admin/Elementor/Better_Payment_Widget.php:2003
 msgid "Custom Redirect URL"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1888, ../includes/Admin/Elementor/Better_Payment_Widget.php:1945
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1948, ../includes/Admin/Elementor/Better_Payment_Widget.php:2005
 msgid "eg. https://your-link.com/custom-page/"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1889, ../includes/Admin/Elementor/Better_Payment_Widget.php:1946
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1949, ../includes/Admin/Elementor/Better_Payment_Widget.php:2006
 msgid "Please note that only your current domain is allowed here to keep your site secure."
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1899
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1959
 msgid "Error Message"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1966
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2026
 msgid "Form Sidebar Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1983, ../includes/Admin/Elementor/Better_Payment_Widget.php:2102, ../includes/Admin/Elementor/Better_Payment_Widget.php:2176, ../includes/Admin/Elementor/Better_Payment_Widget.php:2250, ../includes/Admin/Elementor/Better_Payment_Widget.php:2326, ../includes/Admin/Elementor/Better_Payment_Widget.php:2412, ../includes/Admin/Elementor/Better_Payment_Widget.php:2463
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2043, ../includes/Admin/Elementor/Better_Payment_Widget.php:2162, ../includes/Admin/Elementor/Better_Payment_Widget.php:2236, ../includes/Admin/Elementor/Better_Payment_Widget.php:2310, ../includes/Admin/Elementor/Better_Payment_Widget.php:2386, ../includes/Admin/Elementor/Better_Payment_Widget.php:2472, ../includes/Admin/Elementor/Better_Payment_Widget.php:2523
 msgid "Margin"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:1999, ../includes/Admin/Elementor/Better_Payment_Widget.php:2119, ../includes/Admin/Elementor/Better_Payment_Widget.php:2192, ../includes/Admin/Elementor/Better_Payment_Widget.php:2267, ../includes/Admin/Elementor/Better_Payment_Widget.php:2343, ../includes/Admin/Elementor/Better_Payment_Widget.php:2427, ../includes/Admin/Elementor/Better_Payment_Widget.php:2478, ../includes/Admin/Elementor/Better_Payment_Widget.php:2609, ../includes/Admin/Elementor/Better_Payment_Widget.php:3229
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2059, ../includes/Admin/Elementor/Better_Payment_Widget.php:2179, ../includes/Admin/Elementor/Better_Payment_Widget.php:2252, ../includes/Admin/Elementor/Better_Payment_Widget.php:2327, ../includes/Admin/Elementor/Better_Payment_Widget.php:2403, ../includes/Admin/Elementor/Better_Payment_Widget.php:2487, ../includes/Admin/Elementor/Better_Payment_Widget.php:2538, ../includes/Admin/Elementor/Better_Payment_Widget.php:2669, ../includes/Admin/Elementor/Better_Payment_Widget.php:3289
 msgid "Padding"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2014, ../includes/Admin/Elementor/Better_Payment_Widget.php:2493, ../includes/Admin/Elementor/Better_Payment_Widget.php:2723, ../includes/Admin/Elementor/Better_Payment_Widget.php:3098, ../includes/Admin/Elementor/Better_Payment_Widget.php:3214, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:251, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:456
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2074, ../includes/Admin/Elementor/Better_Payment_Widget.php:2553, ../includes/Admin/Elementor/Better_Payment_Widget.php:2783, ../includes/Admin/Elementor/Better_Payment_Widget.php:3158, ../includes/Admin/Elementor/Better_Payment_Widget.php:3274, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:266, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:471
 msgid "Border Radius"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2050
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2110
 msgid "Sidebar Text Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2061
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2121
 msgid "Title Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2072, ../includes/Admin/Elementor/Better_Payment_Widget.php:2148, ../includes/Admin/Elementor/Better_Payment_Widget.php:2220, ../includes/Admin/Elementor/Better_Payment_Widget.php:2296, ../includes/Admin/Elementor/Better_Payment_Widget.php:2372, ../includes/Admin/Elementor/Better_Payment_Widget.php:2832
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2132, ../includes/Admin/Elementor/Better_Payment_Widget.php:2208, ../includes/Admin/Elementor/Better_Payment_Widget.php:2280, ../includes/Admin/Elementor/Better_Payment_Widget.php:2356, ../includes/Admin/Elementor/Better_Payment_Widget.php:2432, ../includes/Admin/Elementor/Better_Payment_Widget.php:2892
 msgid "Color"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2090, ../includes/Admin/Elementor/Better_Payment_Widget.php:2165, ../includes/Admin/Elementor/Better_Payment_Widget.php:2239, ../includes/Admin/Elementor/Better_Payment_Widget.php:2315, ../includes/Admin/Elementor/Better_Payment_Widget.php:2740, ../includes/Admin/Elementor/Better_Payment_Widget.php:3114, ../includes/Admin/Elementor/Better_Payment_Widget.php:3267, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:472
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2150, ../includes/Admin/Elementor/Better_Payment_Widget.php:2225, ../includes/Admin/Elementor/Better_Payment_Widget.php:2299, ../includes/Admin/Elementor/Better_Payment_Widget.php:2375, ../includes/Admin/Elementor/Better_Payment_Widget.php:2800, ../includes/Admin/Elementor/Better_Payment_Widget.php:3174, ../includes/Admin/Elementor/Better_Payment_Widget.php:3327, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:487
 msgid "Typography"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2136
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2196
 msgid "Sub-Title Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2284
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2344
 msgid "Amount Summary"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2387
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2447
 msgid "Font Size"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2446
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2506
 msgid "Form Container Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2529
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2589
 msgid "Form Fields Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2537, ../includes/Admin/Elementor/Better_Payment_Widget.php:3013, ../includes/Admin/Elementor/Better_Payment_Widget.php:3052, ../includes/Admin/Elementor/Better_Payment_Widget.php:3174, ../includes/Admin/Elementor/Better_Payment_Widget.php:3293, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:206, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:365, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:407
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2597, ../includes/Admin/Elementor/Better_Payment_Widget.php:3073, ../includes/Admin/Elementor/Better_Payment_Widget.php:3112, ../includes/Admin/Elementor/Better_Payment_Widget.php:3234, ../includes/Admin/Elementor/Better_Payment_Widget.php:3353, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:221, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:380, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:422
 msgid "Background Color"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2552, ../includes/Admin/Elementor/Better_Payment_Widget.php:3028, ../includes/Admin/Elementor/Better_Payment_Widget.php:3067, ../includes/Admin/Elementor/Better_Payment_Widget.php:3189, ../includes/Admin/Elementor/Better_Payment_Widget.php:3309, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:175, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:380, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:422
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2612, ../includes/Admin/Elementor/Better_Payment_Widget.php:3088, ../includes/Admin/Elementor/Better_Payment_Widget.php:3127, ../includes/Admin/Elementor/Better_Payment_Widget.php:3249, ../includes/Admin/Elementor/Better_Payment_Widget.php:3369, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:190, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:395, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:437
 msgid "Text Color"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2568
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2628
 msgid "Placeholder Color"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2583, ../includes/Admin/Elementor/Better_Payment_Widget.php:2978, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:327
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2643, ../includes/Admin/Elementor/Better_Payment_Widget.php:3038, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:342
 msgid "Spacing"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2624
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2684
 msgid "Text Indent"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2651, ../includes/Admin/Elementor/Better_Payment_Widget.php:2934, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:283
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2711, ../includes/Admin/Elementor/Better_Payment_Widget.php:2994, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:298
 msgid "Input Width"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2661
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2721
 msgid "Set width for all input fields. Not applicable if the field is set to display inline (<b>Content => Form Settings => Form Fields (Repeater) => Display Inline?</b>)"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2682, ../includes/Admin/Elementor/Better_Payment_Widget.php:2956, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:305
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2742, ../includes/Admin/Elementor/Better_Payment_Widget.php:3016, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:320
 msgid "Input Height"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2713, ../includes/Admin/Elementor/Better_Payment_Widget.php:2781, ../includes/Admin/Elementor/Better_Payment_Widget.php:2805, ../includes/Admin/Elementor/Better_Payment_Widget.php:3087, ../includes/Admin/Elementor/Better_Payment_Widget.php:3205, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:442
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2773, ../includes/Admin/Elementor/Better_Payment_Widget.php:2841, ../includes/Admin/Elementor/Better_Payment_Widget.php:2865, ../includes/Admin/Elementor/Better_Payment_Widget.php:3147, ../includes/Admin/Elementor/Better_Payment_Widget.php:3265, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:457
 msgid "Border"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2756
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2816
 msgid "Payment Method"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2770
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2830
 msgid "Active"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2794
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2854
 msgid "Inactive"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2820
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2880
 msgid "Input Icon"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2851
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2911
 msgid "Size"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2875, ../includes/Admin/Elementor/Better_Payment_Widget.php:3143
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2935, ../includes/Admin/Elementor/Better_Payment_Widget.php:3203
 msgid "Width"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2898
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2958
 msgid "Height"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2926
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2986
 msgid "Amount Fields Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3006, ../includes/Admin/Elementor/Better_Payment_Widget.php:3167, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:355
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3066, ../includes/Admin/Elementor/Better_Payment_Widget.php:3227, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:370
 msgid "Normal"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3045, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:397
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3105, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:412
 msgid "Selected"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3135
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3195
 msgid "Form Button Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3244
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3304
 msgid "Margin Top"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3286
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3346
 msgid "Hover"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3325, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:221
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3385, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:236
 msgid "Border Color"
 msgstr ""
 
@@ -1026,11 +1042,7 @@ msgid "Email subject for the admin email notification."
 msgstr ""
 
 #: ../includes/Admin/views/better-payment-settings.php:207
-msgid "Email body for the admin email notification. "
-msgstr ""
-
-#: ../includes/Admin/views/better-payment-settings.php:207, ../includes/Admin/views/better-payment-settings.php:283
-msgid " shortcode can be used to display all the form fields (which was used to make payments)."
+msgid "Email body for the admin email notification."
 msgstr ""
 
 #: ../includes/Admin/views/better-payment-settings.php:211, ../includes/Admin/views/better-payment-settings.php:287
@@ -1429,35 +1441,71 @@ msgstr ""
 msgid "Refund Transactions"
 msgstr ""
 
-#: ../includes/Admin/views/template-email-notification.php:99
-msgid "Howdy there,"
+#: ../includes/Admin/views/template-email-notification.php:159
+msgid "email-tick"
 msgstr ""
 
-#: ../includes/Admin/views/template-email-notification.php:100
-msgid "Great News! You have received a new transaction through Better Payment"
+#: ../includes/Admin/views/template-email-notification.php:166
+msgid "Thank You!"
 msgstr ""
 
-#: ../includes/Admin/views/template-email-notification.php:106
-msgid "Below is the Transaction Summary:"
+#: ../includes/Admin/views/template-email-notification.php:167
+msgid "This is to acknowledge that we have received the payment of %s %s on %s"
 msgstr ""
 
-#: ../includes/Admin/views/template-email-notification.php:117
-msgid "You can also find the transaction details visiting below link."
+#: ../includes/Admin/views/template-email-notification.php:162
+msgid "Great News! Admin"
 msgstr ""
 
-#: ../includes/Admin/views/template-email-notification.php:134
+#: ../includes/Admin/views/template-email-notification.php:163
+msgid "You have received a new transaction through"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:185
+msgid "Transaction ID - "
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:190
+msgid "Date : "
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:206
+msgid "From"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:251
+msgid "Payment Method : "
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:283
+msgid "Transaction Summary:"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:294
+msgid "Description"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:297
+msgid "Rate"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:300
+msgid "Qty"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:336
+msgid "Total:"
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:351
+msgid "You can also find the transaction details by visiting the link below."
+msgstr ""
+
+#: ../includes/Admin/views/template-email-notification.php:352
 msgid "View Transaction"
 msgstr ""
 
-#: ../includes/Admin/views/template-email-notification.php:143
-msgid "@Better Payment. Pay Easy, Pay Safe!"
-msgstr ""
-
-#: ../includes/Admin/views/template-email-notification.php:149
-msgid "Feel free to suggest us and make Better Payment even better"
-msgstr ""
-
-#: ../includes/Admin/views/template-email-notification.php:156
+#: ../includes/Admin/views/template-email-notification.php:356
 msgid "Powered By"
 msgstr ""
 
@@ -1565,19 +1613,19 @@ msgstr ""
 msgid "We add an extra field type <b>Payment Amount</b> which offers you to accept payment via Paypal and Stripe. Disable it if you want to hide the field type.<br><br>"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:119
+#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:134
 msgid "Form Fields => Payment Amount => <b>Field Type</b> helps to show Amount List with or without Input field."
 msgstr ""
 
-#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:159
+#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:174
 msgid "Field Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:235
+#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:250
 msgid "Border Width"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:266
+#: ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:281
 msgid "Amount List Style"
 msgstr ""
 
