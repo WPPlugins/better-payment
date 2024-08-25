@@ -7,6 +7,8 @@
             $better_payment_helper_obj = new Helper();
             
             include BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/partials/layout-vars.php";
+
+            $render_attribute_default_text = $this->render_attribute_default_text( $settings );
             ?>
 
             <form name="better-payment-form-<?php echo esc_attr( $widgetObj->get_id() ); ?>" data-better-payment="<?php echo esc_attr($layout_setting_meta); ?>" class="better-payment-form" id="better-payment-form-<?php echo esc_attr($widgetObj->get_id()); ?>" action="<?php echo esc_url($layout_action); ?>" method="post">
@@ -76,16 +78,8 @@
                                             <?php 
                                             if ( !empty( $settings['better_payment_form_fields'] ) ) :
                                                 foreach (  $settings['better_payment_form_fields'] as $item ) :
-                                                    if ( isset( $item["better_payment_field_name_show"] ) && 'yes' !== $item["better_payment_field_name_show"] ) {
-                                                        $item_primary_field_type = !empty($item["better_payment_primary_field_type"]) ? $item["better_payment_primary_field_type"] : "";
-                                                        $is_payment_amount_field = 'primary_payment_amount' === $item_primary_field_type ? 1 : 0;
-                                                        $is_payment_amount_field_hidden = $is_payment_amount_field ? 1 : 0;
-
-                                                        continue;
-                                                    }
-                                                    
                                                     include BETTER_PAYMENT_ADMIN_VIEWS_PATH . "/partials/layout-repeater-vars.php";
-
+                                                    
                                                     if ($is_payment_amount_field) : ?>
                                                         <div class="bp-payment-amount-wrap <?php esc_attr_e($layout_put_amount_field_hide_show, 'better-payment'); ?>">
                                                             <?php
@@ -96,7 +90,7 @@
                                                         </div>
                                                     <?php endif; ?>
 
-                                                    <div class="better-payment-field-advanced-layout field-<?php echo esc_attr($render_attribute_name); ?> pt-5 elementor-repeater-item-<?php echo esc_attr($item['_id']); ?> <?php echo esc_attr( $payment_amount_field_class ); ?>">
+                                                    <div class="better-payment-field-advanced-layout field-<?php echo esc_attr($render_attribute_name); ?> pt-5 elementor-repeater-item-<?php echo esc_attr($item['_id']); ?> <?php echo esc_attr( $payment_amount_field_class ); ?> <?php echo esc_attr( $item_visible_class ); ?>">
                                                         <div class="control has-icons-left">
                                                             <input class="input is-medium 
                                                                     <?php echo esc_attr($render_attribute_class); ?>" type="<?php echo esc_attr($render_attribute_type); ?>" placeholder="<?php echo esc_attr($render_attribute_placeholder); ?>" name="<?php echo esc_attr($render_attribute_name); ?>" <?php if ($render_attribute_required) : ?> required="<?php echo esc_attr($render_attribute_required); ?>" <?php endif; ?> <?php if ($is_payment_amount_field) : ?> min="<?php echo esc_attr( $render_attribute_min ); ?>" max="<?php echo esc_attr( $render_attribute_max ); ?>" value="<?php echo $is_payment_type_woocommerce ? floatval($product_price) : esc_attr( $render_attribute_default ); ?>" <?php echo esc_attr( $render_attribute_default_fixed ); ?> <?php endif; ?>>
@@ -128,28 +122,6 @@
                                                 endforeach;
                                             endif;
                                             ?>
-
-                                            <?php if ( 0 === $payment_amount_field_exists ) : ?>
-                                                <div class="bp-payment-amount-wrap <?php echo esc_attr( $layout_put_amount_field_hide_show ); ?> <?php echo esc_attr( $payment_amount_field_class ); ?>">
-                                                    <?php
-                                                    if (!empty($settings['better_payment_show_amount_list']) && 'yes' === $settings['better_payment_show_amount_list']) {
-                                                        $this->render_amount_element($settings);
-                                                    }
-                                                    ?>
-                                                </div>
-
-                                                <?php if ( 0 === $is_payment_amount_field_hidden ) : ?>
-                                                <div class="field-payment_amount pt-5 is-hidden1 <?php echo esc_attr( $payment_amount_field_class ); ?>">
-                                                    <div class="control has-icons-left">
-                                                        <input class="input is-medium bp-custom-payment-amount" type="number" placeholder="<?php esc_attr_e('Payment Amount', 'better-payment'); ?>" name="primary_payment_amount" required min="<?php echo esc_attr( $render_attribute_min ); ?>" max="<?php echo esc_attr( $render_attribute_max ); ?>" value="<?php echo esc_attr( $render_attribute_default ); ?>" <?php echo esc_attr( $render_attribute_default_fixed ); ?>>
-                                                        <span class="icon is-medium is-left">
-                                                            <?php printf('<span class="bp-currency-symbol">%s</span>', esc_html( $layout_form_currency_symbol ) ); ?>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <?php endif; ?>
-                                                
-                                            <?php endif; ?>
 
                                             <div class="pb-5"></div>
 
@@ -188,7 +160,7 @@
                                         <p class="is-size-6-fix pt-3 dynamic-amount-section-subtitle bp-dynamic-amount-section-sub-title"><?php esc_html_e($layout_form_transaction_details_sub_heading, 'better-payment'); ?></p>
                                         <p class="is-size-6-fix pt-2 bp-dynamic-amount-section-amount">
                                             <?php echo wp_kses( __(sprintf("%s <a class='has-text-white %s ' href='%s'>%s</a>", $layout_form_transaction_details_product_title, $layout_dynamic_payment_hide_show, $product_permalink, $product_name), 'better-payment'), $valid_html_tags ); ?><br>
-                                            <?php echo wp_kses( __(sprintf("%s <span class='bp-transaction-details-amount-text'>%s</span>", $layout_form_transaction_details_amount_text, '' !== $product_price ? floatval($product_price) : ''), 'better-payment'), $valid_html_tags ); ?>
+                                            <?php echo wp_kses( __(sprintf("%s <span class='bp-transaction-details-amount-text'>%s</span>", $layout_form_transaction_details_amount_text, '' !== $product_price ? floatval($product_price) : $render_attribute_default_text), 'better-payment'), $valid_html_tags ); ?>
                                         </p>
                                         <h4 class="is-size-2-fix pt-5 bp-dynamic-amount-section-amount-summary">
                                             <?php 
@@ -196,7 +168,7 @@
                                                     __(
                                                         sprintf('%s<span class="bp-transaction-details-amount-text">%s</span>%s', 
                                                             wp_kses( $layout_form_currency_left, $valid_html_tags ), 
-                                                            '' !== $product_price ? floatval($product_price) : '', 
+                                                            '' !== $product_price ? floatval($product_price) : $render_attribute_default_text, 
                                                             wp_kses( $layout_form_currency_right, $valid_html_tags ) 
                                                         ), 
                                                         'better-payment'

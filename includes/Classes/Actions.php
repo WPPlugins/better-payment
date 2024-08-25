@@ -71,7 +71,8 @@ class Actions {
 
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
         $woo_product_id = !empty($el_settings["better_payment_form_woocommerce_product_id"]) ? intval($el_settings["better_payment_form_woocommerce_product_id"]) : 0;
-
+        $is_woo_layout = ! empty( $el_settings[ 'better_payment_form_layout' ] ) && 'layout-6-pro' === $el_settings[ 'better_payment_form_layout' ];
+        
         if(!empty($el_settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($el_settings['better_payment_form_currency_woocommerce'])){
             $el_settings_currency = $el_settings['better_payment_form_currency_woocommerce'];
@@ -86,6 +87,10 @@ class Actions {
         }
 
         $primary_payment_amount_quantity = ! empty( $_POST['payment_amount_quantity'] ) ? intval( $_POST[ 'payment_amount_quantity' ] ) : '';
+        if ( $is_woo_layout ) {
+            $primary_payment_amount_quantity = 1;
+        }
+
         $primary_payment_amount = ! empty( $primary_payment_amount_quantity ) ? $primary_payment_amount * $primary_payment_amount_quantity : $primary_payment_amount;
 
         $order_id     = 'paypal_' . uniqid();
@@ -109,6 +114,7 @@ class Actions {
             'woo_product_id' => $woo_product_id,
             'source' => 'paypal',
             'amount_quantity' => ! empty( $primary_payment_amount_quantity ) ? intval( $primary_payment_amount_quantity ) : '',
+            'is_woo_layout' => $is_woo_layout,
         ];
 
         $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST) );
@@ -169,6 +175,8 @@ class Actions {
         }
 
         $el_settings = $this->better_payment_widget_settings( $page_id, $widget_id );
+        $is_woo_layout = ! empty( $el_settings[ 'better_payment_form_layout' ] ) && 'layout-6-pro' === $el_settings[ 'better_payment_form_layout' ];
+
         $better_payment_keys = [
             'public_key' => 'yes' === sanitize_text_field( $el_settings[ 'better_payment_stripe_live_mode' ] ) ? sanitize_text_field( $el_settings[ 'better_payment_stripe_public_key_live' ] ) : sanitize_text_field( $el_settings[ 'better_payment_stripe_public_key' ] ),
             'secret_key' => 'yes' === sanitize_text_field( $el_settings[ 'better_payment_stripe_live_mode' ] ) ? sanitize_text_field( $el_settings[ 'better_payment_stripe_secret_key_live' ] ) : sanitize_text_field( $el_settings[ 'better_payment_stripe_secret_key' ] ),
@@ -184,6 +192,11 @@ class Actions {
         }
 
         $amount_quantity = ! empty( $_POST['fields']['payment_amount_quantity'] ) ? intval( $_POST['fields']['payment_amount_quantity'] ) : '';
+        
+        if ( $is_woo_layout ) {
+            $amount_quantity = 1;
+        }
+
         $amount = ! empty( $amount_quantity ) ? $amount * $amount_quantity : $amount;
         
         if ( empty( $better_payment_keys['public_key'] ) || empty( $better_payment_keys['secret_key'] ) ) {
@@ -200,9 +213,9 @@ class Actions {
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
         $woo_product_id = !empty($el_settings["better_payment_form_woocommerce_product_id"]) ? intval($el_settings["better_payment_form_woocommerce_product_id"]) : 0;
         
-        if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
+        if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($settings['better_payment_form_currency_woocommerce'])){
-            $el_settings_currency = $settings['better_payment_form_currency_woocommerce'];
+            $el_settings_currency = $el_settings['better_payment_form_currency_woocommerce'];
         }
 
         $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Handler::get_currency_symbols( esc_html($el_settings_currency) );
@@ -253,6 +266,7 @@ class Actions {
             'woo_product_id' => $woo_product_id,
             'source' => 'stripe',
             'amount_quantity' => ! empty( $amount_quantity ) ? $amount_quantity : '',
+            'is_woo_layout' => $is_woo_layout,
         ];
 
         $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST['fields']) );
@@ -362,6 +376,7 @@ class Actions {
         $page_id = intval( $_POST[ 'setting_data' ]['page_id'] );
         $widget_id = sanitize_text_field( $_POST[ 'setting_data' ]['widget_id'] );
         $el_settings = $this->better_payment_widget_settings( $page_id, $widget_id );
+        $is_woo_layout = ! empty( $el_settings[ 'better_payment_form_layout' ] ) && 'layout-6-pro' === $el_settings[ 'better_payment_form_layout' ];
         
         if ( empty( $el_settings ) ) {
             wp_send_json_error( esc_html(__( 'Setting Data is missing', 'better-payment' )) );
@@ -378,6 +393,10 @@ class Actions {
         }
 
         $amount_quantity = ! empty( $_POST['fields']['payment_amount_quantity'] ) ? intval( $_POST['fields']['payment_amount_quantity'] ) : '';
+        if ( $is_woo_layout ) {
+            $amount_quantity = 1;
+        }
+
         $amount = ! empty( $amount_quantity ) ? $amount * $amount_quantity : $amount;
 
         $header_info = array(
@@ -390,9 +409,9 @@ class Actions {
         $el_settings_currency = $el_settings[ 'better_payment_form_currency' ];
         $woo_product_id = !empty($el_settings["better_payment_form_woocommerce_product_id"]) ? intval($el_settings["better_payment_form_woocommerce_product_id"]) : 0;
         
-        if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $settings['better_payment_form_currency_use_woocommerce'] &&
+        if(!empty($settings['better_payment_form_currency_use_woocommerce']) && 'yes' === $el_settings['better_payment_form_currency_use_woocommerce'] &&
         !empty($settings['better_payment_form_currency_woocommerce'])){
-            $el_settings_currency = $settings['better_payment_form_currency_woocommerce'];
+            $el_settings_currency = $el_settings['better_payment_form_currency_woocommerce'];
         }
         
         $el_settings_currency_symbol = \Better_Payment\Lite\Classes\Handler::get_currency_symbols( esc_html($el_settings_currency) );
@@ -418,6 +437,7 @@ class Actions {
             'woo_product_id' => $woo_product_id,
             'source' => 'paystack',
             'amount_quantity' => ! empty( $amount_quantity ) ? $amount_quantity : '',
+            'is_woo_layout' => $is_woo_layout,
         ];
 
         $better_form_fields = array_merge( $better_form_fields, $this->fetch_better_form_fields($el_settings, $_POST['fields']) );

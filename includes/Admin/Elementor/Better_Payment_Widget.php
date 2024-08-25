@@ -249,8 +249,8 @@ class Better_Payment_Widget extends Widget_Base {
             'type'        => 'better-payment-select2',
             'label_block' => true,
             'multiple'    => false,
-            'source_type' => 'product',
             'source_name' => 'post_type',
+            'source_type' => 'product',
             'placeholder' => __( 'Search By', 'better-payment' ),
             'conditions' => $this->payment_source_woo_conditions(),
             'separator' => 'after',
@@ -259,6 +259,18 @@ class Better_Payment_Widget extends Widget_Base {
                 'active' => false,
             ],
         ] );
+
+        $this->add_control('better_payment_form_woocommerce_product_ids', [
+            'label' => esc_html__('Select Products', 'better-payment'),
+            'type'        => 'better-payment-select2',
+            'label_block' => true,
+            'multiple' => true,
+            'source_name' => 'post_type',
+            'source_type' => 'product',
+            'condition' => [
+                'better_payment_form_layout' => ['layout-6-pro'],
+            ],
+        ]);
 
         $this->add_control(
             'better_payment_form_paypal_enable',
@@ -596,17 +608,8 @@ class Better_Payment_Widget extends Widget_Base {
             'relation' => 'and',
             'terms' => [
                 [
-                    'relation' => 'or',
-                    'terms' => [
-                        [
-                            'name' => 'better_payment_form_payment_source',
-                            'value' => 'woocommerce',
-                        ],
-                        [
-                            'name' => 'better_payment_form_layout',
-                            'value' => 'layout-6-pro',
-                        ],
-                    ],
+                    'name' => 'better_payment_form_payment_source',
+                    'value' => 'woocommerce',
                 ],
                 [
                     'name' => 'better_payment_form_layout',
@@ -617,6 +620,11 @@ class Better_Payment_Widget extends Widget_Base {
                     'name' => 'better_payment_form_layout',
                     'operator' => '!=',
                     'value' => 'layout-5-pro',
+                ],
+                [
+                    'name' => 'better_payment_form_layout',
+                    'operator' => '!=',
+                    'value' => 'layout-6-pro',
                 ],
             ],
         ];
@@ -765,7 +773,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
 				'type' => Controls_Manager::RAW_HTML,
 				'raw' => sprintf(
-					esc_html__( 'Field is hidden if payment source is WooCommerce or payment type is recurring.', 'better-payment' ),
+					esc_html__( 'Field is hidden if payment source is WooCommerce or payment type is recurring or field dynamic value is enabled.', 'better-payment' ),
 				),
 				'content_classes' => 'elementor-descriptor',
                 'condition'    => [
@@ -818,6 +826,40 @@ class Better_Payment_Widget extends Widget_Base {
 				'type' => Controls_Manager::NUMBER,
 				'condition'    => [
                     'better_payment_primary_field_type' => 'primary_payment_amount'
+                ],
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_default_dynamic_enable',
+            [
+                'label'        => __( 'Dynamic Value', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'description'  => __( 'It will override default value!', 'better-payment' ),
+                'label_on'     => __( 'Yes', 'better-payment' ),
+                'label_off'    => __( 'No', 'better-payment' ),
+                'return_value' => 'yes',
+                'condition'    => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount'
+                ],
+            ]
+        );
+
+        $form_fields_repeater->add_control(
+            'better_payment_field_name_default_dynamic',
+            [
+                'type'        => Controls_Manager::RAW_HTML,
+                'raw' => sprintf( 
+                    __( '<p><a href="%1$s" target="_blank">Sample url »</a><br>%1$s</p>', 'better-payment' ), 
+                    esc_url_raw( get_permalink( get_the_ID() ) . '?payment_amount=100' ) 
+                ),
+                'content_classes' => 'elementor-control-alert elementor-panel-alert elementor-panel-alert-info',
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition'   => [
+                    'better_payment_primary_field_type' => 'primary_payment_amount',
+                    'better_payment_field_name_default_dynamic_enable' => 'yes'
                 ],
             ]
         );
@@ -3531,6 +3573,48 @@ class Better_Payment_Widget extends Widget_Base {
         ?>
         <!-- </div> -->
         <?php
+    }
+
+    public function render_attribute_default_text( $settings ) {
+        $render_attribute_default_text = '';
+        
+        $items = [];
+        $layout = ! empty( $settings["better_payment_form_layout"] ) ? $settings["better_payment_form_layout"] : '';
+        
+        switch( $layout ) {
+            case 'layout-1':
+            case 'layout-2':
+            case 'layout-3':
+                $items = ! empty( $settings['better_payment_form_fields'] ) ? $settings['better_payment_form_fields'] : [];
+                break;
+            
+            case 'layout-4-pro':
+                $items = ! empty( $settings['better_payment_form_fields_layout_4_5_6'] ) ? $settings['better_payment_form_fields_layout_4_5_6'] : [];
+                break;
+            case 'layout-5-pro':
+                $items = ! empty( $settings['better_payment_form_fields_layout_4_5_6_desc'] ) ? $settings['better_payment_form_fields_layout_4_5_6_desc'] : [];
+                break;
+            case 'layout-6-pro':
+                $items = ! empty( $settings['better_payment_form_fields_layout_4_5_6_woo'] ) ? $settings['better_payment_form_fields_layout_4_5_6_woo'] : [];
+                break;
+
+            default:
+                break;
+        }
+        
+        if (!empty($items)) :
+            foreach ($items as $item) :
+                $item_primary_field_type = !empty($item["better_payment_primary_field_type"]) ? $item["better_payment_primary_field_type"] : "";
+                $is_payment_amount_field = 'primary_payment_amount' === $item_primary_field_type ? 1 : 0;
+                
+                if ( $is_payment_amount_field ) {
+                    $render_attribute_default_dynamic = ! empty( $item["better_payment_field_name_default_dynamic_enable"] ) && 'yes' ===  $item["better_payment_field_name_default_dynamic_enable"] ? 1 : 0;
+                    $render_attribute_default_text = $render_attribute_default_dynamic && ! empty( $_GET['payment_amount'] ) ? intval($_GET['payment_amount']) : '';
+                }
+            endforeach;
+        endif;
+
+        return $render_attribute_default_text;
     }
 
     public function better_payment_free_layouts(){

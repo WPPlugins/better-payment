@@ -20,6 +20,7 @@ $layout_form_currency_symbol = $layout_form_currency ? Better_Payment\Lite\Class
 
 $currency_alignment             = ! empty ( $settings['better_payment_form_currency_alignment'] ) ? $settings['better_payment_form_currency_alignment'] : 'left';
 
+$product_details = [];
 $product_name = '';
 $product_permalink = '';
 $product_price = '';
@@ -37,17 +38,40 @@ if ( $is_payment_type_woocommerce || $is_layout_for_woocommerce ) {
 
     //Fetch product data using product ID
     $layout_form_woocommerce_product_id = !empty($settings["better_payment_form_woocommerce_product_id"]) ? intval($settings["better_payment_form_woocommerce_product_id"]) : 0;
+    $layout_form_woocommerce_product_ids = !empty($settings["better_payment_form_woocommerce_product_ids"]) ? $settings["better_payment_form_woocommerce_product_ids"] : [0];
+    $product_price_total = 0;
 
     if (function_exists('wc_get_product')) {
-        $bp_woocommerce_product = wc_get_product($layout_form_woocommerce_product_id);
-        $product = $bp_woocommerce_product;
+        if ( $is_layout_for_woocommerce ) {
+            $product_details = [];
 
-        if ($product) {
-            $product_name = $product->get_name();
-            $product_permalink = get_permalink($product->get_id());
-            $product_price = $product->get_price();
-            $product_image_src_array = wp_get_attachment_image_src( get_post_thumbnail_id( $product->get_id() ), 'single-post-thumbnail' );
-            $product_image_src = is_array( $product_image_src_array ) && count( $product_image_src_array ) ? $product_image_src_array[0] : '';
+            foreach( $layout_form_woocommerce_product_ids as $single_product_id ){
+                $bp_woocommerce_product = wc_get_product($single_product_id);
+                $product = $bp_woocommerce_product;
+    
+                if ($product) {
+                    $product_details[$single_product_id]['product_name'] = $product->get_name();
+                    $product_details[$single_product_id]['product_permalink'] = get_permalink($product->get_id());
+                    $product_details[$single_product_id]['product_price'] = $product->get_price();
+                    $product_details[$single_product_id]['product_image_src_array'] = wp_get_attachment_image_src( get_post_thumbnail_id( $product->get_id() ), 'single-post-thumbnail' );
+                    
+                    $product_image_src_array = $product_details[$single_product_id]['product_image_src_array'];
+                    $product_details[$single_product_id]['product_image_src'] = is_array( $product_image_src_array ) && count( $product_image_src_array ) ? $product_image_src_array[0] : '';
+                    
+                    $product_price_total += $product_details[$single_product_id]['product_price'];
+                }
+            }   
+        } else {
+            $bp_woocommerce_product = wc_get_product($layout_form_woocommerce_product_id);
+            $product = $bp_woocommerce_product;
+
+            if ($product) {
+                $product_name = $product->get_name();
+                $product_permalink = get_permalink($product->get_id());
+                $product_price = $product->get_price();
+                $product_image_src_array = wp_get_attachment_image_src( get_post_thumbnail_id( $product->get_id() ), 'single-post-thumbnail' );
+                $product_image_src = is_array( $product_image_src_array ) && count( $product_image_src_array ) ? $product_image_src_array[0] : '';
+            }
         }
     }
 }

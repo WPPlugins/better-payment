@@ -7,13 +7,16 @@ $is_primary_email_field = 'primary_email' === $item_primary_field_type ? 1 : 0;
 $is_payment_amount_field = 'primary_payment_amount' === $item_primary_field_type ? 1 : 0;
 
 $is_item_required = !empty($item["better_payment_field_name_required"]) && 'yes' === $item["better_payment_field_name_required"] ? 1 : 0;
+$is_item_visible = !empty($item["better_payment_field_name_show"]) && 'yes' === $item["better_payment_field_name_show"] ? 1 : 0;
 $required_class = $is_item_required ? ' required' : '';
+$item_visible_class = $is_item_visible ? '' : ' is-hidden';
 $required_placeholder = $is_item_required ? ' *' : '';
 
 $render_attribute_label = sanitize_text_field( $item["better_payment_field_name_heading"] );
 $render_attribute_name = $better_payment_helper_obj->titleToSnake($item["better_payment_field_name_heading"]);
 
 $render_attribute_class = $required_class;
+$render_attribute_class .= $item_visible_class;
 $render_attribute_placeholder = ! empty($item["better_payment_field_name_placeholder"]) ? $item["better_payment_field_name_placeholder"] . $required_placeholder : $required_placeholder;
 $render_attribute_type = !empty($item["better_payment_field_type"]) ? $item["better_payment_field_type"] : 'text';
 $render_attribute_required = $is_item_required ? 'required' : '';
@@ -34,10 +37,11 @@ $render_attribute_min = '';
 $render_attribute_max = '';
 $render_attribute_default = '';
 $render_attribute_default_fixed = '';
+$render_attribute_default_dynamic = 0;
 
 if ($is_payment_amount_field) {
     $payment_amount_field_exists = 1;
-    $render_attribute_class .= ' bp-custom-payment-amount ';
+    $render_attribute_class .= ' bp-custom-payment-amount';
     $render_attribute_type = 'number';
     $render_attribute_required = 'required';
     $render_attribute_min           = ! empty( $item["better_payment_field_name_min"] ) ? intval( $item["better_payment_field_name_min"] ) : 1;
@@ -45,6 +49,9 @@ if ($is_payment_amount_field) {
     $render_attribute_default       = ! empty( $item["better_payment_field_name_default"] ) ? intval( $item["better_payment_field_name_default"] ) : '';
     $render_attribute_default_fixed = ! empty( $item["better_payment_field_name_default_fixed"] ) ? esc_html( 'readonly' ) : '';
     $required_placeholder = ' *';
+    
+    $render_attribute_default_dynamic = ! empty( $item["better_payment_field_name_default_dynamic_enable"] ) && 'yes' ===  $item["better_payment_field_name_default_dynamic_enable"] ? 1 : 0;
+    $render_attribute_default = $render_attribute_default_dynamic && ! empty( $_GET['payment_amount'] ) ? intval($_GET['payment_amount']) : $render_attribute_default;
 }
 
 if ($is_primary_email_field) {
@@ -64,6 +71,10 @@ if (!empty($item_primary_field_type)) {
     }
 }
 
-$payment_amount_field_class = $is_payment_amount_field && $is_payment_type_woocommerce ? 'is-hidden' : '';
-$payment_amount_field_class = $is_payment_amount_field && $is_payment_recurring ? 'is-hidden' : $payment_amount_field_class;
+$payment_amount_field_class = '';
+
+if ( $is_payment_amount_field ) {
+    $payment_amount_field_class = $is_payment_type_woocommerce || $is_payment_recurring || $render_attribute_default_dynamic ? 'is-hidden' : '';
+}
+
 $field_display_inline_class = ! empty( $item["better_payment_field_name_display_inline"] ) && 'inline-block' === $item["better_payment_field_name_display_inline"] ? ' field-display-inline ' : '';
