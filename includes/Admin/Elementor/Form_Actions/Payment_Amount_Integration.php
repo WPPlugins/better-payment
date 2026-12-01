@@ -160,7 +160,7 @@ class Payment_Amount_Integration extends Action_Base {
                     ],
                 ],
                 'fields'      => $repeater->get_controls(),
-                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
+                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{ better_payment_amount_val }}',
                 'condition'   => [
                     'better_payment_payment_amount_enable' => 'yes',
                     'better_payment_show_amount_list_enable' => 'yes',
@@ -504,6 +504,24 @@ class Payment_Amount_Integration extends Action_Base {
             ]
         );
 
+        $widget->add_control(
+            'better_payment_message_display_heading',
+            [
+                'label' => __( 'Success/Error Messages', 'better-payment' ),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $widget->add_control(
+            'better_payment_message_display_notice',
+            [
+                'type' => Controls_Manager::RAW_HTML,
+                'raw' => __( 'For proper message display on payment redirection, disable Element Caching in <strong>Advanced Tab → Cache Settings</strong>.', 'better-payment' ),
+                'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+            ]
+        );
+
         $widget->end_controls_section();
     }
 
@@ -525,14 +543,14 @@ class Payment_Amount_Integration extends Action_Base {
      */
     public function run( $record, $ajax_handler ) {
         //Silence is golden!
-        wp_enqueue_style( 'better-payment-el' );
-        wp_enqueue_style( 'bp-icon-front' );
-        wp_enqueue_style( 'better-payment-style' );
-        wp_enqueue_style( 'better-payment-common-style' );
-        wp_enqueue_style( 'better-payment-admin-style' );
+    //     wp_enqueue_style( 'better-payment-el' );
+    //     wp_enqueue_style( 'bp-icon-front' );
+    //     wp_enqueue_style( 'better-payment-style' );
+    //     wp_enqueue_style( 'better-payment-common-style' );
+    //     wp_enqueue_style( 'better-payment-admin-style' );
         
-        wp_enqueue_script( 'better-payment-common-script' );
-        wp_enqueue_script( 'better-payment' );
+    //     wp_enqueue_script( 'better-payment-common-script' );
+    //     wp_enqueue_script( 'better-payment' );
     }
 }
 

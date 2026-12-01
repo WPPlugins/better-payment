@@ -1,34 +1,9 @@
-/*!***********************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/css/admin.scss ***!
-  \***********************************************************************************************************************************************************************************/
-.swal2-popup {
-  width: 50em;
-  font-size: 0.8em;
-}
-
-.swal2-title {
-  font-size: 2.25em;
-}
-
-.swal2-content {
-  font-size: 1.75em;
-}
-
-.swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel {
-  font-size: 1.5em;
-}
-
+/*!***************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[6].use[1]!./node_modules/postcss-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[6].use[3]!./src/css/admin.scss ***!
+  \***************************************************************************************************************************************************************************************************************/
 /* Notice : Starts */
 .better-payment.notice.notice-info {
   border-left-color: #6e58f7;
-}
-
-#wpnotice-better-payment-black_friday_notice .wpnotice-content-wrapper {
-  padding: 0 !important;
-}
-
-#wpnotice-better-payment-black_friday_notice .wpnotice-content-wrapper p {
-  margin: 0;
 }
 
 .wpnotice-content-wrapper .button {
@@ -223,7 +198,7 @@ span.coupon-code {
   min-width: 18px;
   height: 18px;
   border-radius: 9px;
-  background-color: #D63638;
+  background-color: #d63638;
   color: #fff;
   font-size: 11px;
   line-height: 1.6;
@@ -232,20 +207,9 @@ span.coupon-code {
   display: none;
 }
 
-.notice-better-payment-black_friday_notice {
-  border-left-color: #3557FF;
-  padding: 10px;
-}
-
-.notice-better-payment-black_friday_notice .button {
-  margin-right: 10px;
-}
-
-.notice-better-payment-black_friday_notice .gift-icon {
-  font-size: 20px;
-  vertical-align: middle;
-}
-
+/*
+* Halloween Notice css
+*/
 #wpnotice-better-payment-review {
   padding: 15px;
 }
@@ -271,129 +235,166 @@ span.coupon-code {
   text-decoration: none;
 }
 
-/* Notice : Ends */
-/* Dashboard Settings Page : Starts */
-.better-payment .bp-tabs .tab__content {
-  display: block !important;
+/* Holiday Notice */
+#wpnotice-better-payment-holiday_notice {
+  border-left: 1px solid #c3c4c7;
+  padding: 10px 40px 10px 20px;
+  gap: 30px !important;
 }
 
-/* Dashboard Settings Page : Ends */
-/* Transaction Page : Starts */
-.better-payment .fix-style.button.bp-select-custom-button {
-  background: #fff;
-  border: 1px solid #CFD7E7 !important;
-  color: #9095A2;
-  font-weight: normal !important;
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper .bp-notice-action-button > a.button-primary,
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper .bp-notice-action-button > a.button-primary:focus,
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper .bp-notice-action-button > a.button-primary:hover {
+  background-color: #5626e7;
+  border-color: #5626e7;
+}
+
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper .bp-notice-action-button {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper .bp-notice-action-button .bp-notice-action-dismiss {
+  color: #5626e7;
+  font-size: 14px;
+}
+
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
 }
 
-.better-payment .fix-style.button.bp-select-custom-button:hover {
-  border: 1px solid #735EF8 !important;
-  color: #735EF8;
-}
-
-.better-payment .fix-style.button.bp-select-custom-button:hover svg path {
-  fill: #735EF8;
-}
-
-.better-payment .fix-style.button.bp-select-custom-button::before,
-.better-payment .fix-style.button.bp-select-custom-button::after {
-  background: unset;
-}
-
-.better-payment .bp-select-custom-button-wrap .checkbox input {
-  border: 1px solid #C0C3D3;
-  border-radius: 3px;
-  min-width: 15px;
-  height: 15px;
-}
-
-.better-payment .bp-select-custom-button-wrap {
-  position: relative;
-}
-
-.better-payment .bp-select-custom-button-dropdown .checkbox input:checked::before {
-  height: 20px;
-  width: 20px;
-}
-
-.better-payment .bp-select-custom-button-dropdown {
-  position: absolute;
-  right: 0;
-  /* left: -30%; */
-  left: 0;
-}
-
-.better-payment .email-recipient-field {
-  margin-bottom: 10px;
-}
-
-.better-payment .email-recipient-field-note {
-  color: #666;
-}
-
-.better-payment .single-transaction-view.bp-left-arrow-lite:before {
-  color: #597dfc;
-}
-
-.better-payment .page__title span a:hover .single-transaction-view.bp-left-arrow-lite:before {
-  color: #fff;
-}
-
-.better-payment .page__title span a.single-transaction-view-back-btn:before {
-  background: rgba(89, 125, 252, 0.1);
-}
-
-.better-payment .page__title span a.single-transaction-view-back-btn {
-  border: none;
-  background: rgba(89, 125, 252, 0.1);
-  border-radius: 5px;
-}
-
-.better-payment .better-payment-transaction-export {
-  padding: 20px 30px;
-  border: 0;
-  margin-left: 10px;
-}
-
-.better-payment .better-payment-transaction-reset {
-  margin-left: 20px;
-  padding: 20px 30px;
-  border: none;
-}
-.better-payment .better-payment-transaction-import-button.button {
-  margin-left: 10px;
-  padding: 0 20px;
-  height: 40px;
-}
-.better-payment .better-payment-transaction-import-wrap .file-cta,
-.better-payment .better-payment-transaction-import-wrap .file-name {
-  height: 3em;
-  display: flex;
-}
-.better-payment .transaction-table-wrapper .col__name p {
-  display: flex;
-  align-items: center;
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper {
+  align-items: start;
+  flex-direction: column;
   gap: 5px;
 }
-.better-payment .transaction-table-wrapper .imported-icon {
+
+#wpnotice-better-payment-holiday_notice .wpnotice-content-wrapper p {
   font-size: 15px;
-}
-.better-payment .transaction-table-wrapper .col__source img {
-  max-width: 100px;
-}
-.better-payment .font-bold {
-  font-weight: bold;
+  margin: 0;
 }
 
-/* Transaction Page : Ends */
-/* Transaction Details Page : Starts */
-.better-payment .transaction__info__wrap .source img {
-  max-width: 100px;
+.notice-better-payment-holiday_notice.is-dismissible .wpnotice-thumbnail-wrapper img {
+  width: auto !important;
+  max-width: 160px !important;
+  padding-left: 12px;
 }
 
-.better-payment .payment__info .paid_via_selected img {
-  max-width: 100px;
+@media screen and (max-width: 574px) {
+  #wpnotice-better-payment-holiday_notice {
+    display: none !important;
+  }
+}
+/* Notice : Ends */
+@media only screen and (max-width: 767px) {
+  .notice-better-payment-halloween_notice,
+  .notice-better-payment-black_friday_notice {
+    display: none !important;
+  }
+}
+/*
+* Black Friday / Cyber Monday 2026 Offer Notice css
+*/
+#wpnotice-better-payment-bp_bfcm2026_notice {
+  border-left-color: #5252dc;
+  padding: 10px 40px 14px 20px;
+  background-color: #fff;
 }
 
-/* Transaction Details Page : Ends */
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button > a.button-primary,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button > a.button-primary:hover,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button > a.button-primary:focus,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button > a.button-primary:focus-visible,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button > a.button-primary:active {
+  background-color: #5252dc;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0 16px;
+  min-height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+  box-shadow: none;
+  outline: none;
+  transform: none;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button .wpsp-notice-action-dismiss {
+  background: none;
+  border: none;
+  color: #424242;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: inline-block;
+  margin-left: 5px;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button .wpsp-notice-action-dismiss:hover,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button .wpsp-notice-action-dismiss:focus,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button .wpsp-notice-action-dismiss:focus-visible,
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .wpsp-notice-action-button .wpsp-notice-action-dismiss:active {
+  background: none;
+  color: #424242;
+  box-shadow: none;
+  outline: none;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  width: 100%;
+  flex-direction: column;
+  font-weight: 400;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper p {
+  font-size: 14px;
+  margin-top: 0;
+  padding-top: 0;
+  color: #424242;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .wpnotice-content-wrapper .bp-notice-emoji {
+  display: inline-block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: 0;
+  margin-right: -2px;
+  text-transform: none;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .notice-dismiss {
+  top: -1px;
+  right: 0;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .notice-dismiss:hover,
+#wpnotice-better-payment-bp_bfcm2026_notice .notice-dismiss:focus,
+#wpnotice-better-payment-bp_bfcm2026_notice .notice-dismiss:focus-visible,
+#wpnotice-better-payment-bp_bfcm2026_notice .notice-dismiss:active {
+  box-shadow: none;
+  outline: none;
+  background: none;
+}
+
+#wpnotice-better-payment-bp_bfcm2026_notice .notice-dismiss:before {
+  content: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjBfaV8xODFfMzM3NjYpIj4KPHBhdGggZD0iTTEwLjAwMDEgOS4wNDc3MkwxMy4zMzM0IDUuNzE0MzZMMTQuMjg1OCA2LjY2Njc0TDEwLjk1MjQgMTAuMDAwMUwxNC4yODU4IDEzLjMzMzRMMTMuMzMzNCAxNC4yODU4TDEwLjAwMDEgMTAuOTUyNUw2LjY2Njc0IDE0LjI4NThMNS43MTQzNiAxMy4zMzM0TDkuMDQ3NjkgMTAuMDAwMUw1LjcxNDM2IDYuNjY2NzRMNi42NjY3NCA1LjcxNDM2TDEwLjAwMDEgOS4wNDc3MloiIGZpbGw9IiMxNzE3MTciLz4KPC9nPgo8ZGVmcz4KPGZpbHRlciBpZD0iZmlsdGVyMF9pXzE4MV8zMzc2NiIgeD0iMCIgeT0iMCIgd2lkdGg9IjIwLjcxNDMiIGhlaWdodD0iMjAiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIi8+CjxmZU9mZnNldCBkeD0iMC43MTQyODYiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMC43MTQyODYiLz4KPGZlQ29tcG9zaXRlIGluMj0iaGFyZEFscGhhIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazI9Ii0xIiBrMz0iMSIvPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAxIDAgMCAwIDAgMSAwIDAgMCAwIDEgMCAwIDAgMC4wOCAwIi8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJzaGFwZSIgcmVzdWx0PSJlZmZlY3QxX2lubmVyU2hhZG93XzE4MV8zMzc2NiIvPgo8L2ZpbHRlcj4KPC9kZWZzPgo8L3N2Zz4K");
+}
+
+@media only screen and (max-width: 767px) {
+  #wpnotice-better-payment-bp_bfcm2026_notice {
+    display: none !important;
+  }
+}

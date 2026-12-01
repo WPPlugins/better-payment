@@ -3,15 +3,17 @@
 namespace Better_Payment\Lite\Admin\Elementor;
 
 use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\GatewaySecrets;
 use Better_Payment\Lite\Classes\Handler;
 use Better_Payment\Lite\Classes\Helper as ClassesHelper;
-use Better_Payment\Lite\Traits\Helper;
+use Better_Payment\Lite\Traits\Helper as TraitsHelper;
 use \Elementor\Controls_Manager as Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
+use Elementor\Plugin;
 use \Elementor\Repeater;
 use Elementor\Utils;
 use \Elementor\Widget_Base as Widget_Base;
@@ -30,7 +32,7 @@ if (!defined('ABSPATH')) {
  */
 class Better_Payment_Widget extends Widget_Base {
 
-    use Helper;
+    use TraitsHelper;
 
     private $better_payment_global_settings = [];
 
@@ -55,22 +57,26 @@ class Better_Payment_Widget extends Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Better Payment', 'better-payment' );
+        return esc_html__( 'Payment Form', 'better-payment' );
     }
 
     public function get_icon() {
-        return 'bp-icon bp-logo';
+        return 'bp-icon bp-payment-form';
+    }
+
+    public function get_categories() {
+        return ['better-payment'];
     }
 
     public function get_keywords() {
         return [
-            'payment', 'better-payment' ,'paypal', 'stripe', 'sell', 'donate', 'transaction', 'online-transaction', 'paystack'
+            'payment', 'better-payment', 'paypal', 'stripe', 'sell', 'donate', 'transaction', 'online-transaction', 'paystack', 'better payment'
         ];
     }
 
     public function get_custom_help_url()
     {
-        return 'https://wpdeveloper.com/docs-category/better-payment/';
+        return 'https://betterpayment.co/docs/';
     }
 
     public function get_style_depends() { 
@@ -84,6 +90,12 @@ class Better_Payment_Widget extends Widget_Base {
     protected function register_controls() {
         $this->better_payment_global_settings = DB::get_settings();
 
+        $is_edit_mode = Plugin::instance()->editor->is_edit_mode();
+
+        if ( $is_edit_mode && ( ! current_user_can('manage_options') ) ) {
+            $this->better_payment_global_settings = [];
+        }
+
         $this->start_controls_section(
             'better_payment_form_setting',
             [
@@ -92,7 +104,7 @@ class Better_Payment_Widget extends Widget_Base {
         );
         
         do_action('better_payment/elementor/editor/layouts_payment_settings_section', $this);
-
+        
         $this->add_control(
             'better_payment_form_layout',
             [
@@ -103,84 +115,7 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'better_payment_form_payment_type',
-            [
-                'label'      => esc_html__( 'Payment Type', 'better-payment' ),
-                'description' => esc_html__( 'Recurring payment is available for Stripe only at the moment!', 'better-payment' ),
-                'type'       => Controls_Manager::SELECT,
-                'default'    => 'one-time',
-                'options'    => [
-                    'one-time' => 'One Time',
-                    'recurring' => 'Recurring',
-                ],
-                'condition'   => [
-                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'better_payment_form_recurring_price_id',
-            [
-                'label'       => esc_html__( 'Price ID', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
-                'description' => sprintf( 
-                    __( '<p>Create a product from Stripe dashboard and <a href="%1$s" target="_blank">get the price id.</a></p>', 'better-payment' ), 
-                    esc_url('//wpdeveloper.com/docs-category/better-payment/'), 
-                ),
-                'placeholder' => 'price_G0FvDp6vZvdwRZ',
-                'label_block' => true,
-                'ai' => [
-                    'active' => false,
-                ],
-                'condition'   => [
-                    'better_payment_form_payment_type' => 'recurring',
-                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'better_payment_form_recurring_webhook_stripe_secret',
-            [
-                'label'       => esc_html__( 'Webhook Secret', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
-                'description' => sprintf( 
-                    __( '<p>Create a webhook endpoint from Stripe dashboard and <a href="%1$s" target="_blank">get the webhook secret.</a></p>', 'better-payment' ), 
-                    esc_url('//wpdeveloper.com/docs-category/better-payment/'), 
-                ),
-                'placeholder' => 'whsec_...',
-                'label_block' => true,
-                'ai' => [
-                    'active' => false,
-                ],
-                'condition'   => [
-                    'better_payment_form_payment_type' => 'recurring',
-                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'better_payment_form_recurring_webhook_stripe',
-            [
-                'type'        => Controls_Manager::RAW_HTML,
-                'raw' => sprintf( 
-                    __( '<p><a href="%1$s" target="_blank">Your webhook endpoint url »</a><br>%2$s</p>', 'better-payment' ), 
-                    esc_url('//wpdeveloper.com/docs-category/better-payment/'), 
-                    esc_url_raw( get_permalink( get_the_ID() ) . '?webhook-stripe=1' ) 
-                ),
-                'content_classes' => 'elementor-control-alert elementor-panel-alert elementor-panel-alert-info',
-                'ai' => [
-                    'active' => false,
-                ],
-                'condition'   => [
-                    'better_payment_form_payment_type' => 'recurring',
-                    'better_payment_form_layout!' => ['layout-1', 'layout-2', 'layout-3', 'layout-6-pro'],
-                ],
-            ]
-        );
+        do_action( 'better_payment/elementor/editor/pro_layout_payment_controls', $this );
 
         $this->add_control(
             'better_payment_form_payment_source',
@@ -191,6 +126,8 @@ class Better_Payment_Widget extends Widget_Base {
                 'options'    => [
                     'manual' => 'Manual',
                     'woocommerce' => 'WooCommerce',
+                    'fluentcart' => 'FluentCart',
+                    'stripe' => 'Stripe Product',
                 ],
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
@@ -198,10 +135,32 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_control( 'better_payment_form_payment_source_stripe_price_id', [
+            'label'       => __( 'Default Price ID', 'better-payment' ),
+            'description' => sprintf( 
+                /* translators: %1$s: Stripe price docs URL, %2$s: Stripe promotion code docs URL. */
+                __( '<p>Create a product from Stripe dashboard and <a href="%1$s" target="_blank">get the (default) price id.</a></p> <p>For coupons, create a <a href="%2$s" target="_blank">promotion code</a> and share its code, or tag a coupon with the metadata <code>better_payment_public</code> = <code>yes</code> to accept its ID. Make sure they are global or product independent.</p>', 'better-payment' ),
+                esc_url('//betterpayment.co/docs/retrieve-price-id-for-recurring-payments/'),
+                esc_url('//docs.stripe.com/payments/checkout/discounts')
+            ),
+            'type'        => Controls_Manager::TEXT,
+            'placeholder' => 'price_G0FvDp6vZvdwRZ',
+            'label_block' => true,
+            'ai' => [
+                'active' => false,
+            ],
+            'condition'   => [
+                'better_payment_form_payment_source' => 'stripe',
+                'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+            ],
+        ] );
+
         $this->add_control( 'better_payment_form_payment_source_notice', [
             'type'            => Controls_Manager::RAW_HTML,
+            /* translators: %1$s: WooCommerce plugin install URL. */
             'raw'             => sprintf( __( '<a href="%1$s" target="_blank"><strong>WooCommerce</strong></a> is not installed/activated on your site. Please install and activate <a href="%1$s" target="_blank"><strong>WooCommerce</strong></a> first.', 'better-payment' ), esc_url('plugin-install.php?s=woocommerce&tab=search&type=term') ),
-            'content_classes' => 'eael-warning',
+            'content_classes' => 'better-payment-warning',
+            // Layout 6 (Pro) has its own notice, registered with its product controls.
             'conditions' => [
                 'relation' => 'and',
                 'terms' => [
@@ -216,17 +175,13 @@ class Better_Payment_Widget extends Widget_Base {
                         'value' => 'layout-5-pro',
                     ],
                     [
-                        'relation' => 'or',
-                        'terms' => [
-                            [
-                                'name' => 'better_payment_form_payment_source',
-                                'value' => 'woocommerce' . ( ! class_exists('woocommerce') ? '' : 'exist' ),
-                            ],
-                            [
-                                'name' => 'better_payment_form_layout',
-                                'value' => 'layout-6-pro' . ( ! class_exists('woocommerce') ? '' : 'exist' ),
-                            ],
-                        ],
+                        'name' => 'better_payment_form_layout',
+                        'operator' => '!=',
+                        'value' => 'layout-6-pro',
+                    ],
+                    [
+                        'name' => 'better_payment_form_payment_source',
+                        'value' => 'woocommerce' . ( ! class_exists('woocommerce') ? '' : 'exist' ),
                     ],
                 ],
             ],
@@ -254,23 +209,64 @@ class Better_Payment_Widget extends Widget_Base {
             'placeholder' => __( 'Search By', 'better-payment' ),
             'conditions' => $this->payment_source_woo_conditions(),
             'separator' => 'after',
-            'default'     => __( '1', 'better-payment' ),
             'dynamic'     => [
                 'active' => false,
             ],
+            'condition' => [
+                'better_payment_form_layout' => ['layout-1', 'layout-2', 'layout-3'],
+            ],
         ] );
 
-        $this->add_control('better_payment_form_woocommerce_product_ids', [
-            'label' => esc_html__('Select Products', 'better-payment'),
+        do_action( 'better_payment/elementor/editor/pro_layout_product_controls', $this );
+
+        $this->add_control( 'better_payment_form_payment_source_fluentcart_notice', [
+            'type'            => Controls_Manager::RAW_HTML,
+            /* translators: %1$s: FluentCart plugin install URL. */
+            'raw'             => sprintf( __( '<a href="%1$s" target="_blank"><strong>FluentCart</strong></a> is not installed/activated on your site. Please install and activate <a href="%1$s" target="_blank"><strong>FluentCart</strong></a> first.', 'better-payment' ), esc_url('plugin-install.php?s=fluentcart&tab=search&type=term') ),
+            'content_classes' => 'better-payment-warning',
+            // Layout 6 (Pro) has its own notice, registered with its product controls.
+            'conditions' => [
+                'relation' => 'and',
+                'terms' => [
+                    [
+                        'name' => 'better_payment_form_layout',
+                        'operator' => '!=',
+                        'value' => 'layout-4-pro',
+                    ],
+                    [
+                        'name' => 'better_payment_form_layout',
+                        'operator' => '!=',
+                        'value' => 'layout-5-pro',
+                    ],
+                    [
+                        'name' => 'better_payment_form_layout',
+                        'operator' => '!=',
+                        'value' => 'layout-6-pro',
+                    ],
+                    [
+                        'name' => 'better_payment_form_payment_source',
+                        'value' => 'fluentcart' . ( ! function_exists('fluentCart') ? '' : 'exist' ),
+                    ],
+                ],
+            ],
+        ] );
+
+        $this->add_control( "better_payment_form_fluentcart_product_id", [
+            'label'       => __( 'Choose a FluentCart Product', 'better-payment' ),
             'type'        => 'better-payment-select2',
             'label_block' => true,
-            'multiple' => true,
+            'multiple'    => false,
             'source_name' => 'post_type',
-            'source_type' => 'product',
-            'condition' => [
-                'better_payment_form_layout' => ['layout-6-pro'],
+            'source_type' => 'fluent-products',
+            'conditions' => $this->payment_source_fluentcart_conditions(),
+            'separator' => 'after',
+            'dynamic'     => [
+                'active' => false,
             ],
-        ]);
+            'condition' => [
+                'better_payment_form_layout' => ['layout-1', 'layout-2', 'layout-3'],
+            ],
+        ] );
 
         $this->add_control(
             'better_payment_form_paypal_enable',
@@ -282,13 +278,14 @@ class Better_Payment_Widget extends Widget_Base {
                 'return_value' => 'yes',
                 'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_general_general_paypal']), //yes or no
                 'separator'    => 'before',
+                'condition' => $this->pro_layout_control_condition( 'better_payment_form_paypal_enable' ),
             ]
         );
 
         $this->add_control( 'better_payment_form_paypal_enable_notice', [
             'type'            => Controls_Manager::RAW_HTML,
             'raw'             => sprintf( __( 'Whoops! It seems like you haven\'t configured <b>PayPal (Business Email) Settings</b>. Make sure to configure these settings before you publish the form.', 'better-payment' ) ),
-            'content_classes' => 'eael-warning',
+            'content_classes' => 'better-payment-warning',
             'condition'       => [
                 'better_payment_form_paypal_enable' => 'yes',
                 'better_payment_paypal_business_email' => '',
@@ -307,15 +304,22 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_secret_key_fallback_controls( 'better_payment_stripe_secret_key', 'better_payment_stripe_secret_key_live' );
+
         $this->add_control( 'better_payment_form_stripe_enable_notice', [
             'type'            => Controls_Manager::RAW_HTML,
             'raw'             => sprintf( __( 'Whoops! It seems like you haven\'t configured <b>Stripe (Public and Secret Key) Settings</b>. Make sure to configure these settings before you publish the form.', 'better-payment' ) ),
-            'content_classes' => 'eael-warning',
+            'content_classes' => 'better-payment-warning',
             'conditions' => [
                 'relation' => 'and',
                 'terms' => [
                     [
-                    	'name' => 'better_payment_form_stripe_enable',
+                        'name' => 'better_payment_form_stripe_enable',
+                        'value' => 'yes',
+                    ],
+                    [
+                        'name' => 'better_payment_stripe_live_mode',
+                        'operator' => '!==',
                         'value' => 'yes',
                     ],
                     [
@@ -325,10 +329,36 @@ class Better_Payment_Widget extends Widget_Base {
                                 'name' => 'better_payment_stripe_public_key',
                                 'value' => '',
                             ],
+                            GatewaySecrets::missing_secret_condition( 'better_payment_stripe_secret_key' ),
+                        ],
+                    ],
+                ],
+            ],
+        ] );
+
+        $this->add_control( 'better_payment_form_stripe_enable_notice_live', [
+            'type'            => Controls_Manager::RAW_HTML,
+            'raw'             => sprintf( __( 'Whoops! It seems like you haven\'t configured <b>Stripe (Public and Secret Key) Settings</b>. Make sure to configure these settings before you publish the form.', 'better-payment' ) ),
+            'content_classes' => 'better-payment-warning',
+            'conditions' => [
+                'relation' => 'and',
+                'terms' => [
+                    [
+                        'name' => 'better_payment_form_stripe_enable',
+                        'value' => 'yes',
+                    ],
+                    [
+                        'name' => 'better_payment_stripe_live_mode',
+                        'value' => 'yes',
+                    ],
+                    [
+                        'relation' => 'or',
+                        'terms' => [
                             [
-                                'name' => 'better_payment_stripe_secret_key',
+                                'name' => 'better_payment_stripe_public_key_live',
                                 'value' => '',
                             ],
+                            GatewaySecrets::missing_secret_condition( 'better_payment_stripe_secret_key_live' ),
                         ],
                     ],
                 ],
@@ -344,18 +374,21 @@ class Better_Payment_Widget extends Widget_Base {
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
                 'default'      => ! empty( $this->better_payment_global_settings['better_payment_settings_general_general_paystack'] ) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_general_paystack']) : 'no', //yes or no
+                'condition' => $this->pro_layout_control_condition( 'better_payment_form_paystack_enable' ),
             ]
         );
+
+        $this->add_secret_key_fallback_controls( 'better_payment_paystack_secret_key' );
 
         $this->add_control( 'better_payment_form_paystack_enable_notice', [
             'type'            => Controls_Manager::RAW_HTML,
             'raw'             => sprintf( __( 'Whoops! It seems like you haven\'t configured <b>Paystack (Public and Secret Key) Settings</b>. Make sure to configure these settings before you publish the form.', 'better-payment' ) ),
-            'content_classes' => 'eael-warning',
+            'content_classes' => 'better-payment-warning',
             'conditions' => [
                 'relation' => 'and',
                 'terms' => [
                     [
-                    	'name' => 'better_payment_form_paystack_enable',
+                        'name' => 'better_payment_form_paystack_enable',
                         'value' => 'yes',
                     ],
                     [
@@ -365,10 +398,7 @@ class Better_Payment_Widget extends Widget_Base {
                                 'name' => 'better_payment_paystack_public_key',
                                 'value' => '',
                             ],
-                            [
-                                'name' => 'better_payment_paystack_secret_key',
-                                'value' => '',
-                            ],
+                            GatewaySecrets::missing_secret_condition( 'better_payment_paystack_secret_key' ),
                         ],
                     ],
                 ],
@@ -428,94 +458,94 @@ class Better_Payment_Widget extends Widget_Base {
                 'default'    => esc_html($better_payment_general_currency), //USD
                 'options'    => $better_payment_helper->get_currency_list(),
                 'conditions' => [
-					'relation' => 'or',
-					'terms' => [
-						[
-							'relation' => 'and',
-							'terms' => [
-								[
-									'name' => 'better_payment_form_paypal_enable',
-									'value' => 'yes',
-								],
-								[
-                                    'name' => 'better_payment_form_payment_source',
-                                    'value' => 'manual',
+                    'relation' => 'or',
+                    'terms' => [
+                        [
+                            'relation' => 'and',
+                            'terms' => [
+                                [
+                                    'name' => 'better_payment_form_paypal_enable',
+                                    'value' => 'yes',
                                 ],
-							],
-						],
-
-						[
-							'relation' => 'and',
-							'terms' => [
-								[
-									'name' => 'better_payment_form_stripe_enable',
-									'value' => 'yes',
-								],
                                 [
                                     'name' => 'better_payment_form_payment_source',
                                     'value' => 'manual',
                                 ],
-							],
-						],
+                            ],
+                        ],
 
                         [
-							'relation' => 'and',
-							'terms' => [
-								[
-									'name' => 'better_payment_form_paystack_enable',
-									'value' => 'yes',
-								],
+                            'relation' => 'and',
+                            'terms' => [
+                                [
+                                    'name' => 'better_payment_form_stripe_enable',
+                                    'value' => 'yes',
+                                ],
                                 [
                                     'name' => 'better_payment_form_payment_source',
                                     'value' => 'manual',
                                 ],
-							],
-						],
+                            ],
+                        ],
 
                         [
-							'relation' => 'and',
-							'terms' => [
-								[
-									'name' => 'better_payment_form_paypal_enable',
-									'value' => 'yes',
-								],
-								[
-                                    'name' => 'better_payment_form_currency_use_woocommerce',
-                                    'value' => '',
+                            'relation' => 'and',
+                            'terms' => [
+                                [
+                                    'name' => 'better_payment_form_paystack_enable',
+                                    'value' => 'yes',
                                 ],
-							],
-						],
+                                [
+                                    'name' => 'better_payment_form_payment_source',
+                                    'value' => 'manual',
+                                ],
+                            ],
+                        ],
 
-						[
-							'relation' => 'and',
-							'terms' => [
-								[
-									'name' => 'better_payment_form_stripe_enable',
-									'value' => 'yes',
-								],
+                        [
+                            'relation' => 'and',
+                            'terms' => [
+                                [
+                                    'name' => 'better_payment_form_paypal_enable',
+                                    'value' => 'yes',
+                                ],
                                 [
                                     'name' => 'better_payment_form_currency_use_woocommerce',
                                     'value' => '',
                                 ],
-							],
-						],
+                            ],
+                        ],
 
                         [
-							'relation' => 'and',
-							'terms' => [
-								[
-									'name' => 'better_payment_form_paystack_enable',
-									'value' => 'yes',
-								],
+                            'relation' => 'and',
+                            'terms' => [
+                                [
+                                    'name' => 'better_payment_form_stripe_enable',
+                                    'value' => 'yes',
+                                ],
                                 [
                                     'name' => 'better_payment_form_currency_use_woocommerce',
                                     'value' => '',
                                 ],
-							],
-						],
+                            ],
+                        ],
+
+                        [
+                            'relation' => 'and',
+                            'terms' => [
+                                [
+                                    'name' => 'better_payment_form_paystack_enable',
+                                    'value' => 'yes',
+                                ],
+                                [
+                                    'name' => 'better_payment_form_currency_use_woocommerce',
+                                    'value' => '',
+                                ],
+                            ],
+                        ],
                         
-					],
-				],
+                    ],
+                ],
             ]
         );
 
@@ -540,57 +570,45 @@ class Better_Payment_Widget extends Widget_Base {
             'better_payment_form_currency_notice',
             [
                 'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => sprintf( __( 'Supported by %sStripe%s only', 'better-payment' ), '<strong>', '</strong>' ),
-				'content_classes' => 'eael-warning',
+                /* translators: %1$s: opening <strong> tag, %2$s: closing </strong> tag. */
+                'raw'             => sprintf( __( 'Supported by %1$sStripe%2$s (and/or %1$sPaystack%2$s) only', 'better-payment' ), '<strong>', '</strong>' ),
+                'content_classes' => 'better-payment-warning',
                 'conditions' => [
-					'relation' => 'and',
-					'terms'    => [
-						[
-							'name'     => 'better_payment_form_paypal_enable',
-							'value'    => 'yes',
-						],
-						[
-							'relation' => 'or',
-							'terms'    => [
-								[
-									'name'     => 'better_payment_form_currency',
-									'value'    => 'AED',
-								],
-								[
-									'name'     => 'better_payment_form_currency',
-									'value'    => 'ZAR',
-								],
-                                [
-									'name'     => 'better_payment_form_currency',
-									'value'    => 'BGN',
-								],
-							],
-						]
-					],
-				]
+                    'relation' => 'and',
+                    'terms'    => [
+                        [
+                            'name'     => 'better_payment_form_paypal_enable',
+                            'value'    => 'yes',
+                        ],
+                        [
+                            'relation' => 'or',
+                            'terms'    => $this->get_paypal_unsupported_currencies_conditions(),
+                        ]
+                    ],
+                ]
             ]
         );
 
         $this->add_control(
-			'better_payment_form_currency_alignment',
-			[
-				'label' => esc_html__( 'Currency Alignment', 'better-payment' ),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__( 'Left', 'better-payment' ),
-						'icon' => 'eicon-text-align-left',
-					],
-					'right' => [
-						'title' => esc_html__( 'Right', 'better-payment' ),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-			]
-		);
+            'better_payment_form_currency_alignment',
+            [
+                'label' => esc_html__( 'Currency Alignment', 'better-payment' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'better-payment' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'better-payment' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+            ]
+        );
 
         $this->end_controls_section();
-
+    
         $this->form_element_settings();
         $this->paypal_form_setting();
         $this->stripe_form_setting();
@@ -610,6 +628,30 @@ class Better_Payment_Widget extends Widget_Base {
                 [
                     'name' => 'better_payment_form_payment_source',
                     'value' => 'woocommerce',
+                ],
+                [
+                    'name' => 'better_payment_form_layout',
+                    'operator' => '!=',
+                    'value' => 'layout-4-pro',
+                ],
+                [
+                    'name' => 'better_payment_form_layout',
+                    'operator' => '!=',
+                    'value' => 'layout-5-pro',
+                ],
+            ],
+        ];
+
+        return $conditions;
+    }
+
+    public function payment_source_fluentcart_conditions(){
+        $conditions = [
+            'relation' => 'and',
+            'terms' => [
+                [
+                    'name' => 'better_payment_form_payment_source',
+                    'value' => 'fluentcart',
                 ],
                 [
                     'name' => 'better_payment_form_layout',
@@ -739,6 +781,8 @@ class Better_Payment_Widget extends Widget_Base {
                     'primary_last_name'      => __( 'Last Name', 'better-payment' ),
                     'primary_email'     => __( 'Email', 'better-payment' ),
                     'primary_payment_amount'     => __( 'Payment Amount', 'better-payment' ),
+                    'primary_coupon_code'     => __( 'Coupon Code', 'better-payment' ),
+                    'primary_reference_number'     => __( 'Reference Number', 'better-payment' ),
                     'primary_none'     => __( 'None', 'better-payment' ),
                 ],
                 'label_block' => false,
@@ -773,7 +817,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
 				'type' => Controls_Manager::RAW_HTML,
 				'raw' => sprintf(
-					esc_html__( 'Field is hidden if payment source is WooCommerce or payment type is recurring or field dynamic value is enabled.', 'better-payment' ),
+					esc_html__( 'Field is hidden if payment source is WooCommerce or payment type is recurring/split payment or field dynamic value is enabled.', 'better-payment' ),
 				),
 				'content_classes' => 'elementor-descriptor',
                 'condition'    => [
@@ -850,7 +894,8 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'type'        => Controls_Manager::RAW_HTML,
                 'raw' => sprintf( 
-                    __( '<p><a href="%1$s" target="_blank">Sample url »</a><br>%1$s</p>', 'better-payment' ), 
+                    /* translators: %1$s: sample payment URL. */
+                    __( '<p class="better-payment-dynamic-value-info" style="word-break: break-word;"><a href="%1$s" target="_blank">Sample url »</a><br>%1$s</p>', 'better-payment' ), 
                     esc_url_raw( get_permalink( get_the_ID() ) . '?payment_amount=100' ) 
                 ),
                 'content_classes' => 'elementor-control-alert elementor-panel-alert elementor-panel-alert-info',
@@ -966,86 +1011,11 @@ class Better_Payment_Widget extends Widget_Base {
             'better_payment_field_name_required' => 'yes',
         ];
         
-        $form_fields_first_name_layout_4_5_6 = [
-            'better_payment_field_name_heading' => esc_html__( 'First name', 'better-payment' ),
-            'better_payment_field_name_placeholder' => esc_html__( 'First name', 'better-payment' ),
-            'better_payment_field_type' => 'text',
-            'better_payment_primary_field_type' => 'primary_first_name',
-            'better_payment_field_name_show' => 'yes',
-            'better_payment_field_name_required' => 'no',
-            'better_payment_field_name_display_inline' => 'inline-block',
-            'better_payment_field_name_display_inline_width' => [
-                'size' => '48',
-                'unit' => '%',
-            ],
-        ];
-
-        $form_fields_last_name_layout_4_5_6 = [
-            'better_payment_field_name_heading' => esc_html__( 'Last name', 'better-payment' ),
-            'better_payment_field_name_placeholder' => esc_html__( 'Last name', 'better-payment' ),
-            'better_payment_field_type' => 'text',
-            'better_payment_primary_field_type' => 'primary_last_name',
-            'better_payment_field_name_show' => 'yes',
-            'better_payment_field_name_required' => 'no',
-            'better_payment_field_name_display_inline' => 'inline-block',
-            'better_payment_field_name_display_inline_width' => [
-                'size' => '48',
-                'unit' => '%',
-            ],
-        ];
-
-        $form_field_email_layout_4_5_6 = [
-            'better_payment_field_name_heading' => esc_html__( 'Email', 'better-payment' ),
-            'better_payment_field_name_placeholder' => esc_html__( 'Enter your email', 'better-payment' ),
-            'better_payment_field_type' => 'email',
-            'better_payment_primary_field_type' => 'primary_email',
-            'better_payment_field_name_show' => 'yes',
-            'better_payment_field_name_required' => 'yes',
-        ];
-
-        $form_field_payment_amount_layout_4_5_6 = [
-            'better_payment_field_name_heading' => esc_html__( 'Amount', 'better-payment' ),
-            'better_payment_field_name_placeholder' => esc_html__( 'Other amount', 'better-payment' ),
-            'better_payment_field_type' => 'number',
-            'better_payment_primary_field_type' => 'primary_payment_amount',
-            'better_payment_field_name_show' => 'yes',
-            'better_payment_field_name_required' => 'yes',
-        ];
-
-        $form_field_payment_amount_layout_4_5_6_desc = [
-            'better_payment_field_name_heading' => esc_html__( 'Amount to pay', 'better-payment' ),
-            'better_payment_field_name_placeholder' => esc_html__( 'Other amount', 'better-payment' ),
-            'better_payment_field_type' => 'number',
-            'better_payment_primary_field_type' => 'primary_payment_amount',
-            'better_payment_field_name_show' => 'yes',
-            'better_payment_field_name_required' => 'yes',
-        ];
-
         $form_fields_defaults = [
             $form_fields_first_name,
             $form_fields_last_name,
             $form_field_email,
             $form_field_payment_amount,
-        ];
-
-        $form_fields_defaults_layout_4_5_6 = [
-            $form_fields_first_name_layout_4_5_6,
-            $form_fields_last_name_layout_4_5_6,
-            $form_field_email_layout_4_5_6,
-            $form_field_payment_amount_layout_4_5_6,
-        ];
-
-        $form_fields_defaults_layout_4_5_6_desc = [
-            $form_field_payment_amount_layout_4_5_6_desc,
-            $form_fields_first_name_layout_4_5_6,
-            $form_fields_last_name_layout_4_5_6,
-            $form_field_email_layout_4_5_6,
-        ];
-
-        $form_fields_defaults_layout_4_5_6_woo = [
-            $form_fields_first_name_layout_4_5_6,
-            $form_fields_last_name_layout_4_5_6,
-            $form_field_email_layout_4_5_6,
         ];
 
         $this->add_control(
@@ -1055,54 +1025,14 @@ class Better_Payment_Widget extends Widget_Base {
 				'type' => \Elementor\Controls_Manager::REPEATER,
 				'fields' => $form_fields_repeater->get_controls(),
 				'default' => $form_fields_defaults,
-				'title_field' => '{{{ better_payment_field_name_heading }}}',
+				'title_field' => '{{ better_payment_field_name_heading }}',
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
 			]
 		);
         
-        $this->add_control(
-			'better_payment_form_fields_layout_4_5_6',
-			[
-				'label' => esc_html__( 'Form Fields', 'better-payment' ),
-				'type' => \Elementor\Controls_Manager::REPEATER,
-				'fields' => $form_fields_repeater->get_controls(),
-				'default' => $form_fields_defaults_layout_4_5_6,
-				'title_field' => '{{{ better_payment_field_name_heading }}}',
-                'condition' => [
-                    'better_payment_form_layout' => ['layout-4-pro'],
-                ],
-			]
-		);
-        
-        $this->add_control(
-			'better_payment_form_fields_layout_4_5_6_desc',
-			[
-				'label' => esc_html__( 'Form Fields', 'better-payment' ),
-				'type' => \Elementor\Controls_Manager::REPEATER,
-				'fields' => $form_fields_repeater->get_controls(),
-				'default' => $form_fields_defaults_layout_4_5_6_desc,
-				'title_field' => '{{{ better_payment_field_name_heading }}}',
-                'condition' => [
-                    'better_payment_form_layout' => ['layout-5-pro'],
-                ],
-			]
-		);
-        
-        $this->add_control(
-			'better_payment_form_fields_layout_4_5_6_woo',
-			[
-				'label' => esc_html__( 'Form Fields', 'better-payment' ),
-				'type' => \Elementor\Controls_Manager::REPEATER,
-				'fields' => $form_fields_repeater->get_controls(),
-				'default' => $form_fields_defaults_layout_4_5_6_woo,
-				'title_field' => '{{{ better_payment_field_name_heading }}}',
-                'condition' => [
-                    'better_payment_form_layout' => ['layout-6-pro'],
-                ],
-			]
-		);
+        do_action( 'better_payment/elementor/editor/pro_layout_form_fields_controls', $this, $form_fields_repeater );
 
         $repeater = new Repeater();
 
@@ -1126,28 +1056,13 @@ class Better_Payment_Widget extends Widget_Base {
                 'return_value' => 'yes',
                 'default'      => 'no',
                 'condition' => [
-                    'better_payment_form_payment_source!' => 'woocommerce',
+                    'better_payment_form_payment_source!' => ['woocommerce', 'fluentcart'],
                     'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
-                    'better_payment_form_payment_type!' => 'recurring',
                 ],
             ]
         );
 
-        $this->add_control(
-            'better_payment_show_amount_list_layout_4_5_6',
-            [
-                'label'        => __( 'Show Amount List', 'better-payment' ),
-                'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __( 'Yes', 'better-payment' ),
-                'label_off'    => __( 'No', 'better-payment' ),
-                'return_value' => 'yes',
-                'default'      => 'yes',
-                'condition' => [
-                    'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
-                    'better_payment_form_payment_type!' => 'recurring',
-                ],
-            ]
-        );
+        do_action( 'better_payment/elementor/editor/pro_layout_amount_list_toggle_control', $this );
 
         $this->add_control(
             'better_payment_amount',
@@ -1169,47 +1084,16 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'fields'      => $repeater->get_controls(),
-                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
-                'condition'   => [
+                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{ better_payment_amount_val }}',
+                'condition'   => $this->pro_layout_control_condition( 'better_payment_amount', [
                     'better_payment_show_amount_list' => 'yes',
-                    'better_payment_form_payment_source!' => 'woocommerce',
-                    'better_payment_form_payment_type!' => 'recurring',
+                    'better_payment_form_payment_source!' => ['woocommerce', 'fluentcart'],
                     'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
-                ],
+                ] ),
             ]
         );
 
-        $this->add_control(
-            'better_payment_amount_layout_4_5_6',
-            [
-                'label'       => esc_html__( 'Amount List', 'better-payment' ),
-                'type'        => Controls_Manager::REPEATER,
-                'default'     => [
-                    [
-                        'better_payment_amount_val' => 10
-                    ],
-                    [
-                        'better_payment_amount_val' => 30
-                    ],
-                    [
-                        'better_payment_amount_val' => 50
-                    ],
-                    [
-                        'better_payment_amount_val' => 100
-                    ],
-                    [
-                        'better_payment_amount_val' => 500
-                    ],
-                ],
-                'fields'      => $repeater->get_controls(),
-                'title_field' => '<i class="{{ better_payment_amount_val }}" aria-hidden="true"></i> {{{ better_payment_amount_val }}}',
-                'condition'   => [
-                    'better_payment_show_amount_list_layout_4_5_6' => 'yes',
-                    'better_payment_form_payment_type!' => 'recurring',
-                    'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
-                ],
-            ]
-        );
+        do_action( 'better_payment/elementor/editor/pro_layout_amount_list_control', $this, $repeater );
 
         do_action('better_payment/elementor/editor/layouts_form_settings_amount_list_section', $this);
 
@@ -1291,35 +1175,7 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'better_payment_form_form_title_text',
-            [
-                'label'       => esc_html__( 'Form Title', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
-                'label_block' => true,
-                'ai' => [
-                    'active' => false,
-                ],
-                'condition' => [
-                    'better_payment_form_layout' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'better_payment_form_form_sub_title_text',
-            [
-                'label'       => esc_html__( 'Form Sub-Title', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
-                'label_block' => true,
-                'ai' => [
-                    'active' => false,
-                ],
-                'condition' => [
-                    'better_payment_form_layout' => ['layout-5-pro'],
-                ],
-            ]
-        );
+        do_action( 'better_payment/elementor/editor/pro_layout_form_title_controls', $this );
 
         $this->add_control(
             'better_payment_form_form_buttons_paypal_button_text',
@@ -1457,7 +1313,9 @@ class Better_Payment_Widget extends Widget_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_test_secret'] ),
+                // Never a global secret: control defaults reach every editor user (see GatewaySecrets).
+                'default'     => '',
+                'description' => __( 'Leave empty to use the key saved in Better Payment > Settings.', 'better-payment' ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -1496,7 +1354,9 @@ class Better_Payment_Widget extends Widget_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_secret'] ),
+                // Never a global secret: control defaults reach every editor user (see GatewaySecrets).
+                'default'     => '',
+                'description' => __( 'Leave empty to use the key saved in Better Payment > Settings.', 'better-payment' ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -1552,9 +1412,6 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
-        $bp_settings_paystack_live_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] : '';
-        $bp_settings_paystack_test_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] : '';
-        
         $this->add_control(
             'better_payment_paystack_secret_key',
             [
@@ -1565,7 +1422,9 @@ class Better_Payment_Widget extends Widget_Base {
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_paystack_live ? esc_html( $bp_settings_paystack_live_secret ) : esc_html( $bp_settings_paystack_test_secret ),
+                // Never a global secret: control defaults reach every editor user (see GatewaySecrets).
+                'default'     => '',
+                'description' => __( 'Leave empty to use the key saved in Better Payment > Settings.', 'better-payment' ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -1630,7 +1489,8 @@ class Better_Payment_Widget extends Widget_Base {
             ],
         ]);
 
-        $default_subject = !empty($this->better_payment_global_settings['better_payment_settings_general_email_subject']) ? esc_html__($this->better_payment_global_settings['better_payment_settings_general_email_subject'], 'better-payment') : sprintf(__('Better Payment transaction on %s', 'better-payment'), esc_html(get_option('blogname')));
+        /* translators: %s: site name. */
+        $default_subject = !empty($this->better_payment_global_settings['better_payment_settings_general_email_subject']) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_email_subject']) : sprintf(__('Better Payment transaction on %s', 'better-payment'), esc_html(get_option('blogname')));
 
         $this->add_control('better_payment_email_subject', [
             'label' => __('Subject', 'better-payment'),
@@ -1797,7 +1657,8 @@ class Better_Payment_Widget extends Widget_Base {
 			'label' => __( 'Customer', 'better-payment' ),
 		] );
 
-        $default_subject = !empty($this->better_payment_global_settings['better_payment_settings_general_email_subject_customer']) ? esc_html__($this->better_payment_global_settings['better_payment_settings_general_email_subject_customer'], 'better-payment') : sprintf(__('Better Payment transaction on %s', 'better-payment'), esc_html(get_option('blogname')));
+        /* translators: %s: site name. */
+        $default_subject = !empty($this->better_payment_global_settings['better_payment_settings_general_email_subject_customer']) ? esc_html($this->better_payment_global_settings['better_payment_settings_general_email_subject_customer']) : sprintf(__('Better Payment transaction on %s', 'better-payment'), esc_html(get_option('blogname')));
 
         $this->add_control('better_payment_email_subject_customer', [
             'label' => __('Subject', 'better-payment'),
@@ -1820,14 +1681,48 @@ class Better_Payment_Widget extends Widget_Base {
         ]);
 
         $this->add_control(
+			'better_payment_form_email_attachment_pdf_show',
+			[
+				'label'        => __('PDF Attachment?', 'better-payment'),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => '',
+				'label_on'     => __('Yes', 'better-payment'),
+				'label_off'    => __('No', 'better-payment'),
+				'return_value' => 'yes',
+			]
+		);
+
+        $this->add_control(
             'better_payment_form_email_attachment',
             [
                 'label' => __('Attachment', 'better-payment'),
-                'description' => __('Allowed file types: jpg, jpeg, png, pdf ', 'better-payment'),
+                'description' => __('Allowed file types: jpg, jpeg, png', 'better-payment'),
                 'type' => Controls_Manager::MEDIA,
                 'label_block' => true,
                 'ai' => [
                     'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_form_email_attachment_pdf_show!' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_email_attachment_pdf',
+            [
+                'label' => __('PDF', 'better-payment'),
+                'description' => __('Allowed file types: pdf', 'better-payment'),
+                'type' => Controls_Manager::MEDIA,
+                'media_types' => [
+                    'application/pdf'
+				],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_form_email_attachment_pdf_show' => 'yes',
                 ],
             ]
         );
@@ -1921,6 +1816,10 @@ class Better_Payment_Widget extends Widget_Base {
                             'name'  => 'better_payment_form_paypal_enable',
                             'value' => 'yes',
                         ],
+                        [
+                            'name'  => 'better_payment_form_paystack_enable',
+                            'value' => 'yes',
+                        ],
                     ],
                 ]
             ]
@@ -1936,27 +1835,39 @@ class Better_Payment_Widget extends Widget_Base {
         );
 
         $this->add_control(
-            'better_payment_form_success_message_heading',
+            'better_payment_form_success_message_content',
             [
-                'label'       => __( 'Heading Message Text', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
-                'default'     => __( 'Payment Successful', 'better-payment' ),
-                'dynamic'     => [
-                    'active' => true,
-                ],
-                'label_block' => true,
-                'ai' => [
-                    'active' => false,
-                ],
+                'label'       => esc_html__( 'Content', 'better-payment' ),
+                'type'        => Controls_Manager::HEADING,
+                'separator'    => 'before',
             ]
         );
+
+        $this->add_control('better_payment_form_success_message_heading', [
+            'label' => __('Heading', 'better-payment'),
+            'type' => Controls_Manager::TEXTAREA,
+            'default' => __('You paid', 'better-payment') . ' [currency_symbol][amount] ' . __('to', 'better-payment') . ' [store_name]',
+            'placeholder' => __('You paid', 'better-payment') . ' [currency_symbol][amount] ' . __('to', 'better-payment') . ' [store_name]',
+            'description' => __('Use shortcode like', 'better-payment') . ' [currency_symbol], [amount], [store_name] ' . __('to customize your message.', 'better-payment') . ' ' . __('eg:', 'better-payment') . ' ' . __('You paid', 'better-payment') . ' [currency_symbol][amount] ' . __('to', 'better-payment') . ' [store_name] ' . __('for your order.', 'better-payment'),
+            'render_type' => 'none',
+        ]);
+
+        $this->add_control('better_payment_form_success_message_sub_heading', [
+            'label' => __('Sub Heading', 'better-payment'),
+            'type' => Controls_Manager::TEXTAREA,
+            'default' => __('Payment confirmation email will be sent to', 'better-payment') . ' [customer_email]',
+            'placeholder' => __('Payment confirmation email will be sent to', 'better-payment') . ' [customer_email]',
+            'description' =>  __('Payment confirmation email will be sent to', 'better-payment') . ' [customer_email]',
+            'render_type' => 'none',
+        ]);
 
         $this->add_control(
             'better_payment_form_success_message_transaction',
             [
-                'label'       => __( 'Transaction Text', 'better-payment' ),
+                'label'       => __( 'Transaction', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
-                'default'     => __( 'Transaction Number', 'better-payment' ),
+                'default'     => __( 'Transaction ID', 'better-payment' ),
+                'placeholder' => __( 'Transaction ID', 'better-payment' ),
                 'dynamic'     => [
                     'active' => true,
                 ],
@@ -1970,9 +1881,10 @@ class Better_Payment_Widget extends Widget_Base {
         $this->add_control(
             'better_payment_form_success_message_thanks',
             [
-                'label'       => __( 'Thanks Text', 'better-payment' ),
+                'label'       => __( 'Thank You', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
                 'default'     => __( 'Thank you for your payment', 'better-payment' ),
+                'placeholder' => __( 'Thank you for your payment', 'better-payment' ),
                 'dynamic'     => [
                     'active' => true,
                 ],
@@ -1983,12 +1895,160 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'better_payment_form_success_message_amount_text',
+            [
+                'label'       => __( 'Amount', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Amount', 'better-payment' ),
+                'placeholder' => __( 'Amount', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_success_message_currency_text',
+            [
+                'label'       => __( 'Currency', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Currency', 'better-payment' ),
+                'placeholder' => __( 'Currency', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_success_message_pay_method_text',
+            [
+                'label'       => __( 'Payment Method', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Payment Method', 'better-payment' ),
+                'placeholder' => __( 'Payment Method', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        // The thank-you page's "Payment Type" row is printed only by Pro's payment types, so its
+        // text control is Pro's and lands here (`payment_form_pay_type_text_control`).
+        do_action( 'better_payment/elementor/editor/success_message_pay_method_text_after', $this );
+
+        $this->add_control(
+            'better_payment_form_success_message_merchant_details_text',
+            [
+                'label'       => __( 'Merchant Details', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Merchant Details', 'better-payment' ),
+                'placeholder' => __( 'Merchant Details', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_success_message_paid_amount_text',
+            [
+                'label'       => __( 'Paid Amount', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Paid Amount', 'better-payment' ),
+                'placeholder' => __( 'Paid Amount', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_success_message_purchase_details_text',
+            [
+                'label'       => __( 'Purchase Details', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Purchase Details', 'better-payment' ),
+                'placeholder' => __( 'Purchase Details', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_success_message_print_btn_text',
+            [
+                'label'       => __( 'Print', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Print', 'better-payment' ),
+                'placeholder' => __( 'Print', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_success_message_view_details_btn_text',
+            [
+                'label'       => __( 'View Details', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'View Details', 'better-payment' ),
+                'placeholder' => __( 'View Details', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control( 'better_payment_form_success_page_view_details_url', [
+			'type'          => Controls_Manager::URL,
+			'label'         => __( 'User Dashboard URL', 'better-payment' ),
+			'show_external' => false,
+			'placeholder'   => __( 'eg. https://example.com/custom-page/', 'better-payment' ),
+			'description'   => __( 'Please enter the page url where <strong>User Dashboard</strong> widget is used.', 'better-payment' ),
+		] );
+
         $this->add_control( 'better_payment_form_success_page_url', [
 			'type'          => Controls_Manager::URL,
 			'label'         => __( 'Custom Redirect URL', 'better-payment' ),
 			'show_external' => false,
-			'placeholder'   => __( 'eg. https://your-link.com/custom-page/', 'better-payment' ),
-			'description'   => __( 'Please note that only your current domain is allowed here to keep your site secure.', 'better-payment' ),
+			'placeholder'   => __( 'eg. https://example.com/custom-page/', 'better-payment' ),
+			'description'   => __( 'Payers are sent to this page after a successful payment.', 'better-payment' ),
 		] );
 
         $this->end_controls_section();
@@ -2010,6 +2070,10 @@ class Better_Payment_Widget extends Widget_Base {
                             'name'  => 'better_payment_form_paypal_enable',
                             'value' => 'yes',
                         ],
+                        [
+                            'name'  => 'better_payment_form_paystack_enable',
+                            'value' => 'yes',
+                        ],
                     ],
                 ]
             ]
@@ -2029,7 +2093,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'label'       => __( 'Heading Message Text', 'better-payment' ),
                 'type'        => Controls_Manager::TEXT,
-                'default'     => __( 'Payment Failed', 'better-payment' ),
+                'default'     => __( 'Payment Failed!', 'better-payment' ),
                 'dynamic'     => [
                     'active' => true,
                 ],
@@ -2040,12 +2104,87 @@ class Better_Payment_Widget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'better_payment_form_error_message_sub_heading',
+            [
+                'label'       => __( 'Sub Heading Message Text', 'better-payment' ),
+                'type'        => Controls_Manager::TEXTAREA,
+                'default'     => __( 'Your payment has failed. Please check your payment details', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_error_message_transaction_id_text',
+            [
+                'label'       => __( 'Transaction ID Text', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'Transaction ID', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_error_details_button_switch',
+            [
+                'label'        => __( 'Show Details Button', 'better-payment' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'Show', 'better-payment' ),
+                'label_off'    => __( 'Hide', 'better-payment' ),
+                'return_value' => 'yes',
+                'default'      => 'no',
+                'separator'    => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'better_payment_form_error_details_button_text',
+            [
+                'label'       => __( 'View Details', 'better-payment' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __( 'View Details', 'better-payment' ),
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'better_payment_form_error_details_button_switch' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control( 'better_payment_form_error_details_page_url', [
+			'type'          => Controls_Manager::URL,
+			'label'         => __( 'User Dashboard URL', 'better-payment' ),
+			'show_external' => false,
+			'placeholder'   => __( 'eg. https://example.com/custom-page/', 'better-payment' ),
+            'condition' => [
+                'better_payment_form_error_details_button_switch' => 'yes',
+            ],
+            'description'   => __( 'Please enter the page url where <strong>User Dashboard</strong> widget is used.', 'better-payment' ),
+		] );
+
         $this->add_control( 'better_payment_form_error_page_url', [
 			'type'          => Controls_Manager::URL,
 			'label'         => __( 'Custom Redirect URL', 'better-payment' ),
 			'show_external' => false,
-			'placeholder'   => __( 'eg. https://your-link.com/custom-page/', 'better-payment' ),
-			'description'   => __( 'Please note that only your current domain is allowed here to keep your site secure.', 'better-payment' ),
+			'placeholder'   => __( 'eg. https://example.com/custom-page/', 'better-payment' ),
+			'description'   => __( 'Payers are sent to this page after a failed payment.', 'better-payment' ),
 		] );
 
         $this->end_controls_section();
@@ -2075,7 +2214,14 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'     => 'better_payment_form_sidebar_background',
                 'types'    => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section, {{WRAPPER}} .better-payment .transaction-details-wrap, {{WRAPPER}} .better-payment .donation-image-wrap, {{WRAPPER}} .better-payment .order-details-wrap',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_background', '{{WRAPPER}} .better-payment .dynamic-amount-section' ),
+                'fields_options' => [
+                    'color' => [
+                        'selectors' => [
+                            '{{SELECTOR}}' => 'background-color: {{VALUE}}; background-image: none;',
+                        ],
+                    ],
+                ],
             ]
         );
 
@@ -2085,12 +2231,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Margin', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_margin', [
                     '{{WRAPPER}} .better-payment .dynamic-amount-section' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .transaction-details-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-image-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .order-details-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
                 'separator'  => 'before',
             ]
         );
@@ -2101,12 +2244,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_padding', [
                     '{{WRAPPER}} .better-payment .dynamic-amount-section-inner.p-6' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .better-payment .transaction-details-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .better-payment .donation-image-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .better-payment .order-details-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
+                ] ),
             ]
         );
 
@@ -2117,12 +2257,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'type'       => Controls_Manager::DIMENSIONS,
                 'separator'  => 'before',
                 'size_units' => [ 'px' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_border_radius', [
                     '{{WRAPPER}} .better-payment .dynamic-amount-section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .transaction-details-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-image-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .order-details-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -2130,7 +2267,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'better_payment_form_sidebar_border',
-                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section, {{WRAPPER}} .better-payment .transaction-details-wrap, {{WRAPPER}} .better-payment .donation-image-wrap, {{WRAPPER}} .better-payment .order-details-wrap',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_border', '{{WRAPPER}} .better-payment .dynamic-amount-section' ),
             ]
         );
 
@@ -2138,7 +2275,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'better_payment_form_sidebar_box_shadow',
-                'selector' => '{{WRAPPER}} .better-payment .dynamic-amount-section, {{WRAPPER}} .better-payment .transaction-details-wrap, {{WRAPPER}} .better-payment .donation-image-wrap, {{WRAPPER}} .better-payment .order-details-wrap',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_box_shadow', '{{WRAPPER}} .better-payment .dynamic-amount-section' ),
             ]
         );
 
@@ -2174,11 +2311,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_title_color', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-title' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .order-details-wrap .title' => 'color: {{VALUE}}',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2190,7 +2325,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title, {{WRAPPER}} .transaction-details-wrap .transaction-details-header-title, {{WRAPPER}} .order-details-wrap .title',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_text_title_typography', '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' ),
                 'separator' => 'after',
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
@@ -2204,11 +2339,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Margin', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_title_margin', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .order-details-wrap .title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2221,11 +2354,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_title_padding', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .order-details-wrap .title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2250,10 +2381,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_sub_title_color', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph' => 'color: {{VALUE}}',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
@@ -2265,7 +2395,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_sub_title_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title, {{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_text_sub_title_typography', '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
@@ -2278,10 +2408,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Margin', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_sub_title_margin', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
@@ -2294,10 +2423,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_sub_title_padding', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-sub-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .transaction-details-wrap .transaction-details-header-paragraph' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro', 'layout-6-pro'],
                 ],
@@ -2322,12 +2450,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_amount_title_color', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'color: {{VALUE}}',
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount a' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-text' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .order-details-wrap .total-amount-text' => 'color: {{VALUE}}',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2339,7 +2465,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount, {{WRAPPER}} .transaction-details-wrap .total-amount-text, {{WRAPPER}} .order-details-wrap .total-amount-text',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_text_amount_typography', '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2352,11 +2478,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Margin', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_amount_margin', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .order-details-wrap .total-amount-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2369,11 +2493,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_amount_padding', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .order-details-wrap .total-amount-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2398,12 +2520,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_amount_summary_color', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number span' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .order-details-wrap .total-amount-number' => 'color: {{VALUE}}',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2415,7 +2534,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_sidebar_text_amount_summary_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary, {{WRAPPER}} .transaction-details-wrap .total-amount-number, {{WRAPPER}} .transaction-details-wrap .total-amount-number span, {{WRAPPER}} .order-details-wrap .total-amount-number',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_sidebar_text_amount_summary_typography', '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2428,11 +2547,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Margin', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_amount_summary_margin', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .order-details-wrap .total-amount-number' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2445,11 +2562,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_sidebar_text_amount_summary_padding', [
                     '{{WRAPPER}} .dynamic-amount-section-inner .bp-dynamic-amount-section-amount-summary' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .transaction-details-wrap .total-amount-number' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .order-details-wrap .total-amount-number' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
+                ] ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2463,7 +2578,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
                 'condition' => [
-                    'better_payment_form_layout!' => ['layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
+                    'better_payment_form_layout!' => ['layout-1', 'layout-4-pro', 'layout-5-pro', 'layout-6-pro'],
                 ],
             ],
         );
@@ -2555,7 +2670,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'     => 'better_payment_form_container_background',
                 'types'    => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .better-payment .form-content-section, {{WRAPPER}} .better-payment .general-form-wrap, {{WRAPPER}} .better-payment .donation-form-wrap, {{WRAPPER}} .better-payment .woo-form-wrap',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_container_background', '{{WRAPPER}} .better-payment .form-content-section' ),
             ]
         );
 
@@ -2565,12 +2680,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Margin', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_container_margin', [
                     '{{WRAPPER}} .better-payment .form-content-section' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -2580,12 +2692,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => esc_html__( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_container_padding', [
                     '{{WRAPPER}} .better-payment .form-content-section-inner.p-6' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .better-payment .general-form-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-                ],
+                ] ),
             ]
         );
 
@@ -2596,12 +2705,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'type'       => Controls_Manager::DIMENSIONS,
                 'separator'  => 'before',
                 'size_units' => [ 'px' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_container_border_radius', [
                     '{{WRAPPER}} .better-payment .form-content-section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -2609,7 +2715,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'better_payment_form_container_border',
-                'selector' => '{{WRAPPER}} .better-payment .form-content-section, {{WRAPPER}} .better-payment .general-form-wrap, {{WRAPPER}} .better-payment .donation-form-wrap, {{WRAPPER}} .better-payment .woo-form-wrap',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_container_border', '{{WRAPPER}} .better-payment .form-content-section' ),
             ]
         );
 
@@ -2617,7 +2723,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'better_payment_form_container_box_shadow',
-                'selector' => '{{WRAPPER}} .better-payment .form-content-section, {{WRAPPER}} .better-payment .general-form-wrap, {{WRAPPER}} .better-payment .donation-form-wrap, {{WRAPPER}} .better-payment .woo-form-wrap',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_container_box_shadow', '{{WRAPPER}} .better-payment .form-content-section' ),
             ]
         );
 
@@ -2639,12 +2745,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Background Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_bg', [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'background-color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -2654,13 +2757,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Text Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_text_color', [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'color: {{VALUE}}',
                     '{{WRAPPER}} .better-payment .form-content-section .payment-method-checkbox' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
         
@@ -2670,12 +2770,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Placeholder Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_placeholder_color', [
                     '{{WRAPPER}} .better-payment .form-content-section input::placeholder' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input::placeholder' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input::placeholder' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input::placeholder' => 'color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -2696,12 +2793,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_spacing', [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -2711,12 +2805,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => __( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_padding', [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -2738,12 +2829,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_text_indent', [
                     '{{WRAPPER}} .form-content-section input' => 'text-indent: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .general-form-wrap input' => 'text-indent: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'text-indent: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'text-indent: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -2761,20 +2849,11 @@ class Better_Payment_Widget extends Widget_Base {
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
                 'description' => __( 'Set width for all input fields. Not applicable if the field is set to display inline (<b>Content => Form Settings => Form Fields (Repeater) => Display Inline?</b>)', 'better-payment' ),
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_width', [
                     '{{WRAPPER}} .better-payment .form-content-section input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="text"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="email"]' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="number"]' => 'width: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -2791,20 +2870,11 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_height', [
                     '{{WRAPPER}} .better-payment .form-content-section input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
                     '{{WRAPPER}} .better-payment .form-content-section input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="text"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="email"]' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input[type="number"]' => 'height: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -2815,7 +2885,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'       => __( 'Border', 'better-payment' ),
                 'placeholder' => '1px',
                 'default'     => '1px',
-                'selector'    => '{{WRAPPER}} .better-payment .form-content-section input, {{WRAPPER}} .better-payment .general-form-wrap input, {{WRAPPER}} .better-payment .donation-form-wrap input, {{WRAPPER}} .better-payment .woo-form-wrap input',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_input_border', '{{WRAPPER}} .better-payment .form-content-section input' ),
             ]
         );
 
@@ -2825,12 +2895,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => __( 'Border Radius', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_input_radius', [
                     '{{WRAPPER}} .better-payment .form-content-section input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
                 'separator'  => 'after',
             ]
         );
@@ -2840,7 +2907,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_input_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .better-payment .form-content-section input, {{WRAPPER}} .better-payment .general-form-wrap input, {{WRAPPER}} .better-payment .donation-form-wrap input, {{WRAPPER}} .better-payment .woo-form-wrap input',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_input_typography', '{{WRAPPER}} .better-payment .form-content-section input' ),
             ]
         );
 
@@ -2848,7 +2915,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'      => 'better_payment_form_fields_input_box_shadow',
-                'selector'  => '{{WRAPPER}} .better-payment .form-content-section input, {{WRAPPER}} .better-payment .general-form-wrap input, {{WRAPPER}} .better-payment .donation-form-wrap input, {{WRAPPER}} .better-payment .woo-form-wrap input',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_input_box_shadow', '{{WRAPPER}} .better-payment .form-content-section input' ),
             ]
         );
 
@@ -2881,7 +2948,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'        => 'better_payment_form_fields_payment_method_border_active',
                 'label'       => __( 'Border', 'better-payment' ),
-                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox.active, {{WRAPPER}} .better-payment .payment-form-layout-1 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .payment-form-layout-2 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .general-form-wrap .payment-method-items input:checked + .payment-method-image-wrap, {{WRAPPER}} .better-payment .woo-form-wrap .payment-method-items input:checked + .payment-option',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_payment_method_border_active', '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox.active, {{WRAPPER}} .better-payment .payment-form-layout-1 .payment-method-checkbox.single-item.active, {{WRAPPER}} .better-payment .payment-form-layout-2 .payment-method-checkbox.single-item.active' ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -2905,7 +2972,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'        => 'better_payment_form_fields_payment_method_border_inactive',
                 'label'       => __( 'Border', 'better-payment' ),
-                'selector'    => '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox, {{WRAPPER}} .better-payment .general-form-wrap .payment-method-items .payment-method-image-wrap, {{WRAPPER}} .better-payment .woo-form-wrap .payment-method-items .payment-option',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_payment_method_border_inactive', '{{WRAPPER}} .better-payment .payment-form-layout-3 .payment-method-checkbox' ),
                 'condition' => [
                     'better_payment_form_layout!' => ['layout-5-pro'],
                 ],
@@ -3043,12 +3110,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_width', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'width: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3065,12 +3129,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_height', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'height: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'height: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3091,12 +3152,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_spacing', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3115,12 +3173,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Background Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_normal_bg', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'background-color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3130,12 +3185,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Text Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_normal_text_color', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3154,12 +3206,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Background Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_selected_bg', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount input:checked + .text' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount input:checked + .text' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount input:checked + .text' => 'background-color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3169,12 +3218,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Text Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_selected_text_color', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group input[type="radio"].bp-form__control:checked ~ label' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount input:checked + .text' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount input:checked + .text' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount input:checked + .text' => 'color: {{VALUE}}',
-                ]
+                ] )
             ]
         );
 
@@ -3189,7 +3235,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'       => __( 'Border', 'better-payment' ),
                 'placeholder' => '1px',
                 'default'     => '1px',
-                'selector'    => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label, {{WRAPPER}} .better-payment .general-form-wrap .payment-amount input:checked + .text, {{WRAPPER}} .better-payment .donation-form-wrap .payment-amount input:checked + .text, {{WRAPPER}} .better-payment .woo-form-wrap .payment-amount input:checked + .text',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_amount_border', '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' ),
                 'separator'   => 'before',
             ]
         );
@@ -3200,12 +3246,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => __( 'Border Radius', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_fields_amount_border_radius', [
                     '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -3214,7 +3257,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_fields_amount_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label, {{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_amount_typography', '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' ),
                 'separator' => 'before',
             ]
         );
@@ -3223,7 +3266,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'      => 'better_payment_form_fields_amount_box_shadow',
-                'selector'  => '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label, {{WRAPPER}} .better-payment .general-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .donation-form-wrap .payment-amount .text, {{WRAPPER}} .better-payment .woo-form-wrap .payment-amount .text',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_fields_amount_box_shadow', '{{WRAPPER}} .payment-form-layout .bp-payment-amount-wrap .bp-form__group label' ),
             ]
         );
 
@@ -3252,12 +3295,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_width', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'flex: none;width: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3276,12 +3316,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Background Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_normal_bg', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'background-color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'background-color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'background-color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'background: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3291,12 +3328,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Text Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_normal_text_color', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'color: {{VALUE}} !important',
-                ],
+                ] ),
             ]
         );
 
@@ -3306,7 +3340,7 @@ class Better_Payment_Widget extends Widget_Base {
                 'name'     => 'better_payment_form_button_normal_border',
                 'label'    => __( 'Border', 'better-payment' ),
                 'default'  => '1px',
-                'selector' => '{{WRAPPER}} .better-payment .payment-form-layout .button, {{WRAPPER}} .better-payment .general-form-wrap .button, {{WRAPPER}} .better-payment .donation-form-wrap .button, {{WRAPPER}} .better-payment .woo-form-wrap .button',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_button_normal_border', '{{WRAPPER}} .better-payment .payment-form-layout .button' ),
             ]
         );
 
@@ -3316,12 +3350,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => __( 'Border Radius', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_normal_border_radius', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -3331,12 +3362,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'      => __( 'Padding', 'better-payment' ),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_normal_padding', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
+                ] ),
             ]
         );
 
@@ -3353,12 +3381,9 @@ class Better_Payment_Widget extends Widget_Base {
                     ],
                 ],
                 'size_units' => [ 'px', 'em', '%' ],
-                'selectors'  => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_normal_margin', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button' => 'margin-top: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button' => 'margin-top: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button' => 'margin-top: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button' => 'margin-top: {{SIZE}}{{UNIT}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3367,7 +3392,7 @@ class Better_Payment_Widget extends Widget_Base {
             [
                 'name'      => 'better_payment_form_button_normal_typography',
                 'label'     => __( 'Typography', 'better-payment' ),
-                'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button, {{WRAPPER}} .better-payment .general-form-wrap .button, {{WRAPPER}} .better-payment .donation-form-wrap .button, {{WRAPPER}} .better-payment .woo-form-wrap .button',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_button_normal_typography', '{{WRAPPER}} .better-payment .payment-form-layout .button' ),
                 'separator' => 'before',
             ]
         );
@@ -3376,7 +3401,7 @@ class Better_Payment_Widget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'      => 'better_payment_form_button_normal_box_shadow',
-                'selector'  => '{{WRAPPER}} .better-payment .payment-form-layout .button, {{WRAPPER}} .better-payment .general-form-wrap .button, {{WRAPPER}} .better-payment .donation-form-wrap .button, {{WRAPPER}} .better-payment .woo-form-wrap .button',
+                'selector' => $this->pro_layout_selector( 'better_payment_form_button_normal_box_shadow', '{{WRAPPER}} .better-payment .payment-form-layout .button' ),
             ]
         );
 
@@ -3395,13 +3420,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Background Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_hover_bg', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button:hover' => 'background-color: {{VALUE}} !important',
                     '{{WRAPPER}} .better-payment .payment-form-layout.payment-form-layout-3 .button:hover' => 'background-color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button:hover' => 'background-color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button:hover' => 'background-color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button:hover' => 'background-color: {{VALUE}} !important',
-                ],
+                ] ),
             ]
         );
 
@@ -3411,13 +3433,10 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Text Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_hover_text_color', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button:hover' => 'color: {{VALUE}} !important',
                     '{{WRAPPER}} .better-payment .payment-form-layout.payment-form-layout-3 .button:hover' => 'color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button:hover' => 'color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button:hover' => 'color: {{VALUE}} !important',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button:hover' => 'color: {{VALUE}} !important',
-                ],
+                ] ),
             ]
         );
 
@@ -3427,12 +3446,9 @@ class Better_Payment_Widget extends Widget_Base {
                 'label'     => __( 'Border Color', 'better-payment' ),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '',
-                'selectors' => [
+                'selectors' => $this->pro_layout_selectors( 'better_payment_form_button_hover_border', [
                     '{{WRAPPER}} .better-payment .payment-form-layout .button:hover' => 'border-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .general-form-wrap .button:hover' => 'border-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .donation-form-wrap .button:hover' => 'border-color: {{VALUE}}',
-                    '{{WRAPPER}} .better-payment .woo-form-wrap .button:hover' => 'border-color: {{VALUE}}',
-                ],
+                ] ),
             ]
         );
 
@@ -3444,12 +3460,67 @@ class Better_Payment_Widget extends Widget_Base {
     }
 
     /**
+     * Hidden yes/no flags: does an empty secret-key control have a global key to fall back to?
+     *
+     * The "not configured" notices need to know, and the editor must never see the key
+     * itself (see GatewaySecrets). Built from the same global settings as the other
+     * defaults, so a non-admin in edit mode gets '' here, as before.
+     *
+     * @since 2.4.2
+     *
+     * @param string ...$settings Secret-key settings.
+     *
+     * @return void
+     */
+    private function add_secret_key_fallback_controls( ...$settings ) {
+        foreach ( $settings as $setting ) {
+            $this->add_control(
+                GatewaySecrets::fallback_control( $setting ),
+                [
+                    'type'    => Controls_Manager::HIDDEN,
+                    'default' => GatewaySecrets::widget_has_fallback( $setting, (array) $this->better_payment_global_settings ) ? 'yes' : '',
+                ]
+            );
+        }
+    }
+
+    /**
+     * Settings with an empty secret key resolved from Better Payment → Settings.
+     *
+     * The secret-key controls default to empty so the global keys never reach the
+     * editor's widget config. Every server-side reader of these settings — render(),
+     * the payment AJAX handlers through Traits\Helper::get_elementor_widget_settings(),
+     * and Pro — goes through this method, so each form still gets the global key it
+     * used before.
+     *
+     * @since 2.4.2
+     *
+     * @param string|null $setting_key A single setting, or null for all of them.
+     *
+     * @return mixed
+     */
+    public function get_settings_for_display( $setting_key = null ) {
+        $settings = GatewaySecrets::fill_widget_settings( parent::get_settings_for_display() );
+
+        if ( null === $setting_key ) {
+            return $settings;
+        }
+
+        return is_array( $settings ) && isset( $settings[ $setting_key ] ) ? $settings[ $setting_key ] : null;
+    }
+
+    /**
      * Render the widget output on the frontend.
      *
      * @since 1.0.0
      */
     protected function render() {
+        $is_edit_mode = Plugin::instance()->editor->is_edit_mode();
 
+        if ( $is_edit_mode && ( ! current_user_can('manage_options') ) ) {
+            return;
+        }
+        
         $settings = $this->get_settings_for_display();
 
         if ( $settings[ 'better_payment_form_paypal_enable' ] != 'yes' && $settings[ 'better_payment_form_stripe_enable' ] != 'yes' && $settings[ 'better_payment_form_paystack_enable' ] != 'yes' ) {
@@ -3466,11 +3537,6 @@ class Better_Payment_Widget extends Widget_Base {
         do_action('better_payment/elementor/editor/manage_response_webhook', $this, $settings );
 
         wp_enqueue_script( 'better-payment' );
-
-        if( $this->pro_enabled ){
-            wp_enqueue_script( 'better-payment-pro-common-script' );
-            wp_enqueue_style( 'better-payment-pro-common-style' );
-        }
 
         $action       = esc_url( admin_url( 'admin-post.php' ) );
         $setting_meta = wp_json_encode( [
@@ -3497,14 +3563,9 @@ class Better_Payment_Widget extends Widget_Base {
         $better_payment_form_layout = in_array($better_payment_form_layout, array_keys( $this->better_payment_free_layouts() ) ) ? $better_payment_form_layout : 'layout-1';
 
         $template_file = BETTER_PAYMENT_ADMIN_VIEWS_PATH . '/elementor/layouts/' . $better_payment_form_layout . '.php';
-        $is_pro_layout = str_contains($better_payment_form_layout, '-pro');
-        
-        if ( $this->pro_enabled && $is_pro_layout ){
-            $template_file = BETTER_PAYMENT_PRO_ADMIN_VIEWS_PATH . '/elementor/layouts/' . $better_payment_form_layout . '.php';
-        }
 
-        if ( ( ! $this->pro_enabled ) && $is_pro_layout ){
-            $template_file = BETTER_PAYMENT_ADMIN_VIEWS_PATH . '/partials/layout-pro-banners.php';
+        if ( false !== strpos( $better_payment_form_layout, '-pro' ) ) {
+            $template_file = $this->pro_layout_template_file( $better_payment_form_layout, $settings );
         }
 
         $better_payment_form_content = '';
@@ -3518,37 +3579,36 @@ class Better_Payment_Widget extends Widget_Base {
 
         $better_payment_form_content = apply_filters( 'better_payment/elementor/editor/get_layout_content', $better_payment_form_content, $settings, $this, $data );
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Layout template output; each value is escaped inside the layout view files.
         echo $better_payment_form_content;
     }
 
     /**
      * Render amount element
      *
+     * Lite's own layouts print their amount list with it. `'version' => 'v2'` is the
+     * amount list of Pro layouts 4 and 5, which Better Payment Pro prints itself
+     * (Admin\Elementor\LayoutRenderer), so Lite prints nothing for it. Public with this
+     * signature because Pro 1.4.3's templates called it; those templates no longer
+     * load (Pro 1.4.3 fills no `layout_template` filter), so the signature is kept as
+     * belt-and-braces (tests/Unit/ProCouplingContractTest.php).
+     *
      * @since 0.0.1
      */
     public function render_amount_element( $settings, $args = [] ) {
-        $defauls = [
-            'version' => 'v1',
-            'items' => $settings['better_payment_amount'],
-        ];
-
         if ( ! empty( $args['version'] ) ) {
-            $defauls['version'] = 'v2';
-            $defauls['items'] = $settings['better_payment_amount_layout_4_5_6'];
+            return;
         }
 
-        $layout_form_currency_symbol    = Handler::get_currency_symbols( esc_html($settings[ 'better_payment_form_currency' ]) );
+        $layout_form_currency_symbol    = $this->get_currency_symbol( esc_html($settings[ 'better_payment_form_currency' ]) );
         $currency_alignment             = ! empty ( $settings['better_payment_form_currency_alignment'] ) ? $settings['better_payment_form_currency_alignment'] : 'left';
         $layout_form_currency_left      = 'left'    === $currency_alignment ? $layout_form_currency_symbol : '';
         $layout_form_currency_right     = 'right'   === $currency_alignment ? $layout_form_currency_symbol : '' ;
-        
-        $id = esc_attr( $this->get_id() );
         ?>
         <!-- <div class="pt-5"> -->
         <?php
-        foreach ( $defauls['items'] as $item ) {
+        foreach ( $settings['better_payment_amount'] as $item ) {
             $uid = uniqid();
-            if ( 'v1' === $defauls['version'] ) :
             ?>
                 <div class="bp-form__group pt-5">
                     <input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
@@ -3558,63 +3618,138 @@ class Better_Payment_Widget extends Widget_Base {
                 </div>
             
             <?php
-            elseif ( 'v2' === $defauls['version'] ) :
-            ?>
-                <label class="payment-amount">
-                    <input type="radio" value="<?php echo floatval( $item[ 'better_payment_amount_val' ] ); ?>"
-                        id="bp_payment_amount-<?php echo esc_attr($uid); ?>" class="bp-form__control bp-form_pay-radio "
-                        name="primary_payment_amount_radio">
-                    <span class="text"><?php printf( "%s%s%s", esc_html( $layout_form_currency_left ), floatval( $item[ 'better_payment_amount_val' ] ), esc_html( $layout_form_currency_right ) ); ?></span>
-                </label>
-
-            <?php
-            endif;
         }
         ?>
         <!-- </div> -->
         <?php
     }
 
+    /**
+     * The dynamic default amount of a free layout's payment amount field.
+     *
+     * Pro layouts 4, 5 and 6 read their own repeater in Better Payment Pro
+     * (Admin\Elementor\LayoutRenderer::attribute_default_text()), so they get ''
+     * here. Public with this signature because Pro 1.4.3's templates called it; they
+     * no longer load, so it is kept as belt-and-braces
+     * (tests/Unit/ProCouplingContractTest.php).
+     *
+     * @param array $settings Widget settings.
+     * @return float|string
+     */
     public function render_attribute_default_text( $settings ) {
         $render_attribute_default_text = '';
-        
+
         $items = [];
         $layout = ! empty( $settings["better_payment_form_layout"] ) ? $settings["better_payment_form_layout"] : '';
-        
+
         switch( $layout ) {
             case 'layout-1':
             case 'layout-2':
             case 'layout-3':
                 $items = ! empty( $settings['better_payment_form_fields'] ) ? $settings['better_payment_form_fields'] : [];
                 break;
-            
-            case 'layout-4-pro':
-                $items = ! empty( $settings['better_payment_form_fields_layout_4_5_6'] ) ? $settings['better_payment_form_fields_layout_4_5_6'] : [];
-                break;
-            case 'layout-5-pro':
-                $items = ! empty( $settings['better_payment_form_fields_layout_4_5_6_desc'] ) ? $settings['better_payment_form_fields_layout_4_5_6_desc'] : [];
-                break;
-            case 'layout-6-pro':
-                $items = ! empty( $settings['better_payment_form_fields_layout_4_5_6_woo'] ) ? $settings['better_payment_form_fields_layout_4_5_6_woo'] : [];
-                break;
 
             default:
                 break;
         }
-        
+
         if (!empty($items)) :
             foreach ($items as $item) :
                 $item_primary_field_type = !empty($item["better_payment_primary_field_type"]) ? $item["better_payment_primary_field_type"] : "";
                 $is_payment_amount_field = 'primary_payment_amount' === $item_primary_field_type ? 1 : 0;
-                
+
                 if ( $is_payment_amount_field ) {
                     $render_attribute_default_dynamic = ! empty( $item["better_payment_field_name_default_dynamic_enable"] ) && 'yes' ===  $item["better_payment_field_name_default_dynamic_enable"] ? 1 : 0;
-                    $render_attribute_default_text = $render_attribute_default_dynamic && ! empty( $_GET['payment_amount'] ) ? intval($_GET['payment_amount']) : '';
+                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display parameter (prefills the amount field).
+                    $is_campaign_widget = ! empty( $_GET['campaign_id'] ) ? 1 : 0;
+                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display parameter (prefills the amount field); the charge is decided server-side by PaymentRequestGuard.
+                    $render_attribute_default_text = ( $render_attribute_default_dynamic || $is_campaign_widget ) && ! empty( $_GET['payment_amount'] ) ? floatval( sanitize_text_field( wp_unslash( $_GET['payment_amount'] ) ) ) : '';
                 }
             endforeach;
         endif;
 
         return $render_attribute_default_text;
+    }
+
+    /**
+     * Render campaign_id hidden field
+     *
+     * @since 1.0.0
+     */
+    public function render_campaign_id_hidden_field( $settings ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display parameter (prefills a hidden field); verified server-side by PaymentRequestGuard.
+        $campaign_id_value = ! empty( $_GET['campaign_id'] ) ? sanitize_text_field( wp_unslash( $_GET['campaign_id'] ) ) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display parameter (prefills a hidden field); verified server-side by PaymentRequestGuard.
+        $campaign_currency_value = ! empty( $_GET['campaign_currency'] ) ? sanitize_text_field( wp_unslash( $_GET['campaign_currency'] ) ) : '';
+
+        return '
+            <input type="hidden" name="campaign_id" value="' . esc_attr( $campaign_id_value ) . '">
+            <input type="hidden" name="campaign_currency" value="' . esc_attr( $campaign_currency_value ) . '">
+        ';
+    }
+
+    /**
+     * A style control's group selector, with whatever an add-on's layouts need appended.
+     *
+     * The free layouts' selector is Lite's. Pro's layouts 4-6 render their own markup and add
+     * their selectors to the same controls here, so one Typography or Border control styles
+     * both — and a site without Pro carries no selector for markup it never renders.
+     *
+     * @since 2.4.4
+     *
+     * @param string $control_id Control (or group control) name.
+     * @param string $selector   Lite's selector list.
+     * @return string
+     */
+    protected function pro_layout_selector( $control_id, $selector ) {
+        /**
+         * Extra selectors for a Payment Form style control, as a comma-separated list.
+         *
+         * @since 2.4.4
+         *
+         * @param string                $extra      '' from Lite.
+         * @param string                $control_id Control (or group control) name.
+         * @param Better_Payment_Widget $widget     The widget.
+         */
+        $extra = apply_filters( 'better_payment/elementor/widget/pro_layout_selector', '', $control_id, $this );
+
+        return is_string( $extra ) && '' !== trim( $extra ) ? $selector . ', ' . $extra : $selector;
+    }
+
+    /**
+     * A style control's `selectors` map, with whatever an add-on's layouts need added after Lite's.
+     *
+     * @since 2.4.4
+     *
+     * @param string $control_id Control name.
+     * @param array  $selectors  Lite's selector => declaration map.
+     * @return array
+     */
+    protected function pro_layout_selectors( $control_id, array $selectors ) {
+        /**
+         * Extra selector => declaration pairs for a Payment Form style control.
+         *
+         * Lite's own selectors always win a key clash: an add-on adds, never rewrites.
+         *
+         * @since 2.4.4
+         *
+         * @param array                 $extra      [] from Lite.
+         * @param string                $control_id Control name.
+         * @param Better_Payment_Widget $widget     The widget.
+         */
+        $extra = apply_filters( 'better_payment/elementor/widget/pro_layout_selectors', [], $control_id, $this );
+
+        if ( ! is_array( $extra ) ) {
+            return $selectors;
+        }
+
+        foreach ( $extra as $selector => $declaration ) {
+            if ( is_string( $selector ) && is_string( $declaration ) && ! isset( $selectors[ $selector ] ) ) {
+                $selectors[ $selector ] = $declaration;
+            }
+        }
+
+        return $selectors;
     }
 
     public function better_payment_free_layouts(){
@@ -3637,4 +3772,60 @@ class Better_Payment_Widget extends Widget_Base {
         return $layouts;
     }
 
+    public function get_paypal_unsupported_currencies_conditions() {
+        $paypal_unsupported_currencies = $this->bp_unsupported_currencies('paypal');
+        $conditions = [];
+        foreach ($paypal_unsupported_currencies as $currency) {
+            $conditions[] = [
+                'name'     => 'better_payment_form_currency',
+                'value'    => $currency,
+            ];
+        }
+        return $conditions;
+    }
+
+    /**
+     * A free control's condition, plus what Pro's payment types add to it.
+     *
+     * PayPal, Paystack and the amount list hide for a recurring or split payment. That
+     * condition names `better_payment_form_payment_type`, a Pro-layout control, and
+     * Elementor hides — and nulls when rendering — a control whose condition names a
+     * control that is not registered. So a free install gets the bare condition, and
+     * Better Payment Pro, which registers the Pro-layout controls on the
+     * `better_payment/elementor/editor/pro_layout_*` actions, adds the payment type on
+     * `better_payment/elementor/editor/pro_layout_control_condition`. Control ids must
+     * never change: saved Elementor data, PaymentRequestGuard and the payment handlers
+     * read them.
+     *
+     * @param string $control_id The control id.
+     * @param array  $condition  The control's own condition.
+     * @return array
+     */
+    protected function pro_layout_control_condition( $control_id, array $condition = [] ) {
+        $filtered = apply_filters( 'better_payment/elementor/editor/pro_layout_control_condition', $condition, $control_id, $this );
+
+        return is_array( $filtered ) ? $filtered : $condition;
+    }
+
+    /**
+     * The template that renders a Pro layout (`layout-4-pro`, `layout-5-pro`, `layout-6-pro`).
+     *
+     * Without Pro it is the upgrade banner. With Pro it is whatever
+     * `better_payment/elementor/widget/layout_template` returns, which is where Better
+     * Payment Pro supplies its template. An active Pro never gets the banner; with no
+     * template nothing renders.
+     *
+     * @param string $layout   Whitelisted `-pro` layout key.
+     * @param array  $settings Widget settings.
+     * @return string Template path, or '' for none.
+     */
+    protected function pro_layout_template_file( $layout, $settings ) {
+        if ( ! $this->pro_enabled ) {
+            return BETTER_PAYMENT_ADMIN_VIEWS_PATH . '/partials/layout-pro-banners.php';
+        }
+
+        $template = apply_filters( 'better_payment/elementor/widget/layout_template', '', $layout, $settings, $this );
+
+        return is_string( $template ) ? $template : '';
+    }
 }

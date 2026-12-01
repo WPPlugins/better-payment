@@ -3,11 +3,22 @@
 namespace Better_Payment\Lite\Admin\Elementor\Form_Actions;
 
 use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\GatewaySecrets;
+use Better_Payment\Lite\Campaign\CampaignStats;
 use Better_Payment\Lite\Classes\Handler;
+use Better_Payment\Lite\Classes\PayerEmail;
+use Better_Payment\Lite\Classes\PaymentRequestGuard;
+use Better_Payment\Lite\Classes\PaymentError;
+use Better_Payment\Lite\Classes\PaymentRateLimiter;
+use Better_Payment\Lite\Traits\Helper;
 use Elementor\Controls_Manager;
 use ElementorPro\Modules\Forms\Classes\Action_Base;
 use ElementorPro\Modules\Forms\Classes\Ajax_Handler;
 use ElementorPro\Modules\Forms\Classes\Form_Record;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
 
 /**
  * Paystack integration class
@@ -15,6 +26,8 @@ use ElementorPro\Modules\Forms\Classes\Form_Record;
  * @since 0.0.1
  */
 class Paystack_Integration extends Action_Base {
+    use Helper;
+
     private $better_payment_global_settings = [];
 
     public function __construct() {
@@ -37,7 +50,6 @@ class Paystack_Integration extends Action_Base {
      * @param \Elementor\Widget_Base $widget
      */
     public function register_settings_section( $widget ) {
-
         $this->better_payment_global_settings = DB::get_settings();
 
         $widget->start_controls_section(
@@ -63,17 +75,27 @@ class Paystack_Integration extends Action_Base {
             ]
         );
 
+        $widget->add_control(
+			'better_payment_paystack_currecny_support_notice',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw' => __( 'Currency is not supported by Paystack!', 'better-payment' ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+                'condition' => [
+                    'better_payment_form_paystack_currency!' => $this->bp_supported_currencies( 'paystack' ),
+                ],
+			]
+		);
+
         $better_payment_is_paystack_live = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] ) && 'yes' === $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_mode'] ? 1 : 0;
         $paystack_live_key = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_public'] : '';
         $paystack_test_key = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_public'] : '';
-        $paystack_live_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_live_secret'] : '';
-        $paystack_test_secret = ! empty( $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] ) ? $this->better_payment_global_settings['better_payment_settings_payment_paystack_test_secret'] : '';
 
         $widget->add_control(
             'better_payment_paystack_public_key',
             [
                 'label'       => __( 'Public Key', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => current_user_can('manage_options') ? Controls_Manager::TEXT : Controls_Manager::HIDDEN,
                 'dynamic'     => [
                     'active' => true,
                 ],
@@ -89,13 +111,15 @@ class Paystack_Integration extends Action_Base {
             'better_payment_paystack_secret_key',
             [
                 'label'       => __( 'Secret Key', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => current_user_can('manage_options') ? Controls_Manager::TEXT : Controls_Manager::HIDDEN,
                 'input_type'  => 'password',
                 'dynamic'     => [
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_paystack_live ? esc_html( $paystack_live_secret ) : esc_html( $paystack_test_secret ),
+                // Never a global secret: control defaults reach every editor user (see GatewaySecrets).
+                'default'     => '',
+                'description' => __( 'Leave empty to use the key saved in Better Payment > Settings.', 'better-payment' ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -110,7 +134,8 @@ class Paystack_Integration extends Action_Base {
                 'label_on'     => __( 'Yes', 'better-payment' ),
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
-                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_payment_paypal_live_mode']), //yes or no
+                // Paystack's own live-mode setting, like the key defaults above (it read PayPal's).
+                'default'      => $better_payment_is_paystack_live ? 'yes' : 'no', //yes or no
             ]
         );
         $widget->end_controls_section();
@@ -136,7 +161,7 @@ class Paystack_Integration extends Action_Base {
      */
     public function run( $record, $ajax_handler ) {
 
-        $secret_key  = $record->get_form_settings( 'better_payment_paystack_secret_key' );
+        $secret_key  = GatewaySecrets::paystack_form_secret( $record->get_form_settings( 'better_payment_paystack_secret_key' ) );
         $post_data   = [];
         $header_info = array(
             'Authorization'  => 'Bearer ' . sanitize_text_field( $secret_key ),
@@ -146,32 +171,58 @@ class Paystack_Integration extends Action_Base {
         $sent_data = $record->get( 'sent_data' );
 
         $el_form_form_settings = $record->get('form_settings');
-        $page_id = $el_form_form_settings['form_post_id'] ? intval($el_form_form_settings['form_post_id']) : 0; 
-        $widget_id = $el_form_form_settings['id'] ? sanitize_text_field($el_form_form_settings['id']) : ''; 
+        $page_id = ! empty( $el_form_form_settings['form_post_id'] ) ? intval( $el_form_form_settings['form_post_id'] ) : 0;
+        $widget_id = ! empty( $el_form_form_settings['id'] ) ? sanitize_text_field( $el_form_form_settings['id'] ) : '';
 
-        if ( empty( $sent_data['payment_amount'] ) && empty( $sent_data['primary_payment_amount_radio'] ) ) {
-            $ajax_handler->add_error_message( 'Amount field is required!' );
+        if ( ! PaymentRateLimiter::allow( $page_id, $widget_id ) ) {
+            $ajax_handler->add_error_message( PaymentRateLimiter::message() );
             return false;
         }
 
-        $amount   = floatval( $sent_data['payment_amount'] );
-        if ( empty( $amount ) && ! empty( $sent_data['primary_payment_amount_radio'] ) ) {
-            $amount = floatval( $sent_data['primary_payment_amount_radio'] );
+        if ( empty( $sent_data['payment_amount'] ) && empty( $sent_data['primary_payment_amount_radio'] ) ) {
+            $ajax_handler->add_error_message( esc_html__( 'Amount field is required!', 'better-payment' ) );
+            return false;
         }
 
-        $quantity = 1;
-        if ( !empty( $sent_data[ 'pay_quantity' ] ) ) {
-            $quantity = intval( $sent_data[ 'pay_quantity' ][ 'value' ] );
-            $amount   *= $quantity;
+        // Amount and quantity come from the form's field settings, never from the
+        // request — see PaymentRequestGuard.
+        $guarded = ( new PaymentRequestGuard() )->resolve_elementor_form_payment( (array) $el_form_form_settings, (array) $sent_data );
+
+        if ( is_wp_error( $guarded ) ) {
+            $ajax_handler->add_error_message( $guarded->get_error_message() );
+            return false;
         }
 
-        $order_id = 'paystack_' . uniqid();
+        // A payer email that is not an address is refused, not stored as '' — see PayerEmail.
+        $invalid_email = PayerEmail::check( (array) $sent_data, array( 'email' ) );
+        if ( null !== $invalid_email ) {
+            $ajax_handler->add_error_message( $invalid_email->get_error_message() );
+            return false;
+        }
 
-        $redirection_url_success    = ! empty( $el_settings['better_payment_form_success_page_url']['url'] )   ? esc_url( $el_settings['better_payment_form_success_page_url']['url'] )   : get_permalink( $page_id );
-        $redirection_url_error      = ! empty( $el_settings['better_payment_form_error_page_url']['url'] )     ? esc_url( $el_settings['better_payment_form_error_page_url']['url'] )     : get_permalink( $page_id );
+        $quantity = $guarded['quantity'];
+        $amount   = $guarded['amount'];
+
+        // Before anything reaches Paystack: an unsupported currency used to be refused only
+        // after the transaction had been initialized there.
+        $paystack_supported_currencies = $this->bp_supported_currencies( 'paystack' );
+        $currency_code                 = sanitize_text_field( $record->get_form_settings( 'better_payment_form_paystack_currency' ) );
+
+        if ( is_array( $paystack_supported_currencies ) && ! in_array( $currency_code, $paystack_supported_currencies ) ) {
+            $ajax_handler->add_error_message( esc_html__( 'Currency is not supported by Paystack!', 'better-payment' ) );
+            return false;
+        }
+
+        $order_id = Handler::new_order_id( 'paystack' );
+
+        $redirection_url_success    = get_permalink( $page_id );
+        $redirection_url_error      = get_permalink( $page_id );
 
         $request  = [
-            'amount'   => ( $amount * 100 ),
+            // Integer minor units, in the form's currency (without it Paystack charged the
+            // account's default currency, and verification then refused the payment).
+            'amount'   => Handler::paystack_minor_amount( $amount ),
+            'currency' => $currency_code,
             'cart_id'  => $order_id,
             'callback_url'  => add_query_arg( [
                 'better_payment_paystack_status' => 'success',
@@ -211,35 +262,58 @@ class Paystack_Integration extends Action_Base {
             )
         );
 
-        $response_ar = json_decode( $response['body'] );
+        if ( is_wp_error( $response ) ) {
+            $ajax_handler->add_error_message( esc_html( PaymentError::paystack( $response, 'elementor_form', (int) $page_id ) ) );
+            return false;
+        }
+
+        $response_ar = json_decode( wp_remote_retrieve_body( $response ) );
+
+        if ( ! empty( $response_ar->error ) ) {
+            $ajax_handler->add_error_message( esc_html( PaymentError::paystack( $response, 'elementor_form', (int) $page_id ) ) );
+            return false;
+        }
+
+        if ( empty( $response_ar->status ) || empty( $response_ar->data ) ) {
+            $ajax_handler->add_error_message( esc_html( PaymentError::paystack( $response, 'elementor_form', (int) $page_id ) ) );
+            return false;
+        }
 
         if ( ! ( empty( $response_ar->status ) || empty( $response_ar->data ) ) ) {
             
             //Form fields data to send via email
             $better_form_fields = [
                 'email' => ! empty( $sent_data['email'] ) ? sanitize_email( $sent_data['email'] ) : '',
-                'amount' => sanitize_text_field($record->get_form_settings( 'better_payment_form_paystack_currency' )) . floatval( $amount ),
+                'amount' => $currency_code . floatval( $amount ),
                 'el_form_fields' => maybe_serialize($sent_data),
                 'referer_page_id' => $page_id,
                 'referer_widget_id' => $widget_id,
                 'source' => 'paystack'
             ];
             
+            // Get campaign_id from form data if available
+            $campaign_id = $guarded['campaign_id'];
+
             Handler::payment_create(
                 [
                     'amount'         => $amount,
                     'order_id'       => $order_id,
-                    'payment_date'   => date( 'Y-m-d H:i:s' ),
+                    'payment_date'   => gmdate( 'Y-m-d H:i:s' ),
                     'source'         => 'paystack',
-                    'transaction_id' => '',
+                    // Paystack's reference, so verification can bind it to this order.
+                    'transaction_id' => ! empty( $response_ar->data->reference ) ? sanitize_text_field( $response_ar->data->reference ) : '',
                     'customer_info'  => maybe_serialize( $response_ar ),
                     'form_fields_info' => maybe_serialize( $better_form_fields ),
-                    'obj_id'         => sanitize_text_field($response_ar->id),
+                    'obj_id'         => !empty($response_ar->id) ? sanitize_text_field($response_ar->id) : '',
                     'status'         => 'unpaid',
-                    'currency'       => sanitize_text_field($record->get_form_settings( 'better_payment_form_paystack_currency' )),
+                    'currency'       => $currency_code,
                     'referer'        => "elementor-form",
+                    'campaign_id'    => $campaign_id,
                 ]
             );
+            if ( $campaign_id ) {
+                CampaignStats::bust_cache( (int) $campaign_id );
+            }
 
             $authorization_url = ! empty( $response_ar->data->authorization_url ) ? esc_url_raw( $response_ar->data->authorization_url ) : '';
 

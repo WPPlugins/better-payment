@@ -3,11 +3,21 @@
 namespace Better_Payment\Lite\Admin\Elementor\Form_Actions;
 
 use Better_Payment\Lite\Admin\DB;
+use Better_Payment\Lite\Classes\GatewaySecrets;
+use Better_Payment\Lite\Campaign\CampaignStats;
 use Better_Payment\Lite\Classes\Handler;
+use Better_Payment\Lite\Classes\PayerEmail;
+use Better_Payment\Lite\Classes\PaymentRequestGuard;
+use Better_Payment\Lite\Classes\PaymentError;
+use Better_Payment\Lite\Classes\PaymentRateLimiter;
 use Elementor\Controls_Manager;
 use ElementorPro\Modules\Forms\Classes\Action_Base;
 use ElementorPro\Modules\Forms\Classes\Ajax_Handler;
 use ElementorPro\Modules\Forms\Classes\Form_Record;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
 
 /**
  * Stripe integration class
@@ -37,7 +47,6 @@ class Stripe_Integration extends Action_Base {
      * @param \Elementor\Widget_Base $widget
      */
     public function register_settings_section( $widget ) {
-
         $this->better_payment_global_settings = DB::get_settings();
 
         $widget->start_controls_section(
@@ -64,22 +73,22 @@ class Stripe_Integration extends Action_Base {
         );
 
         $widget->add_control(
-			'better_payment_form_currency_alignment_stripe',
-			[
-				'label' => esc_html__( 'Currency Alignment', 'better-payment' ),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__( 'Left', 'better-payment' ),
-						'icon' => 'eicon-text-align-left',
-					],
-					'right' => [
-						'title' => esc_html__( 'Right', 'better-payment' ),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-			]
-		);
+            'better_payment_form_currency_alignment_stripe',
+            [
+                'label' => esc_html__( 'Currency Alignment', 'better-payment' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'better-payment' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'better-payment' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+            ]
+        );
 
         $better_payment_is_stripe_live = $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_mode'] == 'yes' ? 1 : 0;
 
@@ -87,7 +96,7 @@ class Stripe_Integration extends Action_Base {
             'better_payment_stripe_public_key',
             [
                 'label'       => __( 'Public Key', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => current_user_can('manage_options') ? Controls_Manager::TEXT : Controls_Manager::HIDDEN,
                 'dynamic'     => [
                     'active' => true,
                 ],
@@ -103,13 +112,15 @@ class Stripe_Integration extends Action_Base {
             'better_payment_stripe_secret_key',
             [
                 'label'       => __( 'Secret Key', 'better-payment' ),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => current_user_can('manage_options') ? Controls_Manager::TEXT : Controls_Manager::HIDDEN,
                 'input_type'  => 'password',
                 'dynamic'     => [
                     'active' => true,
                 ],
                 'label_block' => true,
-                'default'     => $better_payment_is_stripe_live ? esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_live_secret']) : esc_html($this->better_payment_global_settings['better_payment_settings_payment_stripe_test_secret']),
+                // Never a global secret: control defaults reach every editor user (see GatewaySecrets).
+                'default'     => '',
+                'description' => __( 'Leave empty to use the key saved in Better Payment > Settings.', 'better-payment' ),
                 'ai' => [
                     'active' => false,
                 ],
@@ -124,7 +135,8 @@ class Stripe_Integration extends Action_Base {
                 'label_on'     => __( 'Yes', 'better-payment' ),
                 'label_off'    => __( 'No', 'better-payment' ),
                 'return_value' => 'yes',
-                'default'      => esc_html($this->better_payment_global_settings['better_payment_settings_payment_paypal_live_mode']), //yes or no
+                // Stripe's own live-mode setting, like the key defaults above (it read PayPal's).
+                'default'      => ! empty( $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_mode'] ) ? esc_html( $this->better_payment_global_settings['better_payment_settings_payment_stripe_live_mode'] ) : 'no', //yes or no
             ]
         );
         $widget->end_controls_section();
@@ -149,8 +161,8 @@ class Stripe_Integration extends Action_Base {
      * @param Ajax_Handler $ajax_handler
      */
     public function run( $record, $ajax_handler ) {
-
-        $secret_key  = $record->get_form_settings( 'better_payment_stripe_secret_key' );
+		// $settings = $record->get( 'form_settings' );
+        $secret_key  = GatewaySecrets::stripe_form_secret( $record->get_form_settings( 'better_payment_stripe_secret_key' ) );
         $post_data   = [];
         $header_info = array(
             'Authorization'  => 'Basic ' . base64_encode( $secret_key . ':' ),
@@ -159,35 +171,51 @@ class Stripe_Integration extends Action_Base {
 
         $sent_data = $record->get( 'sent_data' );
         $el_form_form_settings = $record->get('form_settings');
-        $page_id = $el_form_form_settings['form_post_id'] ? intval($el_form_form_settings['form_post_id']) : 0; 
-        $widget_id = $el_form_form_settings['id'] ? sanitize_text_field($el_form_form_settings['id']) : ''; 
+        $page_id = ! empty( $el_form_form_settings['form_post_id'] ) ? intval( $el_form_form_settings['form_post_id'] ) : 0;
+        $widget_id = ! empty( $el_form_form_settings['id'] ) ? sanitize_text_field( $el_form_form_settings['id'] ) : '';
 
-        if ( empty( $sent_data['payment_amount'] ) && empty( $sent_data['primary_payment_amount_radio'] ) ) {
-            $ajax_handler->add_error_message( 'Amount field is required!' );
+        if ( ! PaymentRateLimiter::allow( $page_id, $widget_id ) ) {
+            $ajax_handler->add_error_message( PaymentRateLimiter::message() );
             return false;
         }
 
-        $amount   = floatval($sent_data['payment_amount']);
-        if ( empty( $amount ) && ! empty( $sent_data['primary_payment_amount_radio'] ) ) {
-            $amount = floatval( $sent_data['primary_payment_amount_radio'] );
-        }
-        $quantity = 1;
-        if ( !empty( $sent_data[ 'pay_quantity' ] ) ) {
-            $quantity = intval( $sent_data[ 'pay_quantity' ][ 'value' ] );
-            $amount   *= $quantity;
+        if ( empty( $sent_data['payment_amount'] ) && empty( $sent_data['primary_payment_amount_radio'] ) ) {
+            $ajax_handler->add_error_message( esc_html__( 'Amount field is required!', 'better-payment' ) );
+            return false;
         }
 
-        $order_id = 'stripe_' . uniqid();
+        // Amount and quantity come from the form's field settings, never from the
+        // request — see PaymentRequestGuard.
+        $guarded = ( new PaymentRequestGuard() )->resolve_elementor_form_payment( (array) $el_form_form_settings, (array) $sent_data );
+
+        if ( is_wp_error( $guarded ) ) {
+            $ajax_handler->add_error_message( $guarded->get_error_message() );
+            return false;
+        }
+
+        // A payer email that is not an address is refused, not stored as '' — see PayerEmail.
+        $invalid_email = PayerEmail::check( (array) $sent_data, array( 'email' ) );
+        if ( null !== $invalid_email ) {
+            $ajax_handler->add_error_message( $invalid_email->get_error_message() );
+            return false;
+        }
+
+        $unit_amount = $guarded['unit_amount'];
+        $quantity    = $guarded['quantity'];
+        $amount      = $guarded['amount'];
+
+        $order_id = Handler::new_order_id( 'stripe' );
+        $currency = sanitize_text_field( $record->get_form_settings( 'better_payment_form_stripe_currency' ) );
         $request  = [
             'success_url'                => add_query_arg( [
                 'better_payment_stripe_status' => 'success',
                 'better_payment_stripe_id'     => $order_id,
-                'better_payment_widget_id'     => sanitize_text_field( $record->get( 'form_settings' )[ 'id' ] )
+                'better_payment_widget_id'     => $widget_id
             ], get_permalink() ),
             'cancel_url'                 => add_query_arg( [
-                'better_payment_error_status' => 'error',
+                'better_payment_error_status' => 'cancelled',
                 'better_payment_stripe_id'    => $order_id,
-                'better_payment_widget_id'    => sanitize_text_field( $record->get( 'form_settings' )[ 'id' ] )
+                'better_payment_widget_id'    => $widget_id
             ], get_permalink() ),
             'locale'                     => 'auto',
             'payment_method_types'       => [ 'card' ],
@@ -198,8 +226,11 @@ class Stripe_Integration extends Action_Base {
             ],
             'line_items'                 => [
                 [
-                    'amount'   => ( $amount * 100 ),
-                    'currency' => sanitize_text_field($record->get_form_settings( 'better_payment_form_stripe_currency' )),
+                    // Per unit: Stripe multiplies by `quantity` itself. Sending the
+                    // quantity-multiplied total here charged quantity² units. Minor units for
+                    // the currency: a zero-decimal one (JPY, …) is not multiplied by 100.
+                    'amount'   => Handler::stripe_minor_amount( $unit_amount, $currency ),
+                    'currency' => $currency,
                     'name'     => sanitize_text_field( $record->get_form_settings( 'form_name' ) ),
                     'quantity' => $quantity
                 ]
@@ -244,7 +275,22 @@ class Stripe_Integration extends Action_Base {
             )
         );
 
-        $response_ar = json_decode( $response[ 'body' ] );
+        if ( is_wp_error( $response ) ) {
+            $ajax_handler->add_error_message( esc_html( PaymentError::stripe( $response, 'elementor_form', (int) $page_id ) ) );
+            return false;
+        }
+
+        $response_ar = json_decode( wp_remote_retrieve_body( $response ) );
+
+        if ( ! empty( $response_ar->error ) ) {
+            $ajax_handler->add_error_message( esc_html( PaymentError::stripe( $response, 'elementor_form', (int) $page_id ) ) );
+            return false;
+        }
+
+        if ( empty( $response_ar->payment_intent ) ) {
+            $ajax_handler->add_error_message( esc_html( PaymentError::stripe( $response, 'elementor_form', (int) $page_id ) ) );
+            return false;
+        }
 
         if ( !empty( $response_ar->payment_intent ) ) {
             
@@ -259,11 +305,14 @@ class Stripe_Integration extends Action_Base {
                 'source' => 'stripe'
             ];
             
+            // Get campaign_id from form data if available
+            $campaign_id = $guarded['campaign_id'];
+
             Handler::payment_create(
                 [
                     'amount'         => $amount,
                     'order_id'       => $order_id,
-                    'payment_date'   => date( 'Y-m-d H:i:s' ),
+                    'payment_date'   => gmdate( 'Y-m-d H:i:s' ),
                     'source'         => 'stripe',
                     'transaction_id' => sanitize_text_field($response_ar->payment_intent),
                     'customer_info'  => maybe_serialize( $response_ar ),
@@ -272,8 +321,12 @@ class Stripe_Integration extends Action_Base {
                     'status'         => sanitize_text_field($response_ar->payment_status),
                     'currency'       => sanitize_text_field($record->get_form_settings( 'better_payment_form_stripe_currency' )),
                     'referer'        => "elementor-form",
+                    'campaign_id'    => $campaign_id,
                 ]
             );
+            if ( $campaign_id ) {
+                CampaignStats::bust_cache( (int) $campaign_id );
+            }
             $stripe_response = [
                 'stripe_data'       => sanitize_text_field($response_ar->id),
                 'stripe_public_key' => sanitize_text_field( $record->get_form_settings( 'better_payment_stripe_public_key' ) )

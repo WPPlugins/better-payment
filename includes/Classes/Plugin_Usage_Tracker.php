@@ -88,7 +88,25 @@ class Plugin_Usage_Tracker
         $this->disabled_wp_cron     = defined('DISABLE_WP_CRON') && DISABLE_WP_CRON == true;
         $this->enable_self_cron     = $this->disabled_wp_cron == true ? true : false;
 
-        $this->event_hook             = 'put_do_weekly_action';
+        /**
+         * The cron hook MUST be scoped to this plugin.
+         *
+         * Upstream WP Insights hardcodes the bare `put_do_weekly_action`, and
+         * every plugin shipping a copy of this library hooks its own
+         * do_tracking() onto that one name — on this dev site that was Better
+         * Payment, Essential Addons, EasyJobs and NotificationX, all sharing a
+         * SINGLE scheduled event. `deactivate_this_plugin()` then calls
+         * wp_clear_scheduled_hook() on it, so deactivating Better Payment
+         * silently unscheduled all FOUR plugins' telemetry, and reactivating BP
+         * did not bring the others back (only their own activation hooks
+         * re-schedule it). Observed, not theoretical.
+         *
+         * With a plugin-scoped name we schedule and clear only our own event.
+         * We never schedule, clear, or listen on the shared one again.
+         *
+         * @since 2.3.2
+         */
+        $this->event_hook           = 'better_payment_put_do_weekly_action';
 
         $this->require_optin        = isset($args['opt_in']) ? $args['opt_in'] : true;
         $this->include_goodbye_form = isset($args['goodbye_form']) ? $args['goodbye_form'] : true;
@@ -116,6 +134,34 @@ class Plugin_Usage_Tracker
         if (!wp_next_scheduled($this->event_hook)) {
             wp_schedule_event(time(), $this->recurrence, $this->event_hook);
         }
+    }
+    /**
+     * Ensure an opted-in site actually has our event scheduled.
+     *
+     * Two ways a consenting site ends up with no schedule, and neither is
+     * self-correcting without this:
+     *
+     *   1. **The rename.** An install that opted in before 2.3.2 has consent
+     *      recorded and only the OLD shared event scheduled. Nothing re-runs
+     *      `activate_this_plugin()` or the opt-in click on upgrade, so tracking
+     *      would simply stop for every existing opted-in user — a silent
+     *      regression that looks exactly like "the tracker broke".
+     *   2. **Collateral damage.** Another plugin sharing the old hook clears it
+     *      on ITS deactivation. That is the bug being fixed here, seen from the
+     *      other side; scoping our hook stops us doing it to others, and this
+     *      recovers us when someone does it to us.
+     *
+     * Cheap enough for every admin request: both reads are autoloaded options.
+     *
+     * @since 2.3.2
+     * @return void
+     */
+    public function maybe_schedule_tracking()
+    {
+        if ($this->disabled_wp_cron || !$this->is_tracking_allowed()) {
+            return;
+        }
+        $this->schedule_tracking();
     }
     /**
      * Add the schedule event if the plugin is tracked.
@@ -160,6 +206,19 @@ class Plugin_Usage_Tracker
         delete_option('wpins_deactivation_details_' . $this->plugin_name);
         /**
          * Clear the event schedule.
+         *
+         * `$this->event_hook` is plugin-scoped (see the constructor), so this
+         * now clears only our own event.
+         *
+         * The legacy shared `put_do_weekly_action` is deliberately NOT cleaned
+         * up here, even on a site where Better Payment is the one that
+         * scheduled it. There is no way to tell a BP-scheduled event from one
+         * scheduled by Essential Addons / EasyJobs / NotificationX — the cron
+         * entry records no owner — and clearing another plugin's telemetry
+         * schedule is the exact bug this rename fixes. An orphaned event with
+         * no listeners costs a hook dispatch and nothing else.
+         *
+         * @since 2.3.2
          */
         if (!$this->disabled_wp_cron) {
             wp_clear_scheduled_hook($this->event_hook);
@@ -174,6 +233,7 @@ class Plugin_Usage_Tracker
         // $this->clicked();
         add_action('wpdeveloper_notice_clicked_for_' . $this->plugin_name, array($this, 'clicked'));
         add_action($this->event_hook, array($this, 'do_tracking'));
+        $this->maybe_schedule_tracking();
         // For Test
         // add_action( 'admin_init', array( $this, 'force_tracking' ) );
         // add_action( 'admin_notices', array( $this, 'notice' ) );
@@ -192,8 +252,9 @@ class Plugin_Usage_Tracker
      */
     private function redirect_to()
     {
-        $request_uri  = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $query_string = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+        $current_uri  = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+        $request_uri  = wp_parse_url($current_uri, PHP_URL_PATH);
+        $query_string = wp_parse_url($current_uri, PHP_URL_QUERY);
         parse_str($query_string, $current_url);
 
         $unset_array = array('dismiss', 'plugin', '_wpnonce', 'later', 'plugin_action', 'marketing_optin');
@@ -365,7 +426,15 @@ class Plugin_Usage_Tracker
             'wpins_version'        => self::WPINS_VERSION,
             'php_version'        => phpversion(),
             'multisite'            => is_multisite(),
-            'file_location'        => __FILE__
+            /**
+             * Upstream also sends `'file_location' => __FILE__`: the absolute
+             * path of this file on the server, which shows the hosting account's
+             * directory layout (often the account user name). It carries no
+             * compatibility signal and was not disclosed, so it is not sent.
+             * Pinned by TrackerPrivacyTest; a re-sync would bring it back.
+             *
+             * @since 2.4.2
+             */
         );
 
         // Collect the email if the correct option has been set
@@ -385,10 +454,19 @@ class Plugin_Usage_Tracker
             }
         }
         $body['marketing_method'] = $this->marketing;
-        $body['server'] = isset($_SERVER['SERVER_SOFTWARE']) ? $_SERVER['SERVER_SOFTWARE'] : '';
+        $body['server'] = isset($_SERVER['SERVER_SOFTWARE']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE'])) : '';
 
         /**
-         * Collect all active and inactive plugins
+         * Collect active plugins.
+         *
+         * The full inventory of *inactive* plugins is deliberately not sent.
+         * It carries little compatibility signal (dormant code does not run)
+         * while being exactly the inventory an attacker would use to match a
+         * site against known vulnerabilities. Only the count is reported, so
+         * the "how much dormant code is installed" signal survives without
+         * shipping the list itself.
+         *
+         * @since 2.3.2
          */
         if (!function_exists('get_plugins')) {
             include ABSPATH . '/wp-admin/includes/plugin.php';
@@ -401,7 +479,7 @@ class Plugin_Usage_Tracker
             }
         }
         $body['active_plugins'] = $active_plugins;
-        $body['inactive_plugins'] = $plugins;
+        $body['inactive_plugins_count'] = count($plugins);
 
         /**
          * Text Direction.
@@ -436,6 +514,20 @@ class Plugin_Usage_Tracker
         if ($theme->Version) {
             $body['theme_version'] = sanitize_text_field($theme->Version);
         }
+
+        /**
+         * Better Payment's own feature usage — widgets, blocks, campaigns,
+         * subscriptions and feature configuration. Aggregate counts only; see
+         * Usage_Data for what is deliberately excluded (money, customers,
+         * credentials).
+         *
+         * @since 2.3.2
+         */
+        $usage = Usage_Data::collect();
+        if (!empty($usage)) {
+            $body['optional_data'] = $usage;
+        }
+
         return $body;
     }
 
@@ -475,13 +567,21 @@ class Plugin_Usage_Tracker
          * Send Initial Data to API
          */
         if ($site_id == false && $this->item_id !== false) {
-            if (isset($_SERVER['REMOTE_ADDR']) && !empty($_SERVER['REMOTE_ADDR'] && $_SERVER['REMOTE_ADDR'] != '127.0.0.1')) {
-                $country_request = wp_remote_get('http://ip-api.com/json/' . $_SERVER['REMOTE_ADDR'] . '?fields=country');
-                if (!is_wp_error($country_request) && $country_request['response']['code'] == 200) {
-                    $ip_data = json_decode($country_request["body"]);
-                    $body['country'] = isset($ip_data->country) ? $ip_data->country : 'NOT SET';
-                }
-            }
+            /**
+             * Country is intentionally NOT resolved here.
+             *
+             * This used to POST the administrator's IP address to
+             * http://ip-api.com over plain, unencrypted HTTP — a second
+             * third-party recipient of personal data, sent in the clear.
+             * ip-api.com offers no HTTPS on its free tier, so the lookup was
+             * removed outright rather than re-pointed: the receiving endpoint
+             * already sees the request IP and can resolve country server-side
+             * without any extra party or any plaintext hop.
+             *
+             * Do not reintroduce a client-side geo lookup here.
+             *
+             * @since 2.3.2
+             */
 
             $body['plugin_slug'] = $this->plugin_name;
             $body['url']         = $site_url;
@@ -561,12 +661,12 @@ class Plugin_Usage_Tracker
      *
      * @param array $data
      * @param array $args
-     * @return void
+     * @return array|\WP_Error|null
      */
     protected function remote_post($data = array(), $args = array())
     {
         if (empty($data)) {
-            return;
+            return null;
         }
 
         $args = wp_parse_args($args, array(
@@ -659,6 +759,7 @@ class Plugin_Usage_Tracker
         $output .= "<script type='text/javascript'>jQuery('.wpinsights-" . $this->plugin_name . "-collect').on('click', function(e) {e.preventDefault();jQuery('.wpinsights-data').slideToggle('fast');});</script>";
         $output .= '</div>';
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Opt-in notice built from the plugin's own hardcoded notice_options (set in code, may contain markup); URLs are esc_url()'d above.
         printf( '%1$s', $output );
     }
     /**
@@ -671,9 +772,9 @@ class Plugin_Usage_Tracker
     public function set_notice_options($options = [])
     {
         $default_options = [
-            'consent_button_text' => esc_html__('What we collect.', 'disable-comments'),
-            'yes'                 => esc_html__('Sure, I\'d like to help', 'disable-comments'),
-            'no'                  => esc_html__('No Thanks.', 'disable-comments'),
+            'consent_button_text' => 'What we collect.',
+            'yes'                 => 'Sure, I\'d like to help',
+            'no'                  => 'No Thanks.',
         ];
         $options = wp_parse_args($options, $default_options);
         $this->notice_options = $options;
@@ -684,16 +785,17 @@ class Plugin_Usage_Tracker
      */
     public function clicked()
     {
-        if ( isset( $_GET['_wpnonce'] ) && isset( $_GET['plugin'] ) && trim( $_GET['plugin'] ) === $this->plugin_name && isset( $_GET['plugin_action'] ) ) {
-            if ( ! wp_verify_nonce( $_GET['_wpnonce'], '_wpnonce_optin_' . $this->plugin_name ) ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects which plugin's link was clicked; the nonce is verified on the next line before anything changes.
+        if ( isset( $_GET['_wpnonce'] ) && isset( $_GET['plugin'] ) && trim( sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) ) === $this->plugin_name && isset( $_GET['plugin_action'] ) ) {
+            if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), '_wpnonce_optin_' . $this->plugin_name ) ) {
                 return;
             }
 
             if( isset( $_GET['tab'] ) && $_GET['tab'] === 'plugin-information' ) {
                 return;
             }
-            $plugin = sanitize_text_field( $_GET['plugin'] );
-            $action = sanitize_text_field( $_GET['plugin_action'] );
+            $plugin = sanitize_text_field( wp_unslash( $_GET['plugin'] ) );
+            $action = sanitize_text_field( wp_unslash( $_GET['plugin_action'] ) );
             if( $action == 'yes' ) {
                 $this->schedule_tracking();
                 $this->set_is_tracking_allowed( true, $plugin );
@@ -735,12 +837,18 @@ class Plugin_Usage_Tracker
     public function deactivate_reasons_form_submit()
     {
         check_ajax_referer('wpins_deactivation_nonce', 'security');
+        // Better Payment hardening (not upstream): a nonce is not a permission, so only a user
+        // who can deactivate plugins may write these options — and what they write is stored as
+        // plain text, never as whatever structure the request carried.
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            wp_send_json_error( null, 403 );
+        }
         if (isset($_POST['values'])) {
-            $values = $_POST['values'];
+            $values = is_scalar( $_POST['values'] ) ? sanitize_text_field( wp_unslash( $_POST['values'] ) ) : '';
             update_option('wpins_deactivation_reason_' . $this->plugin_name, $values);
         }
         if (isset($_POST['details'])) {
-            $details = sanitize_text_field($_POST['details']);
+            $details = is_scalar( $_POST['details'] ) ? sanitize_text_field( wp_unslash( $_POST['details'] ) ) : '';
             update_option('wpins_deactivation_details_' . $this->plugin_name, $details);
         }
         echo 'success';
@@ -775,23 +883,24 @@ class Plugin_Usage_Tracker
     public function deactivation_reasons()
     {
         $form = array();
-        $form['heading'] = esc_html__('Sorry to see you go', 'disable-comments');
-        $form['body'] = esc_html__('Before you deactivate the plugin, would you quickly give us your reason for doing so?', 'disable-comments');
+        $form['heading'] = esc_html__('Sorry to see you go', 'better-payment');
+        $form['body'] = esc_html__('Before you deactivate the plugin, would you quickly give us your reason for doing so?', 'better-payment');
 
         $form['options'] = array(
-            esc_html__('I no longer need the plugin', 'disable-comments'),
+            esc_html__('I no longer need the plugin', 'better-payment'),
             [
-                'label' => esc_html__('I found a better plugin', 'disable-comments'),
-                'extra_field' => esc_html__('Please share which plugin', 'disable-comments')
+                'label' => esc_html__('I found a better plugin', 'better-payment'),
+                'extra_field' => esc_html__('Please share which plugin', 'better-payment')
             ],
-            esc_html__("I couldn't get the plugin to work", 'disable-comments'),
-            esc_html__('It\'s a temporary deactivation', 'disable-comments'),
+            esc_html__("I couldn't get the plugin to work", 'better-payment'),
+            esc_html__('It\'s a temporary deactivation', 'better-payment'),
             [
-                'label' => esc_html__('Other', 'disable-comments'),
-                'extra_field' => esc_html__('Please share the reason', 'disable-comments'),
+                'label' => esc_html__('Other', 'better-payment'),
+                'extra_field' => esc_html__('Please share the reason', 'better-payment'),
                 'type' => 'textarea'
             ]
         );
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing public WPInsights tracker hook name, kept for compatibility.
         return apply_filters('wpins_form_text_' . $this->plugin_name, $form);
     }
     /**
@@ -831,7 +940,7 @@ class Plugin_Usage_Tracker
             $html .= '</ul></div><!-- .wpinsights-' . esc_attr( $class_plugin_name ) . '-goodbye-options -->';
         }
         $html .= '</div><!-- .wpinsights-goodbye-form-body -->';
-        $html .= '<p class="deactivating-spinner"><span class="spinner"></span> ' . esc_html__('Submitting form', 'disable-comments') . '</p>';
+        $html .= '<p class="deactivating-spinner"><span class="spinner"></span> ' . esc_html__('Submitting form', 'better-payment') . '</p>';
 
         $wrapper_class = '.wpinsights-goodbye-form-wrapper-' . esc_attr( $class_plugin_name );
 
@@ -844,7 +953,7 @@ class Plugin_Usage_Tracker
         $styles .= 'position: relative; display: none;';
         $styles .= '}';
         $styles .= '.wpinsights-form-active-' . esc_attr( $class_plugin_name ) . ' ' . $wrapper_class . '{';
-        $styles .= 'display: flex !important; position: fixed;top: 0;left: 0;width: 100%;height: 100%; justify-content: center; align-items: center;';
+        $styles .= 'display: flex !important; position: fixed;top: 0;left: 0;width: 100%;height: 100%; justify-content: center; align-items: center; z-index: 99999';
         $styles .= '}';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form { display: none; }';
         $styles .= '.wpinsights-form-active-' . esc_attr( $class_plugin_name ) . ' .wpinsights-goodbye-form {';
@@ -861,6 +970,8 @@ class Plugin_Usage_Tracker
         $styles .= '}';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options { padding-top: 5px; }';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options ul > li { margin-bottom: 15px; }';
+        $styles .= $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options input[type=radio] { border-color: #6B59EE; box-shadow: none; outline: 0; }';
+        $styles .= $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options input[type=radio]:checked::before { content: ""; border-radius: 50%; width: .6rem; height: .6rem; margin: 2.45px; background-color: #6B59EE; line-height: 1.14285714; outline: 0; }';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options ul > li > div { display: inline; padding-left: 3px; }';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options ul > li > div > input, ' . $wrapper_class . ' .wpinsights-goodbye-form-body #wpinsights-goodbye-options ul > li > div > textarea {';
         $styles .= 'margin: 10px 18px; padding: 8px; width: 80%;';
@@ -870,9 +981,9 @@ class Plugin_Usage_Tracker
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-footer { padding: 8px 18px; margin-bottom: 15px; }';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-footer > .wpinsights-goodbye-form-buttons { display: flex; align-items: center; justify-content: space-between; }';
         $styles .= $wrapper_class . ' .wpinsights-goodbye-form-footer .wpinsights-submit-btn {';
-        $styles .= 'background-color: #d30c5c; -webkit-border-radius: 3px; border-radius: 3px; color: #fff; line-height: 1; padding: 15px 20px; font-size: 13px;';
+        $styles .= 'background-color: #6B59EE; -webkit-border-radius: 8px; border-radius: 8px; color: #fff; line-height: 1; padding: 12px 18px; font-size: 13px;';
         $styles .= '}';
-        $styles .= $wrapper_class . ' .wpinsights-goodbye-form-footer .wpinsights-deactivate-btn {';
+        $styles .= $wrapper_class . ' .wpinsights-goodbye-form-footer .wpsp-put-deactivate-btn {';
         $styles .= 'font-size: 13px; color: #a4afb7; background: none; float: right; padding-right: 10px; width: auto; text-decoration: underline;';
         $styles .= '}';
         $styles .= $wrapper_class . ' .test {';
@@ -880,6 +991,7 @@ class Plugin_Usage_Tracker
         $styles .= '</style>';
         $styles .= '';
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static CSS; the only dynamic part is the plugin name, esc_attr()'d where $styles is built.
         echo $styles;
 ?>
         <script type="text/javascript">
@@ -889,7 +1001,7 @@ class Plugin_Usage_Tracker
                     var url = document.getElementById("wpinsights-goodbye-link-<?php echo esc_attr( $class_plugin_name ); ?>");
                     $('body').toggleClass('wpinsights-form-active-<?php echo esc_attr( $class_plugin_name ); ?>');
                     $(".wpinsights-goodbye-form-wrapper-<?php echo esc_attr( $class_plugin_name ); ?> #wpinsights-goodbye-form").fadeIn();
-                    $(".wpinsights-goodbye-form-wrapper-<?php echo esc_attr( $class_plugin_name ); ?> #wpinsights-goodbye-form").html('<?php echo $html; ?>' + '<div class="wpinsights-goodbye-form-footer"><div class="wpinsights-goodbye-form-buttons"><a id="wpinsights-submit-form-<?php echo esc_attr( $class_plugin_name ); ?>" class="wpinsights-submit-btn" href="#"><?php esc_html_e('Submit and Deactivate', 'disable-comments'); ?></a>&nbsp;<a class="wpsp-put-deactivate-btn" href="' + url + '"><?php esc_html_e('Just Deactivate', 'disable-comments'); ?></a></div></div>');
+                    $(".wpinsights-goodbye-form-wrapper-<?php echo esc_attr( $class_plugin_name ); ?> #wpinsights-goodbye-form").html('<?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $html is built above from esc_attr()/esc_html()'d values and the hardcoded field type. ?>' + '<div class="wpinsights-goodbye-form-footer"><div class="wpinsights-goodbye-form-buttons"><a id="wpinsights-submit-form-<?php echo esc_attr( $class_plugin_name ); ?>" class="wpinsights-submit-btn" href="#"><?php esc_html_e('Submit and Deactivate', 'better-payment'); ?></a>&nbsp;<a class="wpsp-put-deactivate-btn" href="' + url + '"><?php esc_html_e('Just Deactivate', 'better-payment'); ?></a></div></div>');
                     $('#wpinsights-submit-form-<?php echo esc_attr( $class_plugin_name ); ?>').on('click', function(e) {
                         // As soon as we click, the body of the form should disappear
                         $("#wpinsights-goodbye-form-<?php echo esc_attr( $class_plugin_name ); ?> .wpinsights-goodbye-form-body").fadeOut();
